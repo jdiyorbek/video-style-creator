@@ -18,5 +18,5 @@ Oxirgi yangilaniş: 2026-12-02
 - 2026-12-02: GitHub'dagi eski 45 ta repo arxivlandi va private qilindi. Ulangan ilovalar (Vercel, Render, Netlify, Cloudflare, DigitalOcean, Northflank) uzildi.
 
 ## Bajarilgan
-- [x] 2026-12-03: graphify skill'i .claude/skills/graphify ga örnatildi.
+- [x] 2026-12-03: graphify skill'i örnatildi va birinçi graf quruldi (graphify-out/).
 - [x] 2026-12-02: Repo oçildi, xotira tizimi (CLAUDE.md + MEMORY.md) qöyildi.
