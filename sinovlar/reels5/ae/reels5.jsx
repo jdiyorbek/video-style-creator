@@ -364,7 +364,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (0.0 + (textIndex - 1) / 20.773) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (0.0 + (textIndex - 1) / 34) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -373,7 +373,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.0 + (textIndex - 1) / 20.773) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.0 + (textIndex - 1) / 34) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -404,7 +404,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 0.1925581395348837,
+"in_t": 0.11764705882352941,
 "out_t": 2.4400000000000004,
 "fx": [
 {
@@ -437,7 +437,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (0.1926 + (textIndex - 1) / 20.773) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (0.1176 + (textIndex - 1) / 34) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -446,7 +446,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.1926 + (textIndex - 1) / 20.773) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.1176 + (textIndex - 1) / 34) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -477,7 +477,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 0.5295348837209303,
+"in_t": 0.3235294117647059,
 "out_t": 2.4400000000000004,
 "fx": [
 {
@@ -510,7 +510,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (0.5295 + (textIndex - 1) / 20.773) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (0.3235 + (textIndex - 1) / 34) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -519,7 +519,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.5295 + (textIndex - 1) / 20.773) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.3235 + (textIndex - 1) / 34) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -550,7 +550,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 1.396046511627907,
+"in_t": 0.8529411764705882,
 "out_t": 2.4400000000000004,
 "fx": [
 {
@@ -583,7 +583,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (1.396 + (textIndex - 1) / 20.773) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (0.8529 + (textIndex - 1) / 34) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -592,7 +592,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (1.396 + (textIndex - 1) / 20.773) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.8529 + (textIndex - 1) / 34) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -968,7 +968,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (4.62 + (textIndex - 1) / 20.69) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (4.62 + (textIndex - 1) / 34) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -977,7 +977,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (4.62 + (textIndex - 1) / 20.69) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (4.62 + (textIndex - 1) / 34) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -1008,7 +1008,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 4.861666666666666,
+"in_t": 4.767058823529412,
 "out_t": 6.34,
 "fx": [
 {
@@ -1041,7 +1041,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (4.8617 + (textIndex - 1) / 20.69) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (4.7671 + (textIndex - 1) / 34) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -1050,7 +1050,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (4.8617 + (textIndex - 1) / 20.69) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (4.7671 + (textIndex - 1) / 34) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -1081,7 +1081,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 5.199999999999999,
+"in_t": 4.972941176470588,
 "out_t": 6.34,
 "fx": [
 {
@@ -1114,7 +1114,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (5.2 + (textIndex - 1) / 20.69) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (4.9729 + (textIndex - 1) / 34) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -1123,7 +1123,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.2 + (textIndex - 1) / 20.69) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (4.9729 + (textIndex - 1) / 34) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2280,7 +2280,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (11.9 + (textIndex - 1) / 19.048) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (11.9 + (textIndex - 1) / 33.846) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -2289,7 +2289,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (11.9 + (textIndex - 1) / 19.048) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (11.9 + (textIndex - 1) / 33.846) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2320,7 +2320,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 12.215,
+"in_t": 12.077272727272728,
 "out_t": 14.399999999999999,
 "fx": [
 {
@@ -2367,7 +2367,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (12.215 + (textIndex - 1) / 19.048) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (12.0773 + (textIndex - 1) / 33.846) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -2376,7 +2376,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.215 + (textIndex - 1) / 19.048) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.0773 + (textIndex - 1) / 33.846) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2407,7 +2407,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 12.425,
+"in_t": 12.195454545454545,
 "out_t": 14.399999999999999,
 "fx": [
 {
@@ -2454,7 +2454,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (12.425 + (textIndex - 1) / 19.048) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (12.1955 + (textIndex - 1) / 33.846) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -2463,7 +2463,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.425 + (textIndex - 1) / 19.048) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.1955 + (textIndex - 1) / 33.846) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2494,7 +2494,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 12.6875,
+"in_t": 12.343181818181819,
 "out_t": 14.399999999999999,
 "fx": [
 {
@@ -2541,7 +2541,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (12.6875 + (textIndex - 1) / 19.048) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (12.3432 + (textIndex - 1) / 33.846) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -2550,7 +2550,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.6875 + (textIndex - 1) / 19.048) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.3432 + (textIndex - 1) / 33.846) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2581,7 +2581,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 13.1075,
+"in_t": 12.579545454545455,
 "out_t": 14.399999999999999,
 "fx": [
 {
@@ -2628,7 +2628,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (13.1075 + (textIndex - 1) / 19.048) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (12.5795 + (textIndex - 1) / 33.846) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -2637,7 +2637,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.1075 + (textIndex - 1) / 19.048) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.5795 + (textIndex - 1) / 33.846) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2668,7 +2668,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 13.737499999999999,
+"in_t": 12.934090909090909,
 "out_t": 14.399999999999999,
 "fx": [
 {
@@ -2715,7 +2715,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (13.7375 + (textIndex - 1) / 19.048) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (12.9341 + (textIndex - 1) / 33.846) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -2724,7 +2724,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.7375 + (textIndex - 1) / 19.048) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.9341 + (textIndex - 1) / 33.846) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2909,641 +2909,6 @@ var D = {
 ]
 },
 {
-"type": "solid",
-"name": "scrim",
-"color": [
-0,
-0,
-0
-],
-"in_t": 16.15,
-"out_t": 17.54,
-"mask": {
-"box": [
-90,
-1060.0,
-990,
-1360.0
-],
-"feather": 140
-},
-"opacity": {
-"k": [
-[
-16.15,
-0
-],
-[
-16.35,
-38.0
-],
-[
-17.34,
-38.0
-],
-[
-17.54,
-0
-]
-],
-"e": [
-"linear",
-"linear",
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "Ko\u2018p",
-"text": "Ko\u2018p",
-"font": "Manrope-Bold",
-"size": 108,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 16.15,
-"out_t": 17.54,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-16.15,
-32.0
-],
-[
-16.49,
-0
-],
-[
-17.34,
-0
-],
-[
-17.54,
-20.0
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-],
-"linear",
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-},
-{
-"match": "ADBE Drop Shadow",
-"p": {
-"1": [
-0,
-0,
-0
-],
-"2": 128,
-"3": 180,
-"4": 4,
-"5": 36
-}
-}
-],
-"pos": {
-"k": [
-[
-16.15,
-[
-180.371875,
-1256
-]
-],
-[
-16.49,
-[
-145.9375,
-1256
-]
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
-]
-},
-"opacity": {
-"k": [
-[
-16.15,
-0
-],
-[
-16.3625,
-100
-],
-[
-17.34,
-100
-],
-[
-17.54,
-0
-]
-],
-"e": [
-"linear",
-"linear",
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "holatlarda",
-"text": "holatlarda",
-"font": "Manrope-Bold",
-"size": 108,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 16.24,
-"out_t": 17.54,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-16.24,
-32.0
-],
-[
-16.58,
-0
-],
-[
-17.34,
-0
-],
-[
-17.54,
-20.0
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-],
-"linear",
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-},
-{
-"match": "ADBE Drop Shadow",
-"p": {
-"1": [
-0,
-0,
-0
-],
-"2": 128,
-"3": 180,
-"4": 4,
-"5": 36
-}
-}
-],
-"pos": {
-"k": [
-[
-16.24,
-[
-477.6390625,
-1256
-]
-],
-[
-16.58,
-[
-397.09375,
-1256
-]
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
-]
-},
-"opacity": {
-"k": [
-[
-16.24,
-0
-],
-[
-16.4525,
-100
-],
-[
-17.34,
-100
-],
-[
-17.54,
-0
-]
-],
-"e": [
-"linear",
-"linear",
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "tushgan",
-"text": "tushgan",
-"font": "Manrope-SemiBold",
-"size": 61,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 16.33,
-"out_t": 17.54,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-16.33,
-32.0
-],
-[
-16.67,
-0
-],
-[
-17.34,
-0
-],
-[
-17.54,
-20.0
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-],
-"linear",
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-},
-{
-"match": "ADBE Drop Shadow",
-"p": {
-"1": [
-0,
-0,
-0
-],
-"2": 128,
-"3": 180,
-"4": 4,
-"5": 36
-}
-}
-],
-"pos": {
-"k": [
-[
-16.33,
-[
-157.5125,
-1344
-]
-],
-[
-16.67,
-[
-121.0859375,
-1344
-]
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
-]
-},
-"opacity": {
-"k": [
-[
-16.33,
-0
-],
-[
-16.5425,
-100
-],
-[
-17.34,
-100
-],
-[
-17.54,
-0
-]
-],
-"e": [
-"linear",
-"linear",
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "puldan",
-"text": "puldan",
-"font": "Manrope-SemiBold",
-"size": 61,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 16.419999999999998,
-"out_t": 17.54,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-16.42,
-32.0
-],
-[
-16.76,
-0
-],
-[
-17.34,
-0
-],
-[
-17.54,
-20.0
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-],
-"linear",
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-},
-{
-"match": "ADBE Drop Shadow",
-"p": {
-"1": [
-0,
-0,
-0
-],
-"2": 128,
-"3": 180,
-"4": 4,
-"5": 36
-}
-}
-],
-"pos": {
-"k": [
-[
-16.42,
-[
-406.1515625,
-1344
-]
-],
-[
-16.76,
-[
-376.1328125,
-1344
-]
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
-]
-},
-"opacity": {
-"k": [
-[
-16.42,
-0
-],
-[
-16.6325,
-100
-],
-[
-17.34,
-100
-],
-[
-17.54,
-0
-]
-],
-"e": [
-"linear",
-"linear",
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "boshlashadi.",
-"text": "boshlashadi.",
-"font": "Manrope-SemiBold",
-"size": 61,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 16.509999999999998,
-"out_t": 17.54,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-16.51,
-32.0
-],
-[
-16.85,
-0
-],
-[
-17.34,
-0
-],
-[
-17.54,
-20.0
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-],
-"linear",
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-},
-{
-"match": "ADBE Drop Shadow",
-"p": {
-"1": [
-0,
-0,
-0
-],
-"2": 128,
-"3": 180,
-"4": 4,
-"5": 36
-}
-}
-],
-"pos": {
-"k": [
-[
-16.51,
-[
-644.02890625,
-1344
-]
-],
-[
-16.85,
-[
-588.4609375,
-1344
-]
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
-]
-},
-"opacity": {
-"k": [
-[
-16.51,
-0
-],
-[
-16.7225,
-100
-],
-[
-17.34,
-100
-],
-[
-17.54,
-0
-]
-],
-"e": [
-"linear",
-"linear",
-"linear"
-]
-}
-},
-{
 "type": "text",
 "name": "Bankda",
 "text": "Bankda",
@@ -3555,7 +2920,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 17.54,
+"in_t": 16.3,
 "out_t": 19.9,
 "fx": [
 {
@@ -3595,14 +2960,14 @@ var D = {
 }
 ],
 "pos": [
-348.109375,
+161.5859375,
 1256
 ],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (17.54 + (textIndex - 1) / 14.747) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (16.3 + (textIndex - 1) / 13.333) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -3611,7 +2976,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (17.54 + (textIndex - 1) / 14.747) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (16.3 + (textIndex - 1) / 13.333) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3634,15 +2999,15 @@ var D = {
 "type": "text",
 "name": "doimiy",
 "text": "doimiy",
-"font": "Manrope-SemiBold",
-"size": 66,
+"font": "Manrope-Bold",
+"size": 108,
 "color": [
 1.0,
 1.0,
 1.0
 ],
 "justify": "left",
-"in_t": 18.0146875,
+"in_t": 16.825,
 "out_t": 19.9,
 "fx": [
 {
@@ -3682,14 +3047,14 @@ var D = {
 }
 ],
 "pos": [
-169.3515625,
-1349
+566.9609375,
+1256
 ],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (18.0147 + (textIndex - 1) / 14.747) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (16.825 + (textIndex - 1) / 13.333) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -3698,7 +3063,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.0147 + (textIndex - 1) / 14.747) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (16.825 + (textIndex - 1) / 13.333) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3729,7 +3094,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 18.489375,
+"in_t": 17.35,
 "out_t": 19.9,
 "fx": [
 {
@@ -3769,14 +3134,14 @@ var D = {
 }
 ],
 "pos": [
-392.3203125,
+280.8359375,
 1349
 ],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (18.4894 + (textIndex - 1) / 14.747) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (17.35 + (textIndex - 1) / 13.333) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -3785,7 +3150,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.4894 + (textIndex - 1) / 14.747) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (17.35 + (textIndex - 1) / 13.333) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3816,7 +3181,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 18.760625,
+"in_t": 17.65,
 "out_t": 19.9,
 "fx": [
 {
@@ -3856,14 +3221,14 @@ var D = {
 }
 ],
 "pos": [
-503.7109375,
+392.2265625,
 1349
 ],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (18.7606 + (textIndex - 1) / 14.747) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (17.65 + (textIndex - 1) / 13.333) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -3872,7 +3237,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.7606 + (textIndex - 1) / 14.747) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (17.65 + (textIndex - 1) / 13.333) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3903,7 +3268,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 19.303125,
+"in_t": 18.25,
 "out_t": 19.9,
 "fx": [
 {
@@ -3943,14 +3308,14 @@ var D = {
 }
 ],
 "pos": [
-721.7890625,
+610.3046875,
 1349
 ],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (19.3031 + (textIndex - 1) / 14.747) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (18.25 + (textIndex - 1) / 13.333) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -3959,7 +3324,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (19.3031 + (textIndex - 1) / 14.747) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.25 + (textIndex - 1) / 13.333) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3983,7 +3348,7 @@ var D = {
 "name": "Chunki",
 "text": "Chunki",
 "font": "Manrope-Bold",
-"size": 108,
+"size": 93,
 "color": [
 1.0,
 1.0,
@@ -3991,7 +3356,7 @@ var D = {
 ],
 "justify": "left",
 "in_t": 19.9,
-"out_t": 21.38,
+"out_t": 22.72,
 "fx": [
 {
 "match": "ADBE Gaussian Blur 2",
@@ -4007,11 +3372,11 @@ var D = {
 0
 ],
 [
-21.18,
+22.52,
 0
 ],
 [
-21.38,
+22.72,
 20.0
 ]
 ],
@@ -4049,15 +3414,15 @@ var D = {
 [
 19.9,
 [
-410.23203125,
-1256
+171.59765625,
+1240
 ]
 ],
 [
 20.24,
 [
-354.6171875,
-1256
+123.703125,
+1240
 ]
 ]
 ],
@@ -4081,11 +3446,11 @@ var D = {
 100
 ],
 [
-21.18,
+22.52,
 100
 ],
 [
-21.38,
+22.72,
 0
 ]
 ],
@@ -4098,10 +3463,10 @@ var D = {
 },
 {
 "type": "text",
-"name": "bilasizlar,",
-"text": "bilasizlar,",
-"font": "Manrope-SemiBold",
-"size": 66,
+"name": "sezonlarda",
+"text": "sezonlarda",
+"font": "Manrope-Bold",
+"size": 93,
 "color": [
 1.0,
 1.0,
@@ -4109,7 +3474,7 @@ var D = {
 ],
 "justify": "left",
 "in_t": 19.99,
-"out_t": 21.38,
+"out_t": 22.72,
 "fx": [
 {
 "match": "ADBE Gaussian Blur 2",
@@ -4125,11 +3490,11 @@ var D = {
 0
 ],
 [
-21.18,
+22.52,
 0
 ],
 [
-21.38,
+22.72,
 20.0
 ]
 ],
@@ -4167,15 +3532,15 @@ var D = {
 [
 19.99,
 [
-257.27734375,
-1349
+535.79921875,
+1240
 ]
 ],
 [
 20.33,
 [
-213.015625,
-1349
+461.59375,
+1240
 ]
 ]
 ],
@@ -4199,11 +3564,11 @@ var D = {
 100
 ],
 [
-21.18,
+22.52,
 100
 ],
 [
-21.38,
+22.72,
 0
 ]
 ],
@@ -4216,10 +3581,10 @@ var D = {
 },
 {
 "type": "text",
-"name": "sezonlarda",
-"text": "sezonlarda",
+"name": "pul",
+"text": "pul",
 "font": "Manrope-SemiBold",
-"size": 66,
+"size": 59,
 "color": [
 1.0,
 1.0,
@@ -4227,7 +3592,7 @@ var D = {
 ],
 "justify": "left",
 "in_t": 20.08,
-"out_t": 21.38,
+"out_t": 22.72,
 "fx": [
 {
 "match": "ADBE Gaussian Blur 2",
@@ -4243,11 +3608,11 @@ var D = {
 0
 ],
 [
-21.18,
+22.52,
 0
 ],
 [
-21.38,
+22.72,
 20.0
 ]
 ],
@@ -4285,15 +3650,15 @@ var D = {
 [
 20.08,
 [
-573.15,
-1349
+139.43046875,
+1341
 ]
 ],
 [
 20.42,
 [
-521.296875,
-1349
+126.265625,
+1341
 ]
 ]
 ],
@@ -4317,140 +3682,6 @@ var D = {
 100
 ],
 [
-21.18,
-100
-],
-[
-21.38,
-0
-]
-],
-"e": [
-"linear",
-"linear",
-"linear"
-]
-}
-},
-{
-"type": "solid",
-"name": "scrim",
-"color": [
-0,
-0,
-0
-],
-"in_t": 21.38,
-"out_t": 22.72,
-"mask": {
-"box": [
-90,
-1060.0,
-990,
-1360.0
-],
-"feather": 140
-},
-"opacity": {
-"k": [
-[
-21.38,
-0
-],
-[
-21.58,
-38.0
-],
-[
-22.52,
-38.0
-],
-[
-22.72,
-0
-]
-],
-"e": [
-"linear",
-"linear",
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "Bir",
-"text": "Bir",
-"font": "Manrope-Bold",
-"size": 108,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 21.38,
-"out_t": 22.72,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-22.52,
-0
-],
-[
-22.72,
-20.0
-]
-],
-"e": [
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-},
-{
-"match": "ADBE Drop Shadow",
-"p": {
-"1": [
-0,
-0,
-0
-],
-"2": 128,
-"3": 180,
-"4": 4,
-"5": 36
-}
-}
-],
-"pos": [
-149.3359375,
-1256
-],
-"animators": [
-{
-"name": "typewriter",
-"opacity": 0,
-"expr": "mul(selectorValue, time < (21.38 + (textIndex - 1) / 26) ? 1 : 0);"
-},
-{
-"name": "accent",
-"fill": [
-0.9412,
-0.3137,
-0.1569
-],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.38 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
-}
-],
-"opacity": {
-"k": [
-[
 22.52,
 100
 ],
@@ -4460,180 +3691,8 @@ var D = {
 ]
 ],
 "e": [
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "pul",
-"text": "pul",
-"font": "Manrope-Bold",
-"size": 108,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 21.533846153846152,
-"out_t": 22.72,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-22.52,
-0
-],
-[
-22.72,
-20.0
-]
-],
-"e": [
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-},
-{
-"match": "ADBE Drop Shadow",
-"p": {
-"1": [
-0,
-0,
-0
-],
-"2": 128,
-"3": 180,
-"4": 4,
-"5": 36
-}
-}
-],
-"pos": [
-312.4609375,
-1256
-],
-"animators": [
-{
-"name": "typewriter",
-"opacity": 0,
-"expr": "mul(selectorValue, time < (21.5338 + (textIndex - 1) / 26) ? 1 : 0);"
-},
-{
-"name": "accent",
-"fill": [
-0.9412,
-0.3137,
-0.1569
-],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.5338 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
-}
-],
-"opacity": {
-"k": [
-[
-22.52,
-100
-],
-[
-22.72,
-0
-]
-],
-"e": [
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "tushadi,",
-"text": "tushadi,",
-"font": "Manrope-Bold",
-"size": 108,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 21.687692307692306,
-"out_t": 22.72,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-22.52,
-0
-],
-[
-22.72,
-20.0
-]
-],
-"e": [
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-},
-{
-"match": "ADBE Drop Shadow",
-"p": {
-"1": [
-0,
-0,
-0
-],
-"2": 128,
-"3": 180,
-"4": 4,
-"5": 36
-}
-}
-],
-"pos": [
-498.4140625,
-1256
-],
-"animators": [
-{
-"name": "typewriter",
-"opacity": 0,
-"expr": "mul(selectorValue, time < (21.6877 + (textIndex - 1) / 26) ? 1 : 0);"
-},
-{
-"name": "accent",
-"fill": [
-0.9412,
-0.3137,
-0.1569
-],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.6877 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
-}
-],
-"opacity": {
-"k": [
-[
-22.52,
-100
-],
-[
-22.72,
-0
-]
-],
-"e": [
+"linear",
+"linear",
 "linear"
 ]
 }
@@ -4643,14 +3702,14 @@ var D = {
 "name": "bir",
 "text": "bir",
 "font": "Manrope-SemiBold",
-"size": 66,
+"size": 59,
 "color": [
 1.0,
 1.0,
 1.0
 ],
 "justify": "left",
-"in_t": 22.033846153846152,
+"in_t": 20.169999999999998,
 "out_t": 22.72,
 "fx": [
 {
@@ -4658,6 +3717,14 @@ var D = {
 "p": {
 "ADBE Gaussian Blur 2-0001": {
 "k": [
+[
+20.17,
+32.0
+],
+[
+20.51,
+0
+],
 [
 22.52,
 0
@@ -4668,6 +3735,13 @@ var D = {
 ]
 ],
 "e": [
+[
+0.16,
+1.0,
+0.3,
+1.0
+],
+"linear",
 "linear"
 ]
 },
@@ -4682,35 +3756,49 @@ var D = {
 0,
 0
 ],
-"2": 128,
+"2": 115,
 "3": 180,
 "4": 4,
 "5": 36
 }
 }
 ],
-"pos": [
-316.859375,
-1349
+"pos": {
+"k": [
+[
+20.17,
+[
+236.9703125,
+1341
+]
 ],
-"animators": [
-{
-"name": "typewriter",
-"opacity": 0,
-"expr": "mul(selectorValue, time < (22.0338 + (textIndex - 1) / 26) ? 1 : 0);"
+[
+20.51,
+[
+225.828125,
+1341
+]
+]
+],
+"e": [
+[
+0.16,
+1.0,
+0.3,
+1.0
+]
+]
 },
-{
-"name": "accent",
-"fill": [
-0.9412,
-0.3137,
-0.1569
-],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.0338 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
-}
-],
 "opacity": {
 "k": [
+[
+20.17,
+0
+],
+[
+20.3825,
+100
+],
 [
 22.52,
 100
@@ -4721,23 +3809,25 @@ var D = {
 ]
 ],
 "e": [
+"linear",
+"linear",
 "linear"
 ]
 }
 },
 {
 "type": "text",
-"name": "tushmaydi,",
-"text": "tushmaydi,",
+"name": "tushadi,",
+"text": "tushadi,",
 "font": "Manrope-SemiBold",
-"size": 66,
+"size": 59,
 "color": [
 1.0,
 1.0,
 1.0
 ],
 "justify": "left",
-"in_t": 22.187692307692306,
+"in_t": 20.259999999999998,
 "out_t": 22.72,
 "fx": [
 {
@@ -4745,6 +3835,14 @@ var D = {
 "p": {
 "ADBE Gaussian Blur 2-0001": {
 "k": [
+[
+20.26,
+32.0
+],
+[
+20.6,
+0
+],
 [
 22.52,
 0
@@ -4755,6 +3853,13 @@ var D = {
 ]
 ],
 "e": [
+[
+0.16,
+1.0,
+0.3,
+1.0
+],
+"linear",
 "linear"
 ]
 },
@@ -4769,35 +3874,49 @@ var D = {
 0,
 0
 ],
-"2": 128,
+"2": 115,
 "3": 180,
 "4": 4,
 "5": 36
 }
 }
 ],
-"pos": [
-413.15625,
-1349
+"pos": {
+"k": [
+[
+20.26,
+[
+346.6125,
+1341
+]
 ],
-"animators": [
-{
-"name": "typewriter",
-"opacity": 0,
-"expr": "mul(selectorValue, time < (22.1877 + (textIndex - 1) / 26) ? 1 : 0);"
+[
+20.6,
+[
+311.90625,
+1341
+]
+]
+],
+"e": [
+[
+0.16,
+1.0,
+0.3,
+1.0
+]
+]
 },
-{
-"name": "accent",
-"fill": [
-0.9412,
-0.3137,
-0.1569
-],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.1877 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
-}
-],
 "opacity": {
 "k": [
+[
+20.26,
+0
+],
+[
+20.4725,
+100
+],
 [
 22.52,
 100
@@ -4808,6 +3927,244 @@ var D = {
 ]
 ],
 "e": [
+"linear",
+"linear",
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "bir",
+"text": "bir",
+"font": "Manrope-SemiBold",
+"size": 59,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 20.349999999999998,
+"out_t": 22.72,
+"fx": [
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+20.35,
+32.0
+],
+[
+20.69,
+0
+],
+[
+22.52,
+0
+],
+[
+22.72,
+20.0
+]
+],
+"e": [
+[
+0.16,
+1.0,
+0.3,
+1.0
+],
+"linear",
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 115,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": {
+"k": [
+[
+20.35,
+[
+566.2203125,
+1341
+]
+],
+[
+20.69,
+[
+555.078125,
+1341
+]
+]
+],
+"e": [
+[
+0.16,
+1.0,
+0.3,
+1.0
+]
+]
+},
+"opacity": {
+"k": [
+[
+20.35,
+0
+],
+[
+20.5625,
+100
+],
+[
+22.52,
+100
+],
+[
+22.72,
+0
+]
+],
+"e": [
+"linear",
+"linear",
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "tushmaydi.",
+"text": "tushmaydi.",
+"font": "Manrope-SemiBold",
+"size": 59,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 20.439999999999998,
+"out_t": 22.72,
+"fx": [
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+20.44,
+32.0
+],
+[
+20.78,
+0
+],
+[
+22.52,
+0
+],
+[
+22.72,
+20.0
+]
+],
+"e": [
+[
+0.16,
+1.0,
+0.3,
+1.0
+],
+"linear",
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 115,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": {
+"k": [
+[
+20.44,
+[
+688.04296875,
+1341
+]
+],
+[
+20.78,
+[
+641.15625,
+1341
+]
+]
+],
+"e": [
+[
+0.16,
+1.0,
+0.3,
+1.0
+]
+]
+},
+"opacity": {
+"k": [
+[
+20.44,
+0
+],
+[
+20.6525,
+100
+],
+[
+22.52,
+100
+],
+[
+22.72,
+0
+]
+],
+"e": [
+"linear",
+"linear",
 "linear"
 ]
 }
@@ -4821,7 +4178,7 @@ var D = {
 0
 ],
 "in_t": 22.72,
-"out_t": 24.14,
+"out_t": 26.279999999999998,
 "mask": {
 "box": [
 90,
@@ -4842,641 +4199,6 @@ var D = {
 38.0
 ],
 [
-23.94,
-38.0
-],
-[
-24.14,
-0
-]
-],
-"e": [
-"linear",
-"linear",
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "Har",
-"text": "Har",
-"font": "Manrope-Bold",
-"size": 108,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 22.72,
-"out_t": 24.14,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-22.72,
-32.0
-],
-[
-23.06,
-0
-],
-[
-23.94,
-0
-],
-[
-24.14,
-20.0
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-],
-"linear",
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-},
-{
-"match": "ADBE Drop Shadow",
-"p": {
-"1": [
-0,
-0,
-0
-],
-"2": 128,
-"3": 180,
-"4": 4,
-"5": 36
-}
-}
-],
-"pos": {
-"k": [
-[
-22.72,
-[
-404.86484375,
-1256
-]
-],
-[
-23.06,
-[
-377.375,
-1256
-]
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
-]
-},
-"opacity": {
-"k": [
-[
-22.72,
-0
-],
-[
-22.9325,
-100
-],
-[
-23.94,
-100
-],
-[
-24.14,
-0
-]
-],
-"e": [
-"linear",
-"linear",
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "xil",
-"text": "xil",
-"font": "Manrope-Bold",
-"size": 108,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 22.81,
-"out_t": 24.14,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-22.81,
-32.0
-],
-[
-23.15,
-0
-],
-[
-23.94,
-0
-],
-[
-24.14,
-20.0
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-],
-"linear",
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-},
-{
-"match": "ADBE Drop Shadow",
-"p": {
-"1": [
-0,
-0,
-0
-],
-"2": 128,
-"3": 180,
-"4": 4,
-"5": 36
-}
-}
-],
-"pos": {
-"k": [
-[
-22.81,
-[
-600.29296875,
-1256
-]
-],
-[
-23.15,
-[
-582.234375,
-1256
-]
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
-]
-},
-"opacity": {
-"k": [
-[
-22.81,
-0
-],
-[
-23.0225,
-100
-],
-[
-23.94,
-100
-],
-[
-24.14,
-0
-]
-],
-"e": [
-"linear",
-"linear",
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "vaziyatlar",
-"text": "vaziyatlar",
-"font": "Manrope-SemiBold",
-"size": 66,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 22.9,
-"out_t": 24.14,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-22.9,
-32.0
-],
-[
-23.24,
-0
-],
-[
-23.94,
-0
-],
-[
-24.14,
-20.0
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-],
-"linear",
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-},
-{
-"match": "ADBE Drop Shadow",
-"p": {
-"1": [
-0,
-0,
-0
-],
-"2": 128,
-"3": 180,
-"4": 4,
-"5": 36
-}
-}
-],
-"pos": {
-"k": [
-[
-22.9,
-[
-172.834375,
-1349
-]
-],
-[
-23.24,
-[
-127.140625,
-1349
-]
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
-]
-},
-"opacity": {
-"k": [
-[
-22.9,
-0
-],
-[
-23.1125,
-100
-],
-[
-23.94,
-100
-],
-[
-24.14,
-0
-]
-],
-"e": [
-"linear",
-"linear",
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "bo\u2018lishi",
-"text": "bo\u2018lishi",
-"font": "Manrope-SemiBold",
-"size": 66,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 22.99,
-"out_t": 24.14,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-22.99,
-32.0
-],
-[
-23.33,
-0
-],
-[
-23.94,
-0
-],
-[
-24.14,
-20.0
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-],
-"linear",
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-},
-{
-"match": "ADBE Drop Shadow",
-"p": {
-"1": [
-0,
-0,
-0
-],
-"2": 128,
-"3": 180,
-"4": 4,
-"5": 36
-}
-}
-],
-"pos": {
-"k": [
-[
-22.99,
-[
-478.8828125,
-1349
-]
-],
-[
-23.33,
-[
-444.96875,
-1349
-]
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
-]
-},
-"opacity": {
-"k": [
-[
-22.99,
-0
-],
-[
-23.2025,
-100
-],
-[
-23.94,
-100
-],
-[
-24.14,
-0
-]
-],
-"e": [
-"linear",
-"linear",
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "mumkin.",
-"text": "mumkin.",
-"font": "Manrope-SemiBold",
-"size": 66,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 23.08,
-"out_t": 24.14,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-23.08,
-32.0
-],
-[
-23.42,
-0
-],
-[
-23.94,
-0
-],
-[
-24.14,
-20.0
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-],
-"linear",
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-},
-{
-"match": "ADBE Drop Shadow",
-"p": {
-"1": [
-0,
-0,
-0
-],
-"2": 128,
-"3": 180,
-"4": 4,
-"5": 36
-}
-}
-],
-"pos": {
-"k": [
-[
-23.08,
-[
-724.5546875,
-1349
-]
-],
-[
-23.42,
-[
-684.265625,
-1349
-]
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
-]
-},
-"opacity": {
-"k": [
-[
-23.08,
-0
-],
-[
-23.2925,
-100
-],
-[
-23.94,
-100
-],
-[
-24.14,
-0
-]
-],
-"e": [
-"linear",
-"linear",
-"linear"
-]
-}
-},
-{
-"type": "solid",
-"name": "scrim",
-"color": [
-0,
-0,
-0
-],
-"in_t": 24.14,
-"out_t": 26.279999999999998,
-"mask": {
-"box": [
-90,
-1060.0,
-990,
-1360.0
-],
-"feather": 140
-},
-"opacity": {
-"k": [
-[
-24.14,
-0
-],
-[
-24.34,
-38.0
-],
-[
 26.08,
 38.0
 ],
@@ -5494,17 +4216,17 @@ var D = {
 },
 {
 "type": "text",
-"name": "Va",
-"text": "Va",
+"name": "Har",
+"text": "Har",
 "font": "Manrope-Bold",
-"size": 108,
+"size": 105,
 "color": [
 1.0,
 1.0,
 1.0
 ],
 "justify": "left",
-"in_t": 24.14,
+"in_t": 22.72,
 "out_t": 26.279999999999998,
 "fx": [
 {
@@ -5544,14 +4266,14 @@ var D = {
 }
 ],
 "pos": [
-349.9765625,
-1256
+123.7109375,
+1252
 ],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (24.14 + (textIndex - 1) / 16.744) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (22.72 + (textIndex - 1) / 21.186) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -5560,7 +4282,268 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.14 + (textIndex - 1) / 16.744) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.72 + (textIndex - 1) / 21.186) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"opacity": {
+"k": [
+[
+26.08,
+100
+],
+[
+26.28,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "xil",
+"text": "xil",
+"font": "Manrope-Bold",
+"size": 105,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 22.9088,
+"out_t": 26.279999999999998,
+"fx": [
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+26.08,
+0
+],
+[
+26.28,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+322.8984375,
+1252
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "mul(selectorValue, time < (22.9088 + (textIndex - 1) / 21.186) ? 1 : 0);"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.9088 + (textIndex - 1) / 21.186) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"opacity": {
+"k": [
+[
+26.08,
+100
+],
+[
+26.28,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "vaziyatlar",
+"text": "vaziyatlar",
+"font": "Manrope-Bold",
+"size": 105,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 23.0976,
+"out_t": 26.279999999999998,
+"fx": [
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+26.08,
+0
+],
+[
+26.28,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+460.9453125,
+1252
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "mul(selectorValue, time < (23.0976 + (textIndex - 1) / 21.186) ? 1 : 0);"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (23.0976 + (textIndex - 1) / 21.186) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"opacity": {
+"k": [
+[
+26.08,
+100
+],
+[
+26.28,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "bo\u2018ladi,",
+"text": "bo\u2018ladi,",
+"font": "Manrope-SemiBold",
+"size": 60,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 23.616799999999998,
+"out_t": 26.279999999999998,
+"fx": [
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+26.08,
+0
+],
+[
+26.28,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+126.578125,
+1342
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "mul(selectorValue, time < (23.6168 + (textIndex - 1) / 21.186) ? 1 : 0);"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (23.6168 + (textIndex - 1) / 21.186) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -5583,15 +4566,15 @@ var D = {
 "type": "text",
 "name": "buni",
 "text": "buni",
-"font": "Manrope-Bold",
-"size": 108,
+"font": "Manrope-SemiBold",
+"size": 60,
 "color": [
 1.0,
 1.0,
 1.0
 ],
 "justify": "left",
-"in_t": 24.319166666666668,
+"in_t": 24.0416,
 "out_t": 26.279999999999998,
 "fx": [
 {
@@ -5631,14 +4614,14 @@ var D = {
 }
 ],
 "pos": [
-498.1171875,
-1256
+347.28125,
+1342
 ],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (24.3192 + (textIndex - 1) / 16.744) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (24.0416 + (textIndex - 1) / 21.186) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -5647,7 +4630,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.3192 + (textIndex - 1) / 16.744) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.0416 + (textIndex - 1) / 21.186) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -5668,17 +4651,17 @@ var D = {
 },
 {
 "type": "text",
-"name": "ko\u2018rsatib",
-"text": "ko\u2018rsatib",
+"name": "ko\u2018rsatish",
+"text": "ko\u2018rsatish",
 "font": "Manrope-SemiBold",
-"size": 65,
+"size": 60,
 "color": [
 1.0,
 1.0,
 1.0
 ],
 "justify": "left",
-"in_t": 24.61777777777778,
+"in_t": 24.2776,
 "out_t": 26.279999999999998,
 "fx": [
 {
@@ -5718,14 +4701,14 @@ var D = {
 }
 ],
 "pos": [
-125.7265625,
-1348
+485.453125,
+1342
 ],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (24.6178 + (textIndex - 1) / 16.744) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (24.2776 + (textIndex - 1) / 21.186) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -5734,94 +4717,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.6178 + (textIndex - 1) / 16.744) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
-}
-],
-"opacity": {
-"k": [
-[
-26.08,
-100
-],
-[
-26.28,
-0
-]
-],
-"e": [
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "berishingiz",
-"text": "berishingiz",
-"font": "Manrope-SemiBold",
-"size": 65,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 25.215000000000003,
-"out_t": 26.279999999999998,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-26.08,
-0
-],
-[
-26.28,
-20.0
-]
-],
-"e": [
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-},
-{
-"match": "ADBE Drop Shadow",
-"p": {
-"1": [
-0,
-0,
-0
-],
-"2": 128,
-"3": 180,
-"4": 4,
-"5": 36
-}
-}
-],
-"pos": [
-408.6796875,
-1348
-],
-"animators": [
-{
-"name": "typewriter",
-"opacity": 0,
-"expr": "mul(selectorValue, time < (25.215 + (textIndex - 1) / 16.744) ? 1 : 0);"
-},
-{
-"name": "accent",
-"fill": [
-0.9412,
-0.3137,
-0.1569
-],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (25.215 + (textIndex - 1) / 16.744) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.2776 + (textIndex - 1) / 21.186) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -5845,14 +4741,14 @@ var D = {
 "name": "kerak:",
 "text": "kerak:",
 "font": "Manrope-SemiBold",
-"size": 65,
+"size": 60,
 "color": [
 1.0,
 1.0,
 1.0
 ],
 "justify": "left",
-"in_t": 25.93166666666667,
+"in_t": 24.796799999999998,
 "out_t": 26.279999999999998,
 "fx": [
 {
@@ -5892,14 +4788,14 @@ var D = {
 }
 ],
 "pos": [
-765.5859375,
-1348
+779.234375,
+1342
 ],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (25.9317 + (textIndex - 1) / 16.744) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (24.7968 + (textIndex - 1) / 21.186) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -5908,7 +4804,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (25.9317 + (textIndex - 1) / 16.744) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.7968 + (textIndex - 1) / 21.186) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -7502,7 +6398,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 35.64,
+"in_t": 35.589999999999996,
 "out_t": 36.650000000000006,
 "fx": [
 {
@@ -7511,11 +6407,11 @@ var D = {
 "ADBE Gaussian Blur 2-0001": {
 "k": [
 [
-35.64,
+35.59,
 32.0
 ],
 [
-35.98,
+35.93,
 0
 ],
 [
@@ -7559,14 +6455,14 @@ var D = {
 "pos": {
 "k": [
 [
-35.64,
+35.59,
 [
 633.946875,
 486.0
 ]
 ],
 [
-35.98,
+35.93,
 [
 623.2734375,
 486.0
@@ -7585,11 +6481,11 @@ var D = {
 "opacity": {
 "k": [
 [
-35.64,
+35.59,
 0
 ],
 [
-35.8525,
+35.8025,
 100
 ],
 [
@@ -7783,7 +6679,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (39.28 + (textIndex - 1) / 20.408) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (39.28 + (textIndex - 1) / 28.249) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -7792,7 +6688,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.28 + (textIndex - 1) / 20.408) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.28 + (textIndex - 1) / 28.249) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -7823,7 +6719,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 39.574,
+"in_t": 39.4924,
 "out_t": 42.25,
 "fx": [
 {
@@ -7870,7 +6766,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (39.574 + (textIndex - 1) / 20.408) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (39.4924 + (textIndex - 1) / 28.249) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -7879,7 +6775,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.574 + (textIndex - 1) / 20.408) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.4924 + (textIndex - 1) / 28.249) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -7910,7 +6806,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 39.868,
+"in_t": 39.7048,
 "out_t": 42.25,
 "fx": [
 {
@@ -7957,7 +6853,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (39.868 + (textIndex - 1) / 20.408) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (39.7048 + (textIndex - 1) / 28.249) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -7966,7 +6862,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.868 + (textIndex - 1) / 20.408) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.7048 + (textIndex - 1) / 28.249) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -7997,7 +6893,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 40.260000000000005,
+"in_t": 39.988,
 "out_t": 42.25,
 "fx": [
 {
@@ -8044,7 +6940,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (40.26 + (textIndex - 1) / 20.408) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (39.988 + (textIndex - 1) / 28.249) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -8053,7 +6949,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.26 + (textIndex - 1) / 20.408) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.988 + (textIndex - 1) / 28.249) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -8084,7 +6980,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 40.848000000000006,
+"in_t": 40.4128,
 "out_t": 42.25,
 "fx": [
 {
@@ -8131,7 +7027,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (40.848 + (textIndex - 1) / 20.408) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (40.4128 + (textIndex - 1) / 28.249) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -8140,7 +7036,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.848 + (textIndex - 1) / 20.408) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.4128 + (textIndex - 1) / 28.249) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -8171,7 +7067,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 41.044000000000004,
+"in_t": 40.5544,
 "out_t": 42.25,
 "fx": [
 {
@@ -8218,7 +7114,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (41.044 + (textIndex - 1) / 20.408) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (40.5544 + (textIndex - 1) / 28.249) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -8227,7 +7123,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (41.044 + (textIndex - 1) / 20.408) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.5544 + (textIndex - 1) / 28.249) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -8258,7 +7154,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 41.289,
+"in_t": 40.7314,
 "out_t": 42.25,
 "fx": [
 {
@@ -8305,7 +7201,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (41.289 + (textIndex - 1) / 20.408) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (40.7314 + (textIndex - 1) / 28.249) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -8314,7 +7210,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (41.289 + (textIndex - 1) / 20.408) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.7314 + (textIndex - 1) / 28.249) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -8507,7 +7403,7 @@ var D = {
 0
 ],
 "in_t": 44.18,
-"out_t": 45.92,
+"out_t": 48.36,
 "mask": {
 "box": [
 90,
@@ -8528,11 +7424,11 @@ var D = {
 38.0
 ],
 [
-45.72,
+48.16,
 38.0
 ],
 [
-45.92,
+48.36,
 0
 ]
 ],
@@ -8545,10 +7441,10 @@ var D = {
 },
 {
 "type": "text",
-"name": "Qanchalik",
-"text": "Qanchalik",
+"name": "Credit",
+"text": "Credit",
 "font": "Manrope-Bold",
-"size": 108,
+"size": 90,
 "color": [
 1.0,
 1.0,
@@ -8556,7 +7452,7 @@ var D = {
 ],
 "justify": "left",
 "in_t": 44.18,
-"out_t": 45.92,
+"out_t": 48.36,
 "fx": [
 {
 "match": "ADBE Gaussian Blur 2",
@@ -8564,11 +7460,11 @@ var D = {
 "ADBE Gaussian Blur 2-0001": {
 "k": [
 [
-45.72,
+48.16,
 0
 ],
 [
-45.92,
+48.36,
 20.0
 ]
 ],
@@ -8595,14 +7491,14 @@ var D = {
 }
 ],
 "pos": [
-279.8046875,
-1256
+122.015625,
+1236
 ],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (44.18 + (textIndex - 1) / 21.387) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (44.18 + (textIndex - 1) / 17.45) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -8611,104 +7507,17 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.18 + (textIndex - 1) / 21.387) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.18 + (textIndex - 1) / 17.45) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
 "k": [
 [
-45.72,
+48.16,
 100
 ],
 [
-45.92,
-0
-]
-],
-"e": [
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "credit",
-"text": "credit",
-"font": "Manrope-SemiBold",
-"size": 66,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 44.64756756756757,
-"out_t": 45.92,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-45.72,
-0
-],
-[
-45.92,
-20.0
-]
-],
-"e": [
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-},
-{
-"match": "ADBE Drop Shadow",
-"p": {
-"1": [
-0,
-0,
-0
-],
-"2": 128,
-"3": 180,
-"4": 4,
-"5": 36
-}
-}
-],
-"pos": [
-133.8046875,
-1349
-],
-"animators": [
-{
-"name": "typewriter",
-"opacity": 0,
-"expr": "mul(selectorValue, time < (44.6476 + (textIndex - 1) / 21.387) ? 1 : 0);"
-},
-{
-"name": "accent",
-"fill": [
-0.9412,
-0.3137,
-0.1569
-],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.6476 + (textIndex - 1) / 21.387) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
-}
-],
-"opacity": {
-"k": [
-[
-45.72,
-100
-],
-[
-45.92,
+48.36,
 0
 ]
 ],
@@ -8721,16 +7530,16 @@ var D = {
 "type": "text",
 "name": "score",
 "text": "score",
-"font": "Manrope-SemiBold",
-"size": 66,
+"font": "Manrope-Bold",
+"size": 90,
 "color": [
 1.0,
 1.0,
 1.0
 ],
 "justify": "left",
-"in_t": 44.97486486486487,
-"out_t": 45.92,
+"in_t": 44.581153846153846,
+"out_t": 48.36,
 "fx": [
 {
 "match": "ADBE Gaussian Blur 2",
@@ -8738,11 +7547,11 @@ var D = {
 "ADBE Gaussian Blur 2-0001": {
 "k": [
 [
-45.72,
+48.16,
 0
 ],
 [
-45.92,
+48.36,
 20.0
 ]
 ],
@@ -8769,14 +7578,14 @@ var D = {
 }
 ],
 "pos": [
-334.2421875,
-1349
+415.40625,
+1236
 ],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (44.9749 + (textIndex - 1) / 21.387) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (44.5812 + (textIndex - 1) / 17.45) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -8785,17 +7594,17 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.9749 + (textIndex - 1) / 21.387) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.5812 + (textIndex - 1) / 17.45) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
 "k": [
 [
-45.72,
+48.16,
 100
 ],
 [
-45.92,
+48.36,
 0
 ]
 ],
@@ -8808,16 +7617,16 @@ var D = {
 "type": "text",
 "name": "yaxshi",
 "text": "yaxshi",
-"font": "Manrope-SemiBold",
-"size": 66,
+"font": "Manrope-Bold",
+"size": 90,
 "color": [
 1.0,
 1.0,
 1.0
 ],
 "justify": "left",
-"in_t": 45.255405405405405,
-"out_t": 45.92,
+"in_t": 44.925,
+"out_t": 48.36,
 "fx": [
 {
 "match": "ADBE Gaussian Blur 2",
@@ -8825,11 +7634,11 @@ var D = {
 "ADBE Gaussian Blur 2-0001": {
 "k": [
 [
-45.72,
+48.16,
 0
 ],
 [
-45.92,
+48.36,
 20.0
 ]
 ],
@@ -8856,14 +7665,14 @@ var D = {
 }
 ],
 "pos": [
-523.7734375,
-1349
+677.453125,
+1236
 ],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (45.2554 + (textIndex - 1) / 21.387) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (44.925 + (textIndex - 1) / 17.45) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -8872,17 +7681,17 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (45.2554 + (textIndex - 1) / 21.387) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.925 + (textIndex - 1) / 17.45) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
 "k": [
 [
-45.72,
+48.16,
 100
 ],
 [
-45.92,
+48.36,
 0
 ]
 ],
@@ -8896,15 +7705,15 @@ var D = {
 "name": "bo\u2018lsa,",
 "text": "bo\u2018lsa,",
 "font": "Manrope-SemiBold",
-"size": 66,
+"size": 58,
 "color": [
 1.0,
 1.0,
 1.0
 ],
 "justify": "left",
-"in_t": 45.582702702702704,
-"out_t": 45.92,
+"in_t": 45.326153846153844,
+"out_t": 48.36,
 "fx": [
 {
 "match": "ADBE Gaussian Blur 2",
@@ -8912,11 +7721,11 @@ var D = {
 "ADBE Gaussian Blur 2-0001": {
 "k": [
 [
-45.72,
+48.16,
 0
 ],
 [
-45.92,
+48.36,
 20.0
 ]
 ],
@@ -8943,14 +7752,14 @@ var D = {
 }
 ],
 "pos": [
-738.8671875,
-1349
+125.3828125,
+1340
 ],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (45.5827 + (textIndex - 1) / 21.387) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (45.3262 + (textIndex - 1) / 17.45) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -8959,173 +7768,12 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (45.5827 + (textIndex - 1) / 21.387) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (45.3262 + (textIndex - 1) / 17.45) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
 "k": [
 [
-45.72,
-100
-],
-[
-45.92,
-0
-]
-],
-"e": [
-"linear"
-]
-}
-},
-{
-"type": "solid",
-"name": "scrim",
-"color": [
-0,
-0,
-0
-],
-"in_t": 45.92,
-"out_t": 48.36,
-"mask": {
-"box": [
-90,
-1060.0,
-990,
-1360.0
-],
-"feather": 140
-},
-"opacity": {
-"k": [
-[
-45.92,
-0
-],
-[
-46.12,
-38.0
-],
-[
-48.16,
-38.0
-],
-[
-48.36,
-0
-]
-],
-"e": [
-"linear",
-"linear",
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "shunchalik",
-"text": "shunchalik",
-"font": "Manrope-Bold",
-"size": 97,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 45.92,
-"out_t": 48.36,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-45.92,
-32.0
-],
-[
-46.26,
-0
-],
-[
-48.16,
-0
-],
-[
-48.36,
-20.0
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-],
-"linear",
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-},
-{
-"match": "ADBE Drop Shadow",
-"p": {
-"1": [
-0,
-0,
-0
-],
-"2": 128,
-"3": 180,
-"4": 4,
-"5": 36
-}
-}
-],
-"pos": {
-"k": [
-[
-45.92,
-[
-199.68671875,
-1244
-]
-],
-[
-46.26,
-[
-122.78125,
-1244
-]
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
-]
-},
-"opacity": {
-"k": [
-[
-45.92,
-0
-],
-[
-46.1325,
-100
-],
-[
 48.16,
 100
 ],
@@ -9135,126 +7783,6 @@ var D = {
 ]
 ],
 "e": [
-"linear",
-"linear",
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "yaxshi",
-"text": "yaxshi",
-"font": "Manrope-Bold",
-"size": 97,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 46.010000000000005,
-"out_t": 48.36,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-46.01,
-32.0
-],
-[
-46.35,
-0
-],
-[
-48.16,
-0
-],
-[
-48.36,
-20.0
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-],
-"linear",
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-},
-{
-"match": "ADBE Drop Shadow",
-"p": {
-"1": [
-0,
-0,
-0
-],
-"2": 128,
-"3": 180,
-"4": 4,
-"5": 36
-}
-}
-],
-"pos": {
-"k": [
-[
-46.01,
-[
-700.23984375,
-1244
-]
-],
-[
-46.35,
-[
-654.890625,
-1244
-]
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
-]
-},
-"opacity": {
-"k": [
-[
-46.01,
-0
-],
-[
-46.2225,
-100
-],
-[
-48.16,
-100
-],
-[
-48.36,
-0
-]
-],
-"e": [
-"linear",
-"linear",
 "linear"
 ]
 }
@@ -9264,14 +7792,14 @@ var D = {
 "name": "foiz",
 "text": "foiz",
 "font": "Manrope-SemiBold",
-"size": 60,
+"size": 58,
 "color": [
 1.0,
 1.0,
 1.0
 ],
 "justify": "left",
-"in_t": 46.1,
+"in_t": 45.784615384615385,
 "out_t": 48.36,
 "fx": [
 {
@@ -9279,14 +7807,6 @@ var D = {
 "p": {
 "ADBE Gaussian Blur 2-0001": {
 "k": [
-[
-46.1,
-32.0
-],
-[
-46.44,
-0
-],
 [
 48.16,
 0
@@ -9297,13 +7817,6 @@ var D = {
 ]
 ],
 "e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-],
-"linear",
 "linear"
 ]
 },
@@ -9325,42 +7838,28 @@ var D = {
 }
 }
 ],
-"pos": {
-"k": [
-[
-46.1,
-[
-142.05078125,
-1342
-]
+"pos": [
+319.1796875,
+1340
 ],
-[
-46.44,
-[
-126.2421875,
-1342
-]
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
-]
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "mul(selectorValue, time < (45.7846 + (textIndex - 1) / 17.45) ? 1 : 0);"
 },
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (45.7846 + (textIndex - 1) / 17.45) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
 "opacity": {
 "k": [
-[
-46.1,
-0
-],
-[
-46.3125,
-100
-],
 [
 48.16,
 100
@@ -9371,25 +7870,23 @@ var D = {
 ]
 ],
 "e": [
-"linear",
-"linear",
 "linear"
 ]
 }
 },
 {
 "type": "text",
-"name": "bilan",
-"text": "bilan",
+"name": "ham",
+"text": "ham",
 "font": "Manrope-SemiBold",
-"size": 60,
+"size": 58,
 "color": [
 1.0,
 1.0,
 1.0
 ],
 "justify": "left",
-"in_t": 46.190000000000005,
+"in_t": 46.07115384615384,
 "out_t": 48.36,
 "fx": [
 {
@@ -9397,14 +7894,6 @@ var D = {
 "p": {
 "ADBE Gaussian Blur 2-0001": {
 "k": [
-[
-46.19,
-32.0
-],
-[
-46.53,
-0
-],
 [
 48.16,
 0
@@ -9415,13 +7904,6 @@ var D = {
 ]
 ],
 "e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-],
-"linear",
 "linear"
 ]
 },
@@ -9443,42 +7925,28 @@ var D = {
 }
 }
 ],
-"pos": {
-"k": [
-[
-46.19,
-[
-264.52734375,
-1342
-]
+"pos": [
+432.6640625,
+1340
 ],
-[
-46.53,
-[
-243.6328125,
-1342
-]
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
-]
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "mul(selectorValue, time < (46.0712 + (textIndex - 1) / 17.45) ? 1 : 0);"
 },
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (46.0712 + (textIndex - 1) / 17.45) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
 "opacity": {
 "k": [
-[
-46.19,
-0
-],
-[
-46.4025,
-100
-],
 [
 48.16,
 100
@@ -9489,25 +7957,23 @@ var D = {
 ]
 ],
 "e": [
-"linear",
-"linear",
 "linear"
 ]
 }
 },
 {
 "type": "text",
-"name": "olish",
-"text": "olish",
+"name": "yaxshi",
+"text": "yaxshi",
 "font": "Manrope-SemiBold",
-"size": 60,
+"size": 58,
 "color": [
 1.0,
 1.0,
 1.0
 ],
 "justify": "left",
-"in_t": 46.28,
+"in_t": 46.300384615384615,
 "out_t": 48.36,
 "fx": [
 {
@@ -9515,14 +7981,6 @@ var D = {
 "p": {
 "ADBE Gaussian Blur 2-0001": {
 "k": [
-[
-46.28,
-32.0
-],
-[
-46.62,
-0
-],
 [
 48.16,
 0
@@ -9533,13 +7991,6 @@ var D = {
 ]
 ],
 "e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-],
-"linear",
 "linear"
 ]
 },
@@ -9561,43 +8012,29 @@ var D = {
 }
 }
 ],
-"pos": {
-"k": [
-[
-46.28,
-[
-415.5359375,
-1342
-]
+"pos": [
+564.1015625,
+1340
 ],
-[
-46.62,
-[
-394.9296875,
-1342
-]
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
-]
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "mul(selectorValue, time < (46.3004 + (textIndex - 1) / 17.45) ? 1 : 0);"
 },
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (46.3004 + (textIndex - 1) / 17.45) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
 "opacity": {
 "k": [
 [
-46.28,
-0
-],
-[
-46.4925,
-100
-],
-[
 48.16,
 100
 ],
@@ -9607,126 +8044,6 @@ var D = {
 ]
 ],
 "e": [
-"linear",
-"linear",
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "imkoni",
-"text": "imkoni",
-"font": "Manrope-SemiBold",
-"size": 60,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 46.370000000000005,
-"out_t": 48.36,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-46.37,
-32.0
-],
-[
-46.71,
-0
-],
-[
-48.16,
-0
-],
-[
-48.36,
-20.0
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-],
-"linear",
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-},
-{
-"match": "ADBE Drop Shadow",
-"p": {
-"1": [
-0,
-0,
-0
-],
-"2": 128,
-"3": 180,
-"4": 4,
-"5": 36
-}
-}
-],
-"pos": {
-"k": [
-[
-46.37,
-[
-572.65234375,
-1342
-]
-],
-[
-46.71,
-[
-544.3046875,
-1342
-]
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
-]
-},
-"opacity": {
-"k": [
-[
-46.37,
-0
-],
-[
-46.5825,
-100
-],
-[
-48.16,
-100
-],
-[
-48.36,
-0
-]
-],
-"e": [
-"linear",
-"linear",
 "linear"
 ]
 }
@@ -9736,14 +8053,14 @@ var D = {
 "name": "bo\u2018ladi.",
 "text": "bo\u2018ladi.",
 "font": "Manrope-SemiBold",
-"size": 60,
+"size": 58,
 "color": [
 1.0,
 1.0,
 1.0
 ],
 "justify": "left",
-"in_t": 46.46,
+"in_t": 46.70153846153846,
 "out_t": 48.36,
 "fx": [
 {
@@ -9751,14 +8068,6 @@ var D = {
 "p": {
 "ADBE Gaussian Blur 2-0001": {
 "k": [
-[
-46.46,
-32.0
-],
-[
-46.8,
-0
-],
 [
 48.16,
 0
@@ -9769,13 +8078,6 @@ var D = {
 ]
 ],
 "e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-],
-"linear",
 "linear"
 ]
 },
@@ -9797,42 +8099,28 @@ var D = {
 }
 }
 ],
-"pos": {
-"k": [
-[
-46.46,
-[
-776.559375,
-1342
-]
+"pos": [
+753.1015625,
+1340
 ],
-[
-46.8,
-[
-745.2890625,
-1342
-]
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
-]
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "mul(selectorValue, time < (46.7015 + (textIndex - 1) / 17.45) ? 1 : 0);"
 },
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (46.7015 + (textIndex - 1) / 17.45) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
 "opacity": {
 "k": [
-[
-46.46,
-0
-],
-[
-46.6725,
-100
-],
 [
 48.16,
 100
@@ -9843,8 +8131,6 @@ var D = {
 ]
 ],
 "e": [
-"linear",
-"linear",
 "linear"
 ]
 }
@@ -9862,9 +8148,9 @@ var D = {
 "mask": {
 "box": [
 90,
-1060.0,
+104.0,
 990,
-1360.0
+404.0
 ],
 "feather": 140
 },
@@ -9947,13 +8233,13 @@ var D = {
 ],
 "pos": [
 140.171875,
-1256
+300
 ],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (48.36 + (textIndex - 1) / 17.526) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (48.36 + (textIndex - 1) / 26.289) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -9962,7 +8248,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (48.36 + (textIndex - 1) / 17.526) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (48.36 + (textIndex - 1) / 26.289) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -9993,7 +8279,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 48.70235294117647,
+"in_t": 48.588235294117645,
 "out_t": 51.5,
 "fx": [
 {
@@ -10034,13 +8320,13 @@ var D = {
 ],
 "pos": [
 502.5625,
-1256
+300
 ],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (48.7024 + (textIndex - 1) / 17.526) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (48.5882 + (textIndex - 1) / 26.289) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -10049,7 +8335,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (48.7024 + (textIndex - 1) / 17.526) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (48.5882 + (textIndex - 1) / 26.289) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -10080,7 +8366,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 49.21588235294118,
+"in_t": 48.93058823529412,
 "out_t": 51.5,
 "fx": [
 {
@@ -10121,13 +8407,13 @@ var D = {
 ],
 "pos": [
 126.8984375,
-1335
+379
 ],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (49.2159 + (textIndex - 1) / 17.526) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (48.9306 + (textIndex - 1) / 26.289) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -10136,7 +8422,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (49.2159 + (textIndex - 1) / 17.526) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (48.9306 + (textIndex - 1) / 26.289) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -10167,7 +8453,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 49.72941176470589,
+"in_t": 49.27294117647059,
 "out_t": 51.5,
 "fx": [
 {
@@ -10208,13 +8494,13 @@ var D = {
 ],
 "pos": [
 323.1953125,
-1335
+379
 ],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (49.7294 + (textIndex - 1) / 17.526) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (49.2729 + (textIndex - 1) / 26.289) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -10223,7 +8509,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (49.7294 + (textIndex - 1) / 17.526) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (49.2729 + (textIndex - 1) / 26.289) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -10254,7 +8540,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 50.300000000000004,
+"in_t": 49.65333333333333,
 "out_t": 51.5,
 "fx": [
 {
@@ -10295,13 +8581,13 @@ var D = {
 ],
 "pos": [
 577.1796875,
-1335
+379
 ],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (50.3 + (textIndex - 1) / 17.526) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (49.6533 + (textIndex - 1) / 26.289) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -10310,7 +8596,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (50.3 + (textIndex - 1) / 17.526) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (49.6533 + (textIndex - 1) / 26.289) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -10341,7 +8627,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 50.756470588235295,
+"in_t": 49.957647058823525,
 "out_t": 51.5,
 "fx": [
 {
@@ -10382,13 +8668,13 @@ var D = {
 ],
 "pos": [
 735.7578125,
-1335
+379
 ],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (50.7565 + (textIndex - 1) / 17.526) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (49.9576 + (textIndex - 1) / 26.289) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -10397,7 +8683,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (50.7565 + (textIndex - 1) / 17.526) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (49.9576 + (textIndex - 1) / 26.289) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -12022,35 +10308,13 @@ var D = {
 }
 ],
 "warnings": [
-"Qoida: ESLATMA subtitle 0.00s: oxirgi s\u00f6z 0.52 s turadi, keyingi yozuv bo\u015flanadi (qoida 1.0 s)",
-"Qoida: ESLATMA subtitle 11.90s: oxirgi s\u00f6z 0.34 s turadi, keyingi yozuv bo\u015flanadi (qoida 1.0 s)",
-"Qoida: ESLATMA subtitle 16.15s: oxirgi s\u00f6z 0.60 s turadi, keyingi yozuv bo\u015flanadi (qoida 1.0 s)",
-"Qoida: ESLATMA subtitle 17.54s: oxirgi s\u00f6z 0.34 s turadi, keyingi yozuv bo\u015flanadi (qoida 1.0 s)",
-"Qoida: ESLATMA subtitle 19.90s: oxirgi s\u00f6z 0.52 s turadi, keyingi yozuv bo\u015flanadi (qoida 1.0 s)",
-"Qoida: ESLATMA subtitle 2.44s: oxirgi s\u00f6z 0.44 s turadi, keyingi yozuv bo\u015flanadi (qoida 1.0 s)",
-"Qoida: ESLATMA subtitle 21.38s: oxirgi s\u00f6z 0.30 s turadi, keyingi yozuv bo\u015flanadi (qoida 1.0 s)",
-"Qoida: ESLATMA subtitle 22.72s: oxirgi s\u00f6z 0.40 s turadi, keyingi yozuv bo\u015flanadi (qoida 1.0 s)",
-"Qoida: ESLATMA subtitle 24.14s: oxirgi s\u00f6z 0.14 s turadi, keyingi yozuv bo\u015flanadi (qoida 1.0 s)",
-"Qoida: ESLATMA subtitle 26.28s: oxirgi s\u00f6z 0.84 s turadi, keyingi yozuv bo\u015flanadi (qoida 1.0 s)",
-"Qoida: ESLATMA subtitle 39.28s: oxirgi s\u00f6z 0.67 s turadi, keyingi yozuv bo\u015flanadi (qoida 1.0 s)",
-"Qoida: ESLATMA subtitle 44.18s: oxirgi s\u00f6z 0.16 s turadi, keyingi yozuv bo\u015flanadi (qoida 1.0 s)",
-"Qoida: ESLATMA subtitle 45.92s: oxirgi s\u00f6z 0.22 s turadi, keyingi yozuv bo\u015flanadi (qoida 1.0 s)",
-"Qoida: ESLATMA subtitle 48.36s: oxirgi s\u00f6z 0.38 s turadi, keyingi yozuv bo\u015flanadi (qoida 1.0 s)",
-"Qoida: ESLATMA subtitle 51.50s: oxirgi s\u00f6z 0.72 s turadi, keyingi yozuv bo\u015flanadi (qoida 1.0 s)",
-"Qoida: ESLATMA subtitle 7.70s: oxirgi s\u00f6z 0.58 s turadi, keyingi yozuv bo\u015flanadi (qoida 1.0 s)",
-"Qoida: ESLATMA subtitle 9.52s: oxirgi s\u00f6z 0.30 s turadi, keyingi yozuv bo\u015flanadi (qoida 1.0 s)",
 "Qoida: XATO badge 29.40s: q\u00f6l ni 20% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
 "Qoida: XATO subtitle 11.90s: q\u00f6l ni 8% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
-"Qoida: XATO subtitle 16.15s: q\u00f6l ni 100% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
-"Qoida: XATO subtitle 17.54s: q\u00f6l ni 100% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
-"Qoida: XATO subtitle 19.90s: q\u00f6l ni 71% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
-"Qoida: XATO subtitle 21.38s: q\u00f6l ni 85% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
-"Qoida: XATO subtitle 22.72s: q\u00f6l ni 57% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
-"Qoida: XATO subtitle 24.14s: q\u00f6l ni 90% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
+"Qoida: XATO subtitle 16.30s: q\u00f6l ni 100% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
+"Qoida: XATO subtitle 19.90s: q\u00f6l ni 78% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
+"Qoida: XATO subtitle 22.72s: q\u00f6l ni 76% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
 "Qoida: XATO subtitle 26.28s: yuz ni 6% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
-"Qoida: XATO subtitle 44.18s: q\u00f6l ni 12% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
-"Qoida: XATO subtitle 45.92s: q\u00f6l ni 8% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
-"Qoida: XATO subtitle 48.36s: q\u00f6l ni 100% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
+"Qoida: XATO subtitle 44.18s: q\u00f6l ni 10% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
 "Rang korreksiyasi (grade) taxminiy: Brightness & Contrast + Vibrance + Sharpen.",
 "Raqam gradienti Ramp + Set Matte bilan qilingan, o\u00e7 qirra (rim) y\u00f6q.",
 "\u015erift \u00f6rnatilgan b\u00f6li\u015fi kerak: Manrope (Manrope-Bold, Manrope-ExtraBold, Manrope-SemiBold, Manrope-Medium)."

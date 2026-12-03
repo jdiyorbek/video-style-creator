@@ -73,6 +73,7 @@ Körinişi: Bold 108, oq, markazda, 1–3 söz. Ikki kiriş uslubi bor:
 
 - Qatorning joyi oldindan markazlanadi: sözlar yakuniy joyida çiqadi, matn "surilmaydi".
 - **Gap (chunk) böyiça yoziliş** [foydalanuvçi qarori, 2026-12-03]: gap boşlanişi bilan butun gap bir tekis yozila boşlaydi va oxirgi söz aytilganda (+0.35 s) tugaydi. Har söz özi aytilişini kutmaydi. Tezlik gapdan hisoblanadi, 6–26 harf/s oraliğida (`style.json` → `typewriter.pace`).
+- Töliq gap kamida 1.0 s turadi: kerak bölsa typewriter 34 harf/s gaça tezlaşadi, blur stagger 0.04 s gaça qisqaradi (`pace_max_rate`, `stagger_min`).
 
 ### C3. Subtitr, 2-qator
 Medium 66, oq, 2–4 söz. Kiriş 1-qator bilan bir xil uslubda, sözlar nutq vaqti böyiça davom etadi.

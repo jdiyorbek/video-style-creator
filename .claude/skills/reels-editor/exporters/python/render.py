@@ -172,15 +172,22 @@ def layout_lines(l1, l2, cy):
             x += ww + sp
     return out
 
+def read_deadline(ev):
+    """Rule (user, 2026-12-03): the whole phrase must be fully on screen READ_HOLD s before the block leaves,
+    otherwise the last words vanish before the viewer reads them. Returns the latest time the text may finish."""
+    return ev['end'] - READ_HOLD
+
 def typewriter_pace(ev, items):
     """Typewriter with pace "chunk": the whole phrase types out evenly from the phrase start (t0),
     finishing as the last word is spoken, instead of each word waiting for its own spoken time.
+    It never finishes later than read_deadline (types faster, up to pace_max_rate).
     Sets it['t'] per word and returns the letters-per-second rate."""
     tw = comp('subtitle')['enter']['typewriter']; rate = tw['rate_chars_per_s']
     if tw.get('pace') != 'chunk' or not items: return rate
     n = sum(len(it['w']) for it in items) + len(items) - 1          # one letter of pause between words
-    span = max(items[-1]['t'] + tw.get('pace_tail', 0.35) - ev['t0'], 0.1)
-    rate = min(rate, max(tw.get('pace_min_rate', 6), n / span))
+    finish = min(items[-1]['t'] + tw.get('pace_tail', 0.35), read_deadline(ev))
+    span = max(finish - ev['t0'], 0.1)
+    rate = max(tw.get('pace_min_rate', 6), min(tw.get('pace_max_rate', rate), n / span))
     c = 0
     for it in items:
         it['t'] = ev['t0'] + c / rate; c += len(it['w']) + 1
@@ -189,12 +196,23 @@ def typewriter_pace(ev, items):
 def subtitle_pace(ev, items):
     """Rule (user, 2026-12-03): a phrase (chunk) starts showing as soon as the phrase starts; words do not
     wait for their own spoken time. typewriter: even typing over the phrase. blur_words: words cascade
-    from t0 with a fixed stagger. Returns the typewriter rate (or None)."""
+    from t0 with a fixed stagger, tightened so the last word is in by read_deadline. Returns the typewriter rate (or None)."""
     if ev['enter'] == 'typewriter': return typewriter_pace(ev, items)
     b = comp('subtitle')['enter']['blur_words']
-    if b.get('pace') == 'chunk':
-        for i, it in enumerate(items): it['t'] = ev['t0'] + i * b['stagger']
+    if b.get('pace') == 'chunk' and items:
+        st = b['stagger']
+        if len(items) > 1:
+            room = read_deadline(ev) - b['duration'] - ev['t0']
+            st = max(b.get('stagger_min', 0.04), min(st, room / (len(items) - 1)))
+        for i, it in enumerate(items): it['t'] = ev['t0'] + i * st
     return None
+
+def text_shown_at(ev, items):
+    """Time when the whole phrase is fully on screen (after subtitle_pace)."""
+    if ev['enter'] == 'typewriter':
+        rate = ev.get('_rate') or comp('subtitle')['enter']['typewriter']['rate_chars_per_s']
+        return items[-1]['t'] + len(items[-1]['w']) / rate
+    return items[-1]['t'] + comp('subtitle')['enter']['blur_words']['duration']
 
 def word_blur_in(it, t, alpha_mul, extra_blur):
     b = comp('subtitle')['enter']['blur_words']
@@ -578,8 +596,12 @@ def enforce_rules():
                 RULES.append('%s: öqiş uçun oxiri %.2f -> %.2f s' % (name, ev['end'], new)); ev['end'] = new
             if ev['end'] > nxt + 0.01 and nxt > ev['t0']:      # one text block at a time: exit ends before the next starts
                 RULES.append('%s: keyingi yozuv bilan ustma-ust tuşmasligi uçun oxiri %.2f -> %.2f s' % (name, ev['end'], nxt)); ev['end'] = round(nxt, 3)
-            if ev['end'] - last < READ_HOLD - 0.01:
-                RULES.append('ESLATMA %s: oxirgi söz %.2f s turadi, keyingi yozuv boşlanadi (qoida %.1f s)' % (name, ev['end'] - last, READ_HOLD))
+            items = layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy'])
+            ev['_rate'] = subtitle_pace(ev, items)
+            hold = ev['end'] - text_shown_at(ev, items)
+            if hold < READ_HOLD - 0.03:
+                RULES.append('XATO %s: töliq gap faqat %.2f s turadi (kamida %.1f s kerak) - bu gap uzun, qisqartir yoki böl' % (name, hold, READ_HOLD))
+            ev.pop('_rate', None)
 
 
 OBJECTS = []

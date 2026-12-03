@@ -69,6 +69,7 @@
           "standard": "C2 B-uslub",
           "rate_chars_per_s": 26,
           "pace": "chunk", "pace_tail": 0.35, "pace_min_rate": 6,
+          "pace_max_rate": 34,
           "color_from": "accent",
           "color_to": "text",
           "color_delay": 0.12,
@@ -78,6 +79,7 @@
         "blur_words": {
           "standard": "C2 A-uslub",
           "pace": "chunk", "stagger": 0.09,
+          "stagger_min": 0.04,
           "duration": 0.34,
           "ease": "out_expo",
           "offset_x_rel": 0.15,
