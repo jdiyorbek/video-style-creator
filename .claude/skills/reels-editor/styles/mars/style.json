@@ -1,0 +1,196 @@
+{
+  "format": "video-style/1",
+  "id": "mars",
+  "name": "Mars",
+  "version": "0.2.0",
+  "status": "draft",
+  "doc": "STYLE.md",
+
+  "canvas": { "width": 1080, "height": 1920 },
+
+  "colors": {
+    "text": "#FFFFFF",
+    "primary": "#F04014",
+    "accent": "#F05028",
+    "number_top": "#FF4F21",
+    "number_bottom": "#FA9868",
+    "number_rim": "#FFE4D6",
+    "border": "#FFFFFFAA",
+    "shadow": "#000000",
+    "flash": "#FFFDF8",
+    "leak": "#FFD678",
+    "pixel_tint_top": "#FFBE3C",
+    "pixel_tint_bottom": "#FA4628"
+  },
+
+  "brand_slots": {
+    "accent_color": { "replaces": ["primary", "accent", "number_top"], "derive": { "number_bottom": "lighten:0.35" } },
+    "font": { "role": "display" },
+    "logo": { "part": "hook", "t": 0.0, "width_rel": 0.55, "cy": 1300, "enter": "rise_blur" }
+  },
+
+  "fonts": {
+    "display": { "family": "Gilroy", "fallback_family": "Manrope", "file": "fonts/Manrope.ttf",
+                 "postscript": { "Bold": "Manrope-Bold", "ExtraBold": "Manrope-ExtraBold", "SemiBold": "Manrope-SemiBold", "Medium": "Manrope-Medium" } },
+    "glyph_map": { "ʻ": "‘", "ʼ": "’" }
+  },
+
+  "easing": {
+    "out": [0.33, 1.0, 0.68, 1.0],
+    "out_expo": [0.16, 1.0, 0.3, 1.0],
+    "in_out": [0.65, 0.0, 0.35, 1.0],
+    "linear": [0.0, 0.0, 1.0, 1.0]
+  },
+
+  "layout": {
+    "safe": { "top": 220, "bottom": 350, "side": 120 },
+    "text_cy_default": 1340
+  },
+
+  "readability": {
+    "shadow": { "radius": 18, "offset_y": 4 },
+    "scrim": { "blur": 70, "margin_x": 90, "height_one_line": 200, "height_two_lines": 300, "dy": -40, "number_height": 380, "number_dy": 40 }
+  },
+
+  "footage": {
+    "grade": { "contrast": 1.06, "saturation": 1.2, "brightness": 0.005, "sharpen": 0.5 },
+    "punch_in": 1.18,
+    "wide_blur_bg": { "dim": 0.55, "blur": 10 }
+  },
+
+  "components": {
+    "subtitle": {
+      "standard": "C2,C3",
+      "line1": { "size": 108, "weight": "Bold", "dy": -110 },
+      "line2": { "size": 66, "weight": "Medium", "dy": 28 },
+      "color": "text",
+      "enter": {
+        "typewriter": {
+          "standard": "C2 B-uslub",
+          "rate_chars_per_s": 26,
+          "pace": "chunk", "pace_tail": 0.35, "pace_min_rate": 6,
+          "pace_max_rate": 34,
+          "color_from": "accent",
+          "color_to": "text",
+          "color_delay": 0.12,
+          "color_duration": 0.28,
+          "color_ease": "out"
+        },
+        "blur_words": {
+          "standard": "C2 A-uslub",
+          "pace": "chunk", "stagger": 0.09,
+          "stagger_min": 0.04,
+          "duration": 0.34,
+          "ease": "out_expo",
+          "offset_x_rel": 0.15,
+          "blur": 16,
+          "opacity_speed": 1.6
+        }
+      },
+      "exit": { "duration": 0.2, "blur": 10 },
+      "shadow_strength_default": 0.0
+    },
+
+    "number": {
+      "standard": "C5",
+      "size": 200,
+      "weight": "Bold",
+      "gradient": ["number_top", "number_bottom"],
+      "rim": { "color": "number_rim", "width": 5, "strength": 0.55 },
+      "glow_shadow": { "radius": 10, "strength": 0.45, "offset_y": 4 },
+      "format": { "thousands": "," },
+      "enter": { "type": "count_scale", "scale_from": 0.3, "scale_ease": "out", "count_ease": "out_expo", "opacity_speed": 4, "blur": 9 },
+      "recount": { "count_ease": "out_expo", "motion_blur": 70 },
+      "exit": { "duration": 0.2, "blur": 10 },
+      "caption": { "dy": 120, "line": "line2", "enter": "blur_words" }
+    },
+
+    "badge": {
+      "standard": "C6",
+      "fill": "primary",
+      "gradient_strength": 0.22,
+      "border": { "color": "border", "width": 3 },
+      "tile": { "size": 168, "radius": 34, "num_size": 118, "num_size_long": 92, "num_weight": "ExtraBold" },
+      "label": { "size": 64, "weight": "SemiBold", "italic_shear": 0.2, "height": 116, "radius": 26, "pad_left": 70, "pad_right": 40, "overlap": 40 },
+      "shadow": { "radius": 14, "strength": 0.4, "offset_y": 8 },
+      "enter": {
+        "type": "fly",
+        "duration": 0.2,
+        "ease": "out",
+        "motion_blur_samples": 10,
+        "from": {
+          "right": { "dx": 900, "dy": 0, "rot": 0 },
+          "bottom": { "dx": 0, "dy": 420, "rot": 0 },
+          "bottomleft": { "dx": -700, "dy": 420, "rot": -9 }
+        },
+        "rotate_settle": 0.33,
+        "overshoot_deg": 2.5
+      },
+      "exit": { "type": "fade", "duration": 0.17 }
+    },
+
+    "pill": {
+      "standard": "C7",
+      "fill": "primary",
+      "gradient_strength": 0.22,
+      "border": { "color": "border", "width": 3 },
+      "text": { "size": 78, "weight": "Bold" },
+      "height_mul": 1.5,
+      "pad_x": 32,
+      "radius": 22,
+      "shadow": { "radius": 12, "strength": 0.4, "offset_y": 6 },
+      "enter": "badge",
+      "exit": "badge"
+    },
+    "hook_card": {
+      "standard": "Hook tablosi [foydalanuvçi reference'i, 2026-12-03]: Hook'da subtitr örniga bitta tablo, savolning qisqa (ma'nosi saqlangan) varianti",
+      "text": {"size": 124, "weight": "ExtraBold", "uppercase": true, "line_gap": 0.98,
+               "gradient": ["#FFB57E", "#F2581C"], "shadow": {"radius": 6, "strength": 0.45, "offset_y": 3}},
+      "plate": {"fill": "#3A190C", "gradient_strength": 0.3, "opacity": 0.9, "radius": 26, "pad_x": 40, "pad_y": 28,
+                "border": {"color": "#E9642C", "width": 4}},
+      "shadow": {"radius": 18, "strength": 0.45, "offset_y": 10},
+      "enter": {"duration": 0.55, "dy": 110, "ease": "out", "opacity_duration": 0.35},
+      "float": {"amp": 9, "period": 2.6},
+      "exit": "cut"
+    }
+  },
+
+  "transitions": {
+    "ref_fps": 30,
+    "flash": {
+      "standard": "D oq çaqnaş",
+      "pre_frames": 4, "pre_power": 1.4,
+      "hold_frames": 2,
+      "post_white": [0.55, 0.25, 0.08],
+      "post_leak": 0.5
+    },
+    "mosaic_cut": {
+      "standard": "D mozaika kesib ötiş [foydalanuvçi qarori, 2026-12-03, namuna kadri bilan]",
+      "pre_frames": 10,
+      "post_frames": 10,
+      "mid_power": 1.8,
+      "half_width": 0.7,
+      "blocks": [40, 48, 54, 54, 54],
+      "opacity": [0.7, 0.9, 1, 1, 1],
+      "white": {"color": "flash", "keys": [[-5, 0], [-3, 0.4], [-1, 0.8], [0, 0.92], [1, 0.92], [3, 0.5], [5, 0.15], [6, 0]]},
+      "cubes": {"color": "primary", "level": 2, "share": 0.025, "run_max": 4, "seed": 7}
+    },
+    "diag": {
+      "standard": "D diagonal kesib ötiş [foydalanuvçi qarori, 2026-12-03]",
+      "color": "primary",
+      "pre_frames": 6,
+      "hold_frames": 1,
+      "post_frames": 6,
+      "ease_in_power": 2.2,
+      "ease_out_power": 2.2
+    },
+    "pixel": {
+      "standard": "D piksel çaqnaş",
+      "block": 54,
+      "tint_strength": 0.75,
+      "pre_frames": 5, "pre_pixel_from": -3, "pre_white": 0.6,
+      "hold_frames": 2,
+      "post": [0.85, 0.6, 0.38, 0.2, 0.08], "post_pixel_frames": 3, "post_white": 0.35
+    }
+  }
+}
