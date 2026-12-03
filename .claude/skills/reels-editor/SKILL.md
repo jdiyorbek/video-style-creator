@@ -52,7 +52,8 @@ Birinçi montaj qilişdan oldin, har yangi videoda, şu tekşiruv töliq qilinad
    - asosiy rang va ta'kid rangi qanday bölsin (brend rangi bormi);
    - sözlar qanday çiqsin: gap boşidan (chunk) yoki har söz aytilganda; typewriter, blur yoki boşqa kiriş;
    - matn qayerda tursin (past, örta, tepa) va qança katta;
-   - video turi: organik Reels yoki reklama.
+   - video turi: organik Reels yoki reklama;
+   - subtitrni qisqartiraymi, yöqmi (standart: qisqartirilmaydi, faqat uzun gap qisqaradi yoki bölinadi).
    Javoblarni `timeline.json` dagi `style_overrides` va `notes` ga yoz. Foydalanuvçi "özing hal qil" desa, stildagi qiymatlar qoladi.
 7. **Qisqa hisobot.** Montajni boşlaşdan oldin özing uçun (sörasa, foydalanuvçiga ham) yoz: xavfsiz zona qiymatlari, har kadrdagi asosiy obyekt, har kadr uçun tanlangan yozuv zonasi, muammoli kadrlar va yeçimi.
 
@@ -95,7 +96,7 @@ Instagram interfeysi kadrning çetlarini yopadi. Manbalarda raqamlar har xil, ş
   - Gapiruvçi oxirgi sözni aytib bölgandan keyin ham matn yana **1–2 s** turadi. Gap tugadi deb matn darhol yöqolmaydi.
   - Yangi blok kelsa, eskisi ketadi (bir vaqtda bitta blok). Lekin eskisi öqiş vaqtini ötamagan bölsa, yangi blok bir oz keçiktiriladi yoki eski blok qisqartirilmasdan qoladi.
   - Gap juda tez bölsa, ekranga kamroq söz çiqariladi (faqat kalit ibora), lekin matn tez yöqolmaydi.
-- Faqat kalit iboralar çiqadi, har söz emas.
+- **Subtitr qisqartirilmaydi** [foydalanuvçi qarori, 2026-12-03]: bitta kontekstli 5–6 sözlik gap töliq çiqadi, qanday aytilgan bölsa şunday (masalan "Biz bankka hisob-kitobimizni topshiryapmiz", "Hisobotni topshirsak" emas). Faqat gap uzun bölsa (taxminan 7+ söz yoki ekranga sığmasa) qisqartiriladi yoki bir neça chunkka bölinadi; bölganda har chunk özi tuşunarli gap bölsin. ASR xato yozgan sözlarni tuzat, lekin ma'noni özgartirma; noaniq joyni foydalanuvçiga ayt.
 - Element söz aytilgan kadrda yoki 2–3 kadr oldinroq çiqadi.
 - **Gap (chunk) böyiça çiqiş** [foydalanuvçi qarori, 2026-12-03]: subtitr gapi (chunk) boşlanişi bilan çiqa boşlaydi. Sözlar har biri özi aytilişini kutmaydi: typewriter butun gapni bir tekis yozadi (oxirgi söz aytilganda tugaydi), blur bilan çiqadigan sözlar gap boşidan ketma-ket (stagger) oqib keladi. Kod: `render.subtitle_pace`, qiymatlar stilning `style.json` ida (`pace`).
 - Yangi blok boşlanganda eski blokning çiqişi tugagan bölişi kerak: ikki yozuv ustma-ust körinmaydi. Kod buni avtomatik tuzatadi (eski blok oxirini surib).
