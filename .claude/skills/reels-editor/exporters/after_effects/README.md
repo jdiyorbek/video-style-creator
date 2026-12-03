@@ -24,10 +24,11 @@ python3 build_jsx.py ../../../../../sinovlar/<nom>/timeline.json ../../../../../
 - Typewriter: matn animatori + Expression Selector: har harf Python'dagi formula bilan çiqadi va rangi stilning bezier easing'i bilan almaşadi.
 - Counter: Slider Control + Source Text expression.
 - Raqam gradienti: Ramp + Set Matte. Ramp nuqtalari qatlam koordinatasida (matn tayanç çizigi = 0), raqam siyohining tepasidan pastigaça.
-- Beyj va plaşka: prekomp + AE motion blur.
+- Beyj va plaşka: prekomp + AE motion blur. Matn anchor'i harf siyohining markazida (PIL bilan ölçanadi), Python'dagidek.
 - Ötişlar: oq solid / adjustment layer, HOLD keyframe'lar, Mosaic, Linear Wipe.
 
 ## Taxminiy joylar (Python render'dan farqi)
+- Beyj yozuvining qiyaligi AE'ning Faux Italic'i bilan (Python'da 0.2 shear, ≈11°): burçagi sal farq qilişi mumkin.
 - Rang korreksiyasi: Brightness & Contrast + Vibrance + Sharpen (aynan emas).
 - Raqamning oç qirrasi (rim) yöq.
 - Blur kuçi ≈ ×2 koeffitsiyent bilan ötkazilgan.
