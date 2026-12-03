@@ -48,7 +48,13 @@ Birinçi montaj qilişdan oldin, har yangi videoda, şu tekşiruv töliq qilinad
 3. **Asosiy obyektni aniqla.** Har kadrda (har kesişdan keyin) yuz, qöllar va mahsulot qayerda turadi: `python/detect.py` bilan, mahsulotni kontakt varaqdan körib `shots[].protect` ga yoz (2.4).
 4. **Yozuv joyini oldindan tanla.** Har kadr uçun yozuv qayerga tuşişini aniqla: xavfsiz zona içida va asosiy obyektni yopmaydigan böş soha (stil joyi, past yoki tepa). Böş soha yöq bölsa, avval crop'ni özgartir (1.5).
 5. **Öqiş vaqtini reja qil.** Har subtitr gap tugagaç kamida 1 s turişi kerak (1.4). Yozuvlar ketma-ket zič bölsa, buni oldindan bil.
-6. **Qisqa hisobot.** Montajni boşlaşdan oldin özing uçun (sörasa, foydalanuvçiga ham) yoz: xavfsiz zona qiymatlari, har kadrdagi asosiy obyekt, har kadr uçun tanlangan yozuv zonasi, muammoli kadrlar va yeçimi.
+6. **Foydalanuvçidan söra** (u aytmagan bölsa, montajdan oldin bir xabarda):
+   - asosiy rang va ta'kid rangi qanday bölsin (brend rangi bormi);
+   - sözlar qanday çiqsin: gap boşidan (chunk) yoki har söz aytilganda; typewriter, blur yoki boşqa kiriş;
+   - matn qayerda tursin (past, örta, tepa) va qança katta;
+   - video turi: organik Reels yoki reklama.
+   Javoblarni `timeline.json` dagi `style_overrides` va `notes` ga yoz. Foydalanuvçi "özing hal qil" desa, stildagi qiymatlar qoladi.
+7. **Qisqa hisobot.** Montajni boşlaşdan oldin özing uçun (sörasa, foydalanuvçiga ham) yoz: xavfsiz zona qiymatlari, har kadrdagi asosiy obyekt, har kadr uçun tanlangan yozuv zonasi, muammoli kadrlar va yeçimi.
 
 Render paytida kod (`enforce_rules`) şu qoidalarni yana bir bor tekşiradi. `[qoida] XATO` çiqsa, video tayyor hisoblanmaydi: sababini tuzat yoki foydalanuvçiga ayt. Lekin kod tekşiruvi şu 0-bölimning örnini bosmaydi, montajga tekşiruvdan keyin kiriladi.
 
@@ -91,6 +97,8 @@ Instagram interfeysi kadrning çetlarini yopadi. Manbalarda raqamlar har xil, ş
   - Gap juda tez bölsa, ekranga kamroq söz çiqariladi (faqat kalit ibora), lekin matn tez yöqolmaydi.
 - Faqat kalit iboralar çiqadi, har söz emas.
 - Element söz aytilgan kadrda yoki 2–3 kadr oldinroq çiqadi.
+- **Gap (chunk) böyiça çiqiş** [foydalanuvçi qarori, 2026-12-03]: subtitr gapi (chunk) boşlanişi bilan çiqa boşlaydi. Sözlar har biri özi aytilişini kutmaydi: typewriter butun gapni bir tekis yozadi (oxirgi söz aytilganda tugaydi), blur bilan çiqadigan sözlar gap boşidan ketma-ket (stagger) oqib keladi. Kod: `render.subtitle_pace`, qiymatlar stilning `style.json` ida (`pace`).
+- Yangi blok boşlanganda eski blokning çiqişi tugagan bölişi kerak: ikki yozuv ustma-ust körinmaydi. Kod buni avtomatik tuzatadi (eski blok oxirini surib).
 - Matn yuzni, oğizni va mikrofonni yopmaydi.
 - Matn har kadrda öqilişi kerak. Öqilmasa, stilning B7 yeçimi işlatiladi.
 - **Blur va soya çeti kesilmaydi (buzilmaydi):** söz kirişda yoki çiqişda blur bölganda, soya yoki glow bölganda, uning yumşoq çeti heç qaçon to'rtburçak bölib kesilmaydi, söz qutiga solingandek körinmaydi. Kod buni tekşiradi (`check_edges`): har element eng kuçli blur bilan çizilib, rasm çeti şaffofligi ölçanadi.

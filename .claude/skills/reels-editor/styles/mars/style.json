@@ -77,10 +77,11 @@
         },
         "blur_words": {
           "standard": "C2 A-uslub",
-          "duration": 0.23,
-          "ease": "out",
-          "offset_x_rel": 0.25,
-          "blur": 14,
+          "pace": "chunk", "stagger": 0.09,
+          "duration": 0.34,
+          "ease": "out_expo",
+          "offset_x_rel": 0.15,
+          "blur": 16,
           "opacity_speed": 1.6
         }
       },

@@ -64,7 +64,7 @@ Körinişi: Bold 108, oq, markazda, 1–3 söz. Ikki kiriş uslubi bor:
 **A-uslub: söz-söz blur** (asosiy) [ölçangan]
 | Kiriş | Masofa | Davomiyligi | Velocity | Töxtaşi | Effekt | Turğan holat | Ketiş | Ovoz |
 |---|---|---|---|---|---|---|---|---|
-| har söz nutq bilan birga, öz joyida oçiladi | söz kengligining 25% öngdan çapga | 0.23 s (7 kadr) | ease-out cubic | yumşoq | blur 14 px → 0, şaffoflik 0 → 1 | qimirlamaydi | joyida fade + yengil blur, 0.12–0.25 s | yöq ⚠ |
+| gap boşidan sözlar ketma-ket (stagger 0.09 s), öz joyida oçiladi [foydalanuvçi qarori, 2026-12-03; namunada: nutq bilan birga] | söz kengligining 15% öngdan çapga | 0.34 s (8–9 kadr) | ease-out expo | yumşoq | blur 16 px → 0, şaffoflik 0 → 1 | qimirlamaydi | joyida fade + yengil blur, 0.12–0.25 s | yöq ⚠ |
 
 **B-uslub: typewriter** (stil imzosi) [ölçangan]
 | Kiriş | Masofa | Davomiyligi | Velocity | Töxtaşi | Effekt | Turğan holat | Ketiş | Ovoz |

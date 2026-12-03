@@ -186,6 +186,16 @@ def typewriter_pace(ev, items):
         it['t'] = ev['t0'] + c / rate; c += len(it['w']) + 1
     return rate
 
+def subtitle_pace(ev, items):
+    """Rule (user, 2026-12-03): a phrase (chunk) starts showing as soon as the phrase starts; words do not
+    wait for their own spoken time. typewriter: even typing over the phrase. blur_words: words cascade
+    from t0 with a fixed stagger. Returns the typewriter rate (or None)."""
+    if ev['enter'] == 'typewriter': return typewriter_pace(ev, items)
+    b = comp('subtitle')['enter']['blur_words']
+    if b.get('pace') == 'chunk':
+        for i, it in enumerate(items): it['t'] = ev['t0'] + i * b['stagger']
+    return None
+
 def word_blur_in(it, t, alpha_mul, extra_blur):
     b = comp('subtitle')['enter']['blur_words']
     dt = t - it['t']
@@ -201,7 +211,7 @@ def draw_subtitle(layer, ev, t):
     out_p = clamp01((t - end) / ex['duration']) if t > end else 0
     if '_lay' not in ev:
         ev['_lay'] = layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy'])
-        if ev['enter'] == 'typewriter': ev['_rate'] = typewriter_pace(ev, ev['_lay'])
+        ev['_rate'] = subtitle_pace(ev, ev['_lay'])
     items = ev['_lay']
     sc = ST['readability']['scrim']
     vis = clamp01((t - ev['t0']) / 0.2) * (1 - out_p)
@@ -566,6 +576,8 @@ def enforce_rules():
             if ev['end'] < want and nxt > ev['end'] + 0.01:
                 new = round(min(want, nxt), 3)
                 RULES.append('%s: öqiş uçun oxiri %.2f -> %.2f s' % (name, ev['end'], new)); ev['end'] = new
+            if ev['end'] > nxt + 0.01 and nxt > ev['t0']:      # one text block at a time: exit ends before the next starts
+                RULES.append('%s: keyingi yozuv bilan ustma-ust tuşmasligi uçun oxiri %.2f -> %.2f s' % (name, ev['end'], nxt)); ev['end'] = round(nxt, 3)
             if ev['end'] - last < READ_HOLD - 0.01:
                 RULES.append('ESLATMA %s: oxirgi söz %.2f s turadi, keyingi yozuv boşlanadi (qoida %.1f s)' % (name, ev['end'] - last, READ_HOLD))
 

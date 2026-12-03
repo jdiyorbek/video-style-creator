@@ -76,7 +76,7 @@ def exit_keys(end, base_opacity=100):
 def subtitle_layers(ev):
     cs = R.comp('subtitle'); ex = cs['exit']
     items = R.layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy'])
-    rate_ev = R.typewriter_pace(ev, items) if ev['enter'] == 'typewriter' else None
+    rate_ev = R.subtitle_pace(ev, items)
     rd = readability(ev['t0'])
     out = []
     if rd.get('scrim'):
