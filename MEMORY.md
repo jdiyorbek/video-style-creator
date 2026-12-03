@@ -18,6 +18,7 @@ Oxirgi yangilaniş: 2026-12-03
 
 ## Stillar
 - **Style Creator** (.claude/skills/style-creator/): stil yasaydigan skill. Har stil Hook → Body → CTA ga bölinadi, `shablon.md` bölimlari bilan yoziladi. Qoidalar: ≤2 şrift oilasi, ≤3 rang (60-30-10), brendga boğlanmaydi (logo faqat slot).
+- **Reels Editor** (.claude/skills/reels-editor/): stilni xom videoga qöllab tayyor Reels qiladi (ASR → Hook/Body/CTA → config → render → tekşiruv).
 - **Mars** (arxivda: arxiv/mars/, skill sifatida yuklanmaydi): gapiruvçi Reels. Oq matn kökrakda, töq sariq-qizil ta'kid (#F04014), typewriter va söz-söz blur, 0 dan counter, uçib keladigan beyjlar, oq va piksel çaqnaş ötişlari.
   - Render dvigateli: arxiv/mars/engine/mars_render.py (Python+PIL+ffmpeg, config JSON bilan). Namuna config: vektor_cfg.py. Şrift: Manrope (Gilroy örniga).
 

@@ -15,5 +15,6 @@ Keyin skill'ning özi: qadamlar, qoidalar, misollar.
 
 ## Hozirgi skill'lar
 - **style-creator** (Style Creator): yangi video stil yasaydigan skill (Hook / Body / CTA, `shablon.md`).
+- **reels-editor** (Reels Editor): xom videoni tanlangan stil böyiça tayyor Reels'ga aylantiradi.
 
 Arxivdagi eski stillar: `arxiv/` (skill sifatida yuklanmaydi).
