@@ -33,6 +33,17 @@ def ps(weight):
 def blur_ae(px):  # PIL gaussian radius -> AE blurriness (approx.)
     return round(px * 2.0, 2)
 
+def bezier_expr(b):
+    """AE expression: function bz(x) = style cubic-bezier easing (same solver idea as stylelib.bezier)."""
+    x1, y1, x2, y2 = b
+    return ('function bz(x) { var t = x;\n'
+            '  for (var i = 0; i < 10; i++) {\n'
+            '    var fx = 3*%s*t*(1-t)*(1-t) + 3*%s*t*t*(1-t) + t*t*t - x;\n'
+            '    var dx = 3*%s*(1-t)*(1-t) + 6*(%s-%s)*t*(1-t) + 3*(1-%s)*t*t;\n'
+            '    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n'
+            '  return 3*%s*t*(1-t)*(1-t) + 3*%s*t*t*(1-t) + t*t*t; }\n'
+            % (x1, x2, x1, x2, x1, x2, y1, y2))
+
 def K(*pairs, e=None):
     return {'k': [[round(t, 4), v] for t, v in pairs], 'e': e or ['linear'] * (len(pairs) - 1)}
 
@@ -76,12 +87,19 @@ def subtitle_layers(ev):
         if ev['enter'] == 'typewriter':
             tw = cs['enter']['typewriter']; n = len(it['w']); rate = tw['rate_chars_per_s']
             L['pos'] = [x, base_y]
+            # Letter i (from 1) appears at t0 + (i-1)/rate, then fades color_from -> color_to
+            # over color_duration after color_delay, with the style's cubic-bezier (as render.py).
+            ti = '(%s + (textIndex - 1) / %s)' % (round(t0, 4), rate)
             L['animators'] = [
                 {'name': 'typewriter', 'opacity': 0,
-                 'start': K((t0, 100.0 / n), (t0 + max(n - 1, 1) / rate, 100))},
+                 'expr': 'time < %s ? selectorValue : selectorValue * 0;' % ti},
                 {'name': 'accent', 'fill': rgb(tw['color_from']),
-                 'start': K((t0 + tw['color_delay'], 0), (t0 + tw['color_delay'] + n / rate + tw['color_duration'], 100))},
+                 'expr': bezier_expr(bez(tw['color_ease'])) +
+                         'var k = Math.min(1, Math.max(0, (time - %s - %s) / %s));\nselectorValue * (1 - bz(k));'
+                         % (ti, tw['color_delay'], tw['color_duration'])},
             ]
+            if R.C(tw['color_to'])[:3] != R.C(cs['color'])[:3]:
+                WARN.append("Typewriter color_to matn rangidan farq qiladi: AE'da matn rangi işlatildi.")
             L['fx'].append({'match': 'ADBE Gaussian Blur 2', 'p': {'1': K((end, 0), (end2, blur_ae(ex['blur'])))}})
             L['opacity'] = K((end, 100), (end2, 0))
         else:
@@ -113,19 +131,23 @@ def number_layers(ev):
             % (sep.replace('"', '\\"'), suffix.replace('"', '\\"')))
     first = counts[0]
     rd = readability(t0)
+    nf = R.font(cn['size'], cn['weight'])
+    _, ink_top, _, ink_bot = nf.getbbox(R.fmt_num(counts[-1]['to']) + suffix, anchor='ls')  # px from baseline
     fxl = [{'match': 'ADBE Slider Control', 'name': 'Count', 'p': {'1': K(*keys, e=eases)}},
-           {'match': 'ADBE Ramp', 'p': {'1': [R.W / 2, ev['cy'] - cn['size'] * 0.38], '2': rgb(cn['gradient'][0]),
-                                        '3': [R.W / 2, ev['cy'] + cn['size'] * 0.38], '4': rgb(cn['gradient'][1])}},
+           {'match': 'ADBE Ramp', 'p': {'1': [0, ink_top], '2': rgb(cn['gradient'][0]),
+                                        '3': [0, ink_bot], '4': rgb(cn['gradient'][1])}},
            {'match': 'ADBE Set Matte3', 'p': {'layer_self': 1}},
-           {'match': 'ADBE Gaussian Blur 2', 'p': {'1': K((first['t'], blur_ae(en['blur'])), (first['t'] + first['dur'], 0), (end, 0), (end2, blur_ae(ex['blur'])),
-                                                                e=[bez(en['scale_ease']), 'linear', 'linear'])}},
+           {'match': 'ADBE Gaussian Blur 2', 'p': {'1': K((first['t'], blur_ae(en['blur'])), (first['t'] + first['dur'], 0), (end, 0), (end2, blur_ae(ex['blur'])))}},
            drop_shadow(max(rd.get('shadow', 0), cn['glow_shadow']['strength']))]
     if len(counts) > 1:
         mk = []; me = []
+        # Python: one-sided smear of motion_blur*(1-p) px during each recount, 0 otherwise.
+        # AE Directional Blur length is two-sided, so half of it.
+        fr = 1.0 / R.FPS
         for c in counts[1:]:
-            mk += [(c['t'], blur_ae(cn['recount']['motion_blur']) / 2), (c['t'] + c['dur'], 0)]
-            me += [bez(cn['recount']['count_ease'])]
-            if c is not counts[-1]: me.append('hold')
+            mk += [(c['t'] - fr, 0), (c['t'], cn['recount']['motion_blur'] / 2), (c['t'] + c['dur'], 0)]
+            me += ['hold', 'linear']
+            if c is not counts[-1]: me.append('linear')
         fxl.append({'match': 'ADBE Motion Blur', 'p': {'1': 90, '2': K(*mk, e=me)}})
     L = {'type': 'text', 'name': 'number', 'text': R.fmt_num(counts[-1]['to']) + suffix, 'font': ps(cn['weight']), 'size': cn['size'],
          'color': [1, 1, 1], 'justify': 'center', 'expr': expr, 'center_anchor': end,
@@ -314,7 +336,6 @@ def main(timeline_path, out_path, overrides):
         layers += {'subtitle': subtitle_layers, 'number': number_layers, 'badge': flyer_layers, 'pill': flyer_layers}[ev['type']](ev)
     for tr in R.TL['transitions']:
         layers += transition_layers(tr)
-    WARN.append('Typewriter rangi (coral -> oq) harflar böyiça keskin özgaradi, Python render\'dagi silliq ötiş taxminiy.')
     WARN.append(f"Şrift örnatilgan bölişi kerak: {R.ST['fonts']['display']['fallback_family']} ({', '.join(R.ST['fonts']['display']['postscript'].values())}).")
     D = {'title': R.TL.get('title', 'Reels'), 'w': R.W, 'h': R.H, 'fps': R.FPS, 'duration': round(total, 4),
          'sources': sources, 'layers': layers, 'warnings': sorted(set(WARN))}

@@ -21,16 +21,15 @@ python3 build_jsx.py ../../../../../sinovlar/<nom>/timeline.json ../../../../../
 - Joylaşuv (matn ölçami, qator kengligi, söz joylari) Python render bilan **bir xil kod** bilan hisoblanadi (`python/render.py`), şuning uçun joylar piksel aniqligida bir xil.
 - Easing: stildagi cubic-bezier AE keyframe ease'ga (speed + influence) ötkaziladi.
 - Effektlar match name bilan, parametrlar indeks bilan qöşiladi: AE tili (ruscha, inglizça) farq qilmaydi.
-- Typewriter: matn animatori (Range Selector Start).
+- Typewriter: matn animatori + Expression Selector: har harf Python'dagi formula bilan çiqadi va rangi stilning bezier easing'i bilan almaşadi.
 - Counter: Slider Control + Source Text expression.
-- Raqam gradienti: Ramp + Set Matte.
+- Raqam gradienti: Ramp + Set Matte. Ramp nuqtalari qatlam koordinatasida (matn tayanç çizigi = 0), raqam siyohining tepasidan pastigaça.
 - Beyj va plaşka: prekomp + AE motion blur.
 - Ötişlar: oq solid / adjustment layer, HOLD keyframe'lar, Mosaic, Linear Wipe.
 
 ## Taxminiy joylar (Python render'dan farqi)
 - Rang korreksiyasi: Brightness & Contrast + Vibrance + Sharpen (aynan emas).
 - Raqamning oç qirrasi (rim) yöq.
-- Typewriter rangi harf böyiça keskin almaşadi (Python'da silliq).
 - Blur kuçi ≈ ×2 koeffitsiyent bilan ötkazilgan.
 
 ## Tekşirilgan

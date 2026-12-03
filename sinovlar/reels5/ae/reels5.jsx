@@ -363,21 +363,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-0.0,
-11.11111111111111
-],
-[
-0.3077,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (0.0 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -386,21 +372,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-0.12,
-0
-],
-[
-0.7462,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.0 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -463,21 +435,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-0.9,
-9.090909090909092
-],
-[
-1.2846,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (0.9 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -486,21 +444,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-1.02,
-0
-],
-[
-1.7231,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -931,21 +875,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-4.9,
-25.0
-],
-[
-5.0154,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (4.9 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -954,21 +884,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-5.02,
-0
-],
-[
-5.4538,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (4.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -1045,21 +961,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-5.05,
-16.666666666666668
-],
-[
-5.2423,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (5.05 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -1068,21 +970,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-5.17,
-0
-],
-[
-5.6808,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.05 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -1159,21 +1047,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-5.3,
-20.0
-],
-[
-5.4538,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (5.3 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -1182,21 +1056,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-5.42,
-0
-],
-[
-5.8923,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -1948,21 +1808,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-12.1,
-33.333333333333336
-],
-[
-12.1769,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (12.1 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -1971,21 +1817,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-12.22,
-0
-],
-[
-12.6154,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.1 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2062,21 +1894,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-12.4,
-25.0
-],
-[
-12.5154,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (12.4 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -2085,21 +1903,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-12.52,
-0
-],
-[
-12.9538,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.4 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2176,21 +1980,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-12.9,
-14.285714285714286
-],
-[
-13.1308,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (12.9 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -2199,21 +1989,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-13.02,
-0
-],
-[
-13.5692,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2290,21 +2066,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-13.44,
-9.090909090909092
-],
-[
-13.8246,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (13.44 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -2313,21 +2075,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-13.56,
-0
-],
-[
-14.2631,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.44 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2404,21 +2152,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-13.86,
-12.5
-],
-[
-14.1292,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (13.86 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -2427,21 +2161,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-13.98,
-0
-],
-[
-14.5677,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.86 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2683,21 +2403,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-16.3,
-16.666666666666668
-],
-[
-16.4923,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (16.3 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -2706,21 +2412,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-16.42,
-0
-],
-[
-16.9308,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (16.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2797,21 +2489,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-18.0,
-16.666666666666668
-],
-[
-18.1923,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (18.0 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -2820,21 +2498,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-18.12,
-0
-],
-[
-18.6308,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.0 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2911,21 +2575,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-18.64,
-33.333333333333336
-],
-[
-18.7169,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (18.64 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -2934,21 +2584,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-18.76,
-0
-],
-[
-19.1554,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.64 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3025,21 +2661,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-19.1,
-14.285714285714286
-],
-[
-19.3308,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (19.1 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -3048,21 +2670,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-19.22,
-0
-],
-[
-19.7692,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (19.1 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3139,21 +2747,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-19.36,
-20.0
-],
-[
-19.5138,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (19.36 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -3162,21 +2756,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-19.48,
-0
-],
-[
-19.9523,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (19.36 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3298,21 +2878,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-20.05,
-12.5
-],
-[
-20.3192,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (20.05 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -3321,21 +2887,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-20.17,
-0
-],
-[
-20.7577,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (20.05 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3412,21 +2964,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-20.66,
-20.0
-],
-[
-20.8138,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (20.66 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -3435,21 +2973,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-20.78,
-0
-],
-[
-21.2523,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (20.66 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3526,21 +3050,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-21.38,
-33.333333333333336
-],
-[
-21.4569,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (21.38 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -3549,21 +3059,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-21.5,
-0
-],
-[
-21.8954,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.38 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3640,21 +3136,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-21.54,
-33.333333333333336
-],
-[
-21.6169,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (21.54 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -3663,21 +3145,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-21.66,
-0
-],
-[
-22.0554,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.54 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3754,21 +3222,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-21.7,
-12.5
-],
-[
-21.9692,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (21.7 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -3777,21 +3231,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-21.82,
-0
-],
-[
-22.4077,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.7 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3868,21 +3308,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-22.08,
-33.333333333333336
-],
-[
-22.1569,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (22.08 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -3891,21 +3317,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-22.2,
-0
-],
-[
-22.5954,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.08 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3982,21 +3394,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-22.22,
-25.0
-],
-[
-22.3354,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (22.22 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -4005,21 +3403,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-22.34,
-0
-],
-[
-22.7738,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.22 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -4609,21 +3993,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-24.5,
-25.0
-],
-[
-24.6154,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (24.5 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -4632,21 +4002,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-24.62,
-0
-],
-[
-25.0538,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.5 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -4723,21 +4079,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-24.68,
-10.0
-],
-[
-25.0262,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (24.68 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -4746,21 +4088,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-24.8,
-0
-],
-[
-25.4646,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.68 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -4837,21 +4165,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-25.94,
-20.0
-],
-[
-26.0938,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (25.94 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -4860,21 +4174,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-26.06,
-0
-],
-[
-26.5323,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (25.94 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -5994,8 +5294,8 @@ var D = {
 "match": "ADBE Ramp",
 "p": {
 "1": [
-540.0,
-1344.0
+0,
+-147
 ],
 "2": [
 1.0,
@@ -6003,8 +5303,8 @@ var D = {
 0.1294
 ],
 "3": [
-540.0,
-1496.0
+0,
+3
 ],
 "4": [
 0.9804,
@@ -6042,12 +5342,7 @@ var D = {
 ]
 ],
 "e": [
-[
-0.33,
-1.0,
-0.68,
-1.0
-],
+"linear",
 "linear",
 "linear"
 ]
@@ -6075,8 +5370,12 @@ var D = {
 "2": {
 "k": [
 [
+35.36,
+0
+],
+[
 35.4,
-70.0
+35.0
 ],
 [
 36.0,
@@ -6084,12 +5383,8 @@ var D = {
 ]
 ],
 "e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
+"hold",
+"linear"
 ]
 }
 }
@@ -6735,21 +6030,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-39.28,
-33.333333333333336
-],
-[
-39.3569,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (39.28 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -6758,21 +6039,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-39.4,
-0
-],
-[
-39.7954,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.28 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -6849,21 +6116,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-39.45,
-25.0
-],
-[
-39.5654,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (39.45 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -6872,21 +6125,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-39.57,
-0
-],
-[
-40.0038,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.45 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -6963,21 +6202,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-40.18,
-16.666666666666668
-],
-[
-40.3723,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (40.18 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -6986,21 +6211,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-40.3,
-0
-],
-[
-40.8108,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.18 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -7077,21 +6288,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-40.48,
-10.0
-],
-[
-40.8262,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (40.48 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -7100,21 +6297,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-40.6,
-0
-],
-[
-41.2646,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.48 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -7191,21 +6374,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-41.12,
-20.0
-],
-[
-41.2738,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (41.12 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -7214,21 +6383,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-41.24,
-0
-],
-[
-41.7123,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (41.12 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -7515,21 +6670,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-44.3,
-16.666666666666668
-],
-[
-44.4923,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (44.3 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -7538,21 +6679,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-44.42,
-0
-],
-[
-44.9308,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -7629,21 +6756,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-44.55,
-20.0
-],
-[
-44.7038,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (44.55 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -7652,21 +6765,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-44.67,
-0
-],
-[
-45.1423,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.55 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -7743,21 +6842,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-45.2,
-16.666666666666668
-],
-[
-45.3923,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (45.2 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -7766,21 +6851,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-45.32,
-0
-],
-[
-45.8308,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (45.2 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -8253,21 +7324,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-48.7,
-12.5
-],
-[
-48.9692,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (48.7 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -8276,21 +7333,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-48.82,
-0
-],
-[
-49.4077,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (48.7 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -8367,21 +7410,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-50.64,
-14.285714285714286
-],
-[
-50.8708,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (50.64 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -8390,21 +7419,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-50.76,
-0
-],
-[
-51.3092,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (50.64 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -8481,21 +7496,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"start": {
-"k": [
-[
-50.92,
-7.6923076923076925
-],
-[
-51.3815,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "time < (50.92 + (textIndex - 1) / 26) ? selectorValue : selectorValue * 0;"
 },
 {
 "name": "accent",
@@ -8504,21 +7505,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"start": {
-"k": [
-[
-51.04,
-0
-],
-[
-51.82,
-100
-]
-],
-"e": [
-"linear"
-]
-}
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (50.92 + (textIndex - 1) / 26) - 0.12) / 0.28));\nselectorValue * (1 - bz(k));"
 }
 ],
 "opacity": {
@@ -9906,7 +8893,6 @@ var D = {
 "warnings": [
 "Rang korreksiyasi (grade) taxminiy: Brightness & Contrast + Vibrance + Sharpen.",
 "Raqam gradienti Ramp + Set Matte bilan qilingan, o\u00e7 qirra (rim) y\u00f6q.",
-"Typewriter rangi (coral -> oq) harflar b\u00f6yi\u00e7a keskin \u00f6zgaradi, Python render'dagi silliq \u00f6ti\u015f taxminiy.",
 "\u015erift \u00f6rnatilgan b\u00f6li\u015fi kerak: Manrope (Manrope-Bold, Manrope-ExtraBold, Manrope-SemiBold, Manrope-Medium)."
 ]
 };
@@ -9929,6 +8915,7 @@ function dist(a, b) {
 // spec: {k: [[t, v], ...], e: [ease per segment]}  ease = [x1,y1,x2,y2] | "hold" | "linear"
 function setProp(prop, spec) {
     if (spec === null || spec === undefined) return;
+    if (spec.expr !== undefined) { prop.expression = spec.expr; return; }
     if (!(spec.k)) { prop.setValue(spec); return; }
     var k = spec.k, i;
     for (i = 0; i < k.length; i++) prop.setValueAtTime(k[i][0], k[i][1]);
@@ -10006,9 +8993,15 @@ function textLayer(comp, s) {
         var props = an.property("ADBE Text Animator Properties");
         if (A.opacity !== undefined) props.addProperty("ADBE Text Opacity").setValue(A.opacity);
         if (A.fill) props.addProperty("ADBE Text Fill Color").setValue(A.fill);
-        var sel = an.property("ADBE Text Selectors").addProperty("ADBE Text Selector");
-        setProp(sel.property("ADBE Text Percent Start"), A.start);
-        if (A.end !== undefined) setProp(sel.property("ADBE Text Percent End"), A.end);
+        if (A.expr) {
+            // Expression selector: per-character amount, same formula as the Python renderer.
+            var xs = an.property("ADBE Text Selectors").addProperty("ADBE Text Expressible Selector");
+            xs.property("ADBE Text Expressible Amount").expression = A.expr;
+        } else {
+            var sel = an.property("ADBE Text Selectors").addProperty("ADBE Text Selector");
+            setProp(sel.property("ADBE Text Percent Start"), A.start);
+            if (A.end !== undefined) setProp(sel.property("ADBE Text Percent End"), A.end);
+        }
     }
     if (s.center_anchor) {
         var r = l.sourceRectAtTime(s.center_anchor, false);

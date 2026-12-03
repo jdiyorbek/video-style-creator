@@ -16,6 +16,7 @@ function dist(a, b) {
 // spec: {k: [[t, v], ...], e: [ease per segment]}  ease = [x1,y1,x2,y2] | "hold" | "linear"
 function setProp(prop, spec) {
     if (spec === null || spec === undefined) return;
+    if (spec.expr !== undefined) { prop.expression = spec.expr; return; }
     if (!(spec.k)) { prop.setValue(spec); return; }
     var k = spec.k, i;
     for (i = 0; i < k.length; i++) prop.setValueAtTime(k[i][0], k[i][1]);
@@ -93,9 +94,15 @@ function textLayer(comp, s) {
         var props = an.property("ADBE Text Animator Properties");
         if (A.opacity !== undefined) props.addProperty("ADBE Text Opacity").setValue(A.opacity);
         if (A.fill) props.addProperty("ADBE Text Fill Color").setValue(A.fill);
-        var sel = an.property("ADBE Text Selectors").addProperty("ADBE Text Selector");
-        setProp(sel.property("ADBE Text Percent Start"), A.start);
-        if (A.end !== undefined) setProp(sel.property("ADBE Text Percent End"), A.end);
+        if (A.expr) {
+            // Expression selector: per-character amount, same formula as the Python renderer.
+            var xs = an.property("ADBE Text Selectors").addProperty("ADBE Text Expressible Selector");
+            xs.property("ADBE Text Expressible Amount").expression = A.expr;
+        } else {
+            var sel = an.property("ADBE Text Selectors").addProperty("ADBE Text Selector");
+            setProp(sel.property("ADBE Text Percent Start"), A.start);
+            if (A.end !== undefined) setProp(sel.property("ADBE Text Percent End"), A.end);
+        }
     }
     if (s.center_anchor) {
         var r = l.sourceRectAtTime(s.center_anchor, false);
