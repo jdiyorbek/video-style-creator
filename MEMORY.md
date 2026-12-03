@@ -14,14 +14,16 @@ Oxirgi yangilaniş: 2026-12-03
 ## Qiliş kerak
 - [ ] Mars stilini quloq bilan tekşiriş: SFX bor-yöqligi va şrift nomi (Gilroy deb taxmin qilingan)
 - [ ] Vektor AI videosidagi matnlarni tekşiriş: ismlar, "Vektor AI" yozilişi, ba'zi iboralar ASR'dan taxminiy
+- [ ] Mars stilini yangi shablon (Hook / Body / CTA) böyiça qayta tartiblaş
 - [ ] Informatsion Reels va reklama bitta stilning 2 varianti bölsinmi yoki alohida stil: qaror qiliş
 
 ## Stillar
+- **stil-yaratish** (.claude/skills/stil-yaratish/): stil yasaydigan skill. Har stil Hook → Body → CTA ga bölinadi, `shablon.md` bölimlari bilan yoziladi.
 - **Mars** (.claude/skills/mars/): gapiruvçi Reels. Oq matn kökrakda, töq sariq-qizil ta'kid (#F04014), typewriter va söz-söz blur, 0 dan counter, uçib keladigan beyjlar, oq va piksel çaqnaş ötişlari.
   - Render dvigateli: .claude/skills/mars/engine/mars_render.py (Python+PIL+ffmpeg, config JSON bilan). Namuna config: vektor_cfg.py. Şrift: Manrope (Gilroy örniga).
-- Stil karkasi (har stilda bölişi kerak bölimlar): ranglar, şriftlar, matn turlari, animatsiya, footage, full screen va fon, ötişlar, grafik elementlar, joylaşuv, ovoz, ritm, "qilma" röyxati.
 
 ## Muhim qarorlar
+- 2026-12-03: Video 3 qismga bölinadi: Hook (boşida yozuv yoki tablo), Body (gap, raqam, motion), CTA (organik: obuna/komment; reklama: pastdagi tugmani bosing). Avval stil yasaydigan skill, keyin stillar.
 - 2026-12-02: GitHub'dagi eski 45 ta repo arxivlandi va private qilindi. Ulangan ilovalar (Vercel, Render, Netlify, Cloudflare, DigitalOcean, Northflank) uzildi.
 
 ## Bajarilgan
