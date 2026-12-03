@@ -110,7 +110,7 @@ def subtitle_layers(ev):
                     'opacity': K((ev['t0'], 0), (ev['t0'] + 0.2, a), (ev['end'], a), (ev['end'] + ex['duration'], 0))})
     for it in items:
         f = it['f']; asc = f.getmetrics()[0]
-        weight = it['weight']
+        weight = it['weight']; after = []
         x, base_y, t0 = it['x'], it['y'] + asc, it['t']
         end, end2 = ev['end'], ev['end'] + ex['duration']
         L = {'type': 'text', 'name': it['w'], 'text': it['w'], 'font': ps(weight), 'size': f.size, 'color': rgb(cs['color']),
@@ -123,24 +123,27 @@ def subtitle_layers(ev):
             kk = (bezier_expr(bez(tw['color_ease'])) +
                   'var k = Math.min(1, Math.max(0, (time - %s - %s) / %s));\n' % (ti, tw['color_delay'], tw['color_duration']))
             accent = {'name': 'accent', 'fill': rgb(tw['color_from']), 'expr': kk + 'mul(selectorValue, 1 - bz(k));'}
-            gl = (tw.get('pixel') or {}).get('glitch')
-            if gl:
-                # Glitch: while a letter is colored, every `every` frames it may flash white.
-                # Integer hash only, so every JS engine (AE, node) gives the same frames.
-                accent['expr'] = kk + ('var f = Math.floor(time * %s / %s + 1e-6);\n'
-                                       'var h = (textIndex * 7919 + f * 104729) %% 97;\n'
-                                       'var a = (k > 0 && k < 1 && h < %s) ? 0 : 1 - bz(k);\n'
-                                       'mul(selectorValue, a);') % (R.FPS, gl['every'], round(97 * gl['flash']))
-            L['animators'] = [{'name': 'typewriter', 'opacity': 0, 'expr': 'mul(selectorValue, time < %s ? 1 : 0);' % ti}, accent]
             px = tw.get('pixel')
             if px:
-                # Pixel gradient: only the fill colors are pixelated, letter shapes stay sharp.
-                # Blur spreads the per-letter colors into a gradient, Mosaic turns it into blocks,
-                # Set Matte puts the sharp glyph alpha back.
-                L['fx'] += [gblur(blur_ae(px['blur'])),
-                            {'match': 'ADBE Mosaic', 'p': glitch_mosaic(px, it['t'], it['t'] + len(it['w']) / rate
-                                                                         + tw['color_delay'] + tw['color_duration'], it['w'])},
-                            {'match': 'ADBE Set Matte3', 'p': {'layer_self': 1}}]
+                # Glitch pixel: a fresh letter is drawn only by its copy with Mosaic (blocks jump every few
+                # frames), clipped to the sharp glyph (Set Matte, composite with original) -> blocks inside
+                # the letter, sharp outline, no blur. When it starts turning white the sharp layer takes over.
+                on = 'time >= %s + %s' % (ti, tw['color_delay'])
+                P = dict(L, name=it['w'] + ' piksel', pos=[x, base_y], fx=[
+                    {'match': 'ADBE Mosaic', 'p': glitch_mosaic(px, it['t'], it['t'] + len(it['w']) / rate + tw['color_delay'], it['w'])},
+                    {'match': 'ADBE Set Matte3', 'p': {'layer_self': 1, '5': 1}}])
+                P['animators'] = [{'name': 'typewriter', 'opacity': 0,
+                                   'expr': 'mul(selectorValue, (time < %s || %s) ? 1 : 0);' % (ti, on)}]
+                P['color'] = rgb(tw['color_from'])
+                P['out_t'] = it['t'] + len(it['w']) / rate + tw['color_delay'] + 0.1
+                if rd.get('shadow'): P['fx'].append(drop_shadow(rd['shadow']))
+                after = [P]   # on top of the sharp layer
+                # Under the blocks the letter is solid in a darker accent: two-tone blocks, full opacity.
+                dark = [round(c * px['under'], 4) for c in rgb(tw['color_from'])]
+                L['animators'] = [{'name': 'typewriter', 'opacity': 0, 'expr': 'mul(selectorValue, time < %s ? 1 : 0);' % ti}, accent,
+                                  {'name': 'glitch tag', 'fill': dark, 'expr': 'mul(selectorValue, %s ? 0 : 1);' % on}]
+            else:
+                L['animators'] = [{'name': 'typewriter', 'opacity': 0, 'expr': 'mul(selectorValue, time < %s ? 1 : 0);' % ti}, accent]
             L['pos'] = [x, base_y]
             if R.C(tw['color_to'])[:3] != R.C(cs['color'])[:3]:
                 WARN.append("Typewriter color_to matn rangidan farq qiladi: AE'da matn rangi işlatildi.")
@@ -156,6 +159,7 @@ def subtitle_layers(ev):
         if rd.get('shadow'):
             L['fx'].append(drop_shadow(rd['shadow']))
         out.append(L)
+        out.extend(after)
     return out
 
 

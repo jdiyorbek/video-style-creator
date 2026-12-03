@@ -174,7 +174,9 @@ def fx_apply(img, fx, t, ctx):
         return premul(c1 * (1 - k) + c2 * k, np.ones((H, W), np.float32))   # Ramp fills the whole layer
     if m == 'ADBE Set Matte3':
         if 'layer_self' in P:
-            rgb, _ = straight(img); return premul(rgb, ctx['src_alpha'])
+            rgb, a = straight(img)
+            # param 5 "Composite Matte with Original": keep the current alpha where the matte allows it
+            return premul(rgb, ctx['src_alpha'] * a if g(5, 0) else ctx['src_alpha'])
         err('Set Matte: boşqa qatlamdan matte emulyatsiya qilinmaydi'); return img
     if m == 'ADBE Motion Blur':          # Directional Blur: 0 = vertical, 90 = horizontal; length each side
         ang, L = g(1, 0), g(2, 0)
