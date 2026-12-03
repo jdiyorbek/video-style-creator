@@ -14,7 +14,7 @@ description: Qaçon işlatiliş kerakligini bir gapda yoz.
 Keyin skill'ning özi: qadamlar, qoidalar, misollar.
 
 ## Hozirgi skill'lar
-- **style-creator** (Style Creator): yangi video stil yasaydigan skill (Hook / Body / CTA, `shablon.md`).
-- **reels-editor** (Reels Editor): xom videoni tanlangan stil böyiça tayyor Reels'ga aylantiradi.
+- **style-creator** (Style Creator): stil yasaydi va uni `reels-editor/styles/<nom>/` ga soladi. Standart: `style-creator/standart.md`.
+- **reels-editor** (Reels Editor): umumiy montaj qoidalari va tanlangan stil böyiça Reels montaj qiladi.
 
-Arxivdagi eski stillar: `arxiv/` (skill sifatida yuklanmaydi).
+Stillar alohida skill emas. Tuzilma: repo ildizidagi `README.md`.

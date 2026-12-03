@@ -16,14 +16,14 @@ Oxirgi yangilaniş: 2026-12-03
 - [ ] Vektor AI videosidagi matnlarni tekşiriş: ismlar, "Vektor AI" yozilişi, ba'zi iboralar ASR'dan taxminiy
 - [ ] Informatsion Reels va reklama bitta stilning 2 varianti bölsinmi yoki alohida stil: qaror qiliş
 
-## Stillar
-- **Style Creator** (.claude/skills/style-creator/): stil yasaydigan skill. Har stil Hook → Body → CTA ga bölinadi, `shablon.md` bölimlari bilan yoziladi. Qoidalar: ≤2 şrift oilasi, ≤3 rang (60-30-10), brendga boğlanmaydi (logo faqat slot).
-- **Reels Editor** (.claude/skills/reels-editor/): stilni xom videoga qöllab tayyor Reels qiladi (ASR → Hook/Body/CTA → config → render → tekşiruv).
-- **Mars** (arxivda: arxiv/mars/, skill sifatida yuklanmaydi): gapiruvçi Reels. Oq matn kökrakda, töq sariq-qizil ta'kid (#F04014), typewriter va söz-söz blur, 0 dan counter, uçib keladigan beyjlar, oq va piksel çaqnaş ötişlari.
-  - Render dvigateli: arxiv/mars/engine/mars_render.py (Python+PIL+ffmpeg, config JSON bilan). Namuna config: vektor_cfg.py. Şrift: Manrope (Gilroy örniga).
+## Tizim
+- Tuzilma README.md da. Style Creator standart.md böyiça stil yasab, reels-editor/styles/<nom>/STYLE.md ga soladi. Reels Editor umumiy montaj qoidalari + stil böyiça montaj qiladi.
+- Render dvigateli: .claude/skills/reels-editor/engine/mars_render.py (şrift yöli va Mars ranglari hali qattiq yozilgan).
+- Stillar: hozirça yöq. Mars arxivda (arxiv/mars/, eski format).
 
 ## Muhim qarorlar
-- 2026-12-03: Qoida: öngdan qança böş joy (margin/padding) qolsa, çapdan ham şunça qoladi. Style Creator'ga 2.9-bölim qilib yozildi. Yangi qoidalar aytilsa, skill'ga qöşib boriladi.
+- 2026-12-03: Tuzilma: Style Creator stil yasaydi va Reels Editor içiga soladi (10–100 stil böliş mumkin). Har stil bir xil standartga javob beradi (A–K, har element uçun 9 animatsiya parametri). Umumiy montaj qoidalari (xavfsiz zona, kesiş) Reels Editor'da.
+- 2026-12-03: Qoida: öngdan qança böş joy (margin/padding) qolsa, çapdan ham şunça qoladi. Reels Editor'ning 1.3-bölimida (buzilmaydi). Yangi qoidalar aytilsa, skill'ga qöşib boriladi.
 - 2026-12-03: Mars arxivga (arxiv/) olindi. Stil yasaydigan skill nomi: Style Creator.
 - 2026-12-03: Video 3 qismga bölinadi: Hook (boşida yozuv yoki tablo), Body (gap, raqam, motion), CTA (organik: obuna/komment; reklama: pastdagi tugmani bosing). Avval stil yasaydigan skill, keyin stillar.
 - 2026-12-02: GitHub'dagi eski 45 ta repo arxivlandi va private qilindi. Ulangan ilovalar (Vercel, Render, Netlify, Cloudflare, DigitalOcean, Northflank) uzildi.

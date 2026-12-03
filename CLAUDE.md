@@ -4,6 +4,7 @@ Bu repo foydalanuvçining umumiy xotirasi. U ikki xil kompyuterda Claude Code bi
 
 ## Har bir sessiya boşida
 - MEMORY.md ni to'liq öqi va undagi ma'lumotlarni hisobga ol.
+- README.md ni öqi: unda tizim tuzilmasi bor (Style Creator → Reels Editor → styles/).
 
 ## Sessiya davomida va oxirida
 - Muhim qaror, yangi ma'lumot yoki qiliş kerak bölgan iş çiqsa, MEMORY.md ga qöş.
@@ -13,6 +14,7 @@ Bu repo foydalanuvçining umumiy xotirasi. U ikki xil kompyuterda Claude Code bi
 
 ## Skill'lar
 - Skill'lar .claude/skills/ papkasida turadi, har biri alohida papkada, içida SKILL.md.
+- Ikki skill bor: style-creator (stil yasaydi) va reels-editor (montaj qiladi). Stillar skill emas, ular reels-editor/styles/<nom>/STYLE.md da turadi.
 
 ## Til
 - Foydalanuvçi bilan özbekça, yangi lotin alifbosida (ö, ğ, ş, ç) gaplaş.

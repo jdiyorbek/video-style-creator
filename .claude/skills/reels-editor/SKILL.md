@@ -1,67 +1,138 @@
 ---
 name: reels-editor
-description: Reels Editor. Xom (kesilmagan) videoni tanlangan stil böyiça tayyor 9:16 Reels yoki reklama videosiga aylantiradi: nutqni yozib oladi, Hook / Body / CTA ga böladi, ekranga çiqadigan matnni tanlaydi, kesadi, grafika qöşadi va render qiladi. "Şu videoni montaj qil", "Reels qilib ber", "<stil> stilida qil" deyilganda işlat.
+description: Reels Editor. Xom (kesilmagan) videoni tayyor 9:16 Reels yoki reklama videosiga aylantiradi. Umumiy Reels montaj qoidalari (xavfsiz zonalar, kesiş, ritm, Hook / Body / CTA) va içidagi styles/ papkasidagi tanlangan stil böyiça işlaydi. "Şu videoni montaj qil", "Reels qilib ber", "<stil> stilida qil" deyilganda işlat.
 ---
 
 # Reels Editor
 
-Style Creator stil **yasaydi**, Reels Editor esa stilni **qöllaydi**. Kiriş: xom video va stil nomi. Çiqiş: tayyor `.mp4` (1080×1920, 30 fps).
+**Vazifasi:** Reels montaj qiliş. Ikki narsaga tayanadi:
+1. **Umumiy montaj qoidalari** (şu fayl, 1-bölim): har qanday Reels'ga tegişli, stilga boğliq emas.
+2. **Stil** (`styles/<nom>/STYLE.md`): video qanday körinişi va harakatlanişi. Stillarni Style Creator yasaydi va şu papkaga soladi.
 
-Stillar `.claude/skills/<stil>/SKILL.md` da turadi. Stil aytilmasa, foydalanuvçidan söra. Stil bölmasa, avval Style Creator bilan stil yasaşni taklif qil.
+Umumiy tuzilma: repo ildizidagi `README.md`.
+
+## Fayllar
+```
+reels-editor/
+  SKILL.md            # şu fayl: umumiy qoidalar va ish jarayoni
+  styles/
+    README.md         # stillar röyxati
+    <nom>/STYLE.md    # har stil (standart kodlari A–K bilan)
+  engine/
+    mars_render.py    # render dvigateli (ffmpeg + Python/PIL)
+    vektor_cfg.py     # namuna montaj rejasi (config)
+```
+
+## Qoidalar ustuvorligi
+1. Foydalanuvçining hozirgi gapi.
+2. Umumiy montaj qoidalarining "buzilmaydi" deb belgilanganlari (xavfsiz zona, simmetrik çetlar, bitta matn bloki).
+3. Stil (`STYLE.md`).
+4. Umumiy montaj qoidalarining qolgani (boşlanğiç qiymatlar).
+
+Stil va umumiy qoida zid kelsa, stil yutadi, faqat "buzilmaydi" qoidalari bundan mustasno.
 
 ---
 
-## 1-qadam. Kiriş va pasport
-- Videoni alohida papkaga qöy, `ffprobe` bilan ölçam, fps, davomiylik va audioni yoz.
-- Söra (aytilmagan bölsa): stil, video turi (organik yoki reklama), CTA nima (obuna, komment, tugma, sayt), brend slot'lari (ta'kid rangi, şrift, logo).
-- Kadrni kör: oynadagidek teskari emasmi (yozuvlar teskari bölsa, `hflip`), nechta odam bor, ular qayerda turibdi.
+## 1. Umumiy montaj qoidalari
 
-## 2-qadam. Nutqni yozib ol
-- Whisper (large-v3, `beam_size=5`, `condition_on_previous_text=False`, `initial_prompt` siz) bilan söz-söz vaqt belgilari olinadi.
-- Özbekça ASR xato qiladi. Matnni ma'noga qarab qölda tikla. Aniq bölmagan sözlarni (ismlar, brend nomlari, atamalar) röyxatga yoz va oxirida foydalanuvçiga ayt.
-- Ismlar va brend nomlari aniq bölmasa, ekranga çiqarma.
+### 1.1. Format
+1080×1920 (9:16), 30 fps (motion köp bölsa 60), H.264 CRF ≈18, AAC 192k.
 
-## 3-qadam. Kim gapiryapti
-Bir neçta odam bölsa, har birining yuz joyini (cx, köz balandligi) top. Kim gapirayotganini oğiz atrofidagi kadrlar farqidan (yoki ovozdan) aniqla va vaqt oraliqlarini yoz.
+### 1.2. Xavfsiz zonalar (buzilmaydi)
+Instagram interfeysi kadrning çetlarini yopadi. Manbalarda raqamlar har xil, şuning uçun ehtiyotkor qiymatlar olingan:
+- **Organik Reels:** tepa ≈ 220 px, past ≈ 350 px, yon tomonlar ≈ 120 px.
+- **Reklama (Meta tavsiyasi):** tepa 14% (≈ 270 px), past 35% (≈ 670 px), yon tomonlar 6% (≈ 65 px).
+- Muhim matn, raqam va CTA şu zonadan içkarida böladi.
 
-## 4-qadam. Ssenariy: Hook / Body / CTA
-- **Hook (0–3 s):** eng kuçli gap yoki natija. Kerak bölsa, videoning örtasidan olib boşiga qöyiş mumkin, lekin buni foydalanuvçiga ayt.
-- **Body:** asosiy fikrlar ketma-ketligi. Takrorlar, "ee", uzun pauzalar va xato boşlangan gaplarni kes.
-- **CTA:** stilning organik yoki reklama varianti.
-- Ekranga çiqadigan **kalit iboralarni** tanla: har söz emas. Qator 1–4 söz, blok 1–2 qator, öqiş ≈3 söz/s.
-- Raqam aytilsa, counter yoki raqam komponenti, röyxat bölsa beyj yoki plaşka işlatiladi (stil qoidasiga qarab).
+### 1.3. Simmetrik çetlar (buzilmaydi)
+- Öngdan qança böş joy (margin, padding) qolsa, çapdan ham xuddi şunça qoladi.
+- Qaysi tomon kattaroq talab qilsa, ikkala tomonga şu kattasi qöyiladi.
+- Plaşka va beyj içidagi padding'ga ham tegişli.
+- Ataylab assimetrik kompozitsiya faqat stil buni aniq yozgan bölsa.
 
-## 5-qadam. Montaj rejasi (config)
-JSON config yoziladi, keyin render qilinadi. Unda:
-- `ranges`: qoldiriladigan bölaklar (kesişlardan keyin);
-- `shots`: har kesişdagi kadr (kimga crop, zoom, umumiy kadr);
-- `transitions`: ötişlar (stilning ötiş qoidalari böyiça);
-- `events`: matn, raqam, beyj va CTA elementlari, söz vaqtiga boğlangan.
-
-Qoidalar:
-- Punch-in zoom va kesiş taxminan har 2–4 s da (stil ritmi böyiça).
-- Matn gapiruvçi yuzini, oğzini va mikrofonni yopmaydi.
-- Hamma narsa xavfsiz zonada, çap va öng çetlar bir xil.
+### 1.4. Matn
+- Ekranda bir vaqtda **bitta matn bloki** (buzilmaydi).
+- Blok 1–2 qator, qatorda 1–4 söz. Hook matni köpi bilan 6–7 söz.
+- Öqiş: taxminan 15–20 belgi/s yoki 3 söz/s. Qisqa qator ham kamida 1–1.5 s turadi. Vaqt matn töliq çiqib bölgan paytdan sanaladi.
+- Faqat kalit iboralar çiqadi, har söz emas.
 - Element söz aytilgan kadrda yoki 2–3 kadr oldinroq çiqadi.
+- Matn yuzni, oğizni va mikrofonni yopmaydi.
+- Matn har kadrda öqilişi kerak. Öqilmasa, stilning B7 yeçimi işlatiladi.
 
-## 6-qadam. Render
-- Asos: `arxiv/mars/engine/mars_render.py` (ffmpeg dekod → Python/PIL kompozit → ffmpeg libx264, CRF 18, AAC 192k). Namuna config: `arxiv/mars/engine/vektor_cfg.py`.
-- ⚠ Dvigatelda şrift yöli (`FONT`) va Mars ranglari qattiq yozilgan. Yangi stilda ularni stil tokenlaridan ol.
-- Avval 3–5 ta muhim paytdan **still kadr** render qilib kör, keyin töliq render qil.
+### 1.5. Kesiş va ritm
+- "Ee", takror, uzun pauza va xato boşlangan gaplar kesiladi. Gapning ma'nosi özgarmaydi.
+- Taxminan har 2–4 s da ekranda nimadir özgaradi: kesiş, punch-in zoom, matn yoki grafika. ⚠ Tajriba qoidasi.
+- Oddiy kesiş ötişsiz (jump cut). Ötiş faqat ma'no özgarganda (stilning D-bölimi).
+- Bir neçta odam bölsa, kadr gapirayotgan odamga qaratiladi.
 
-## 7-qadam. Tekşiruv
-- Har 2–3 soniyadan kadr olib kontakt varaq qil: matn, raqam, beyj, ötişlar, CTA.
-- Tekşir: matn öqiladimi (kontrast), yuzni yopmaydimi, xavfsiz zonadami, çetlar simmetrikmi, imlo töğrimi, ovoz va matn sinxronmi.
-- Xato bölsa, config'ni tuzatib qayta render qil.
+### 1.6. Tuzilma: Hook / Body / CTA
+- **Hook (0 – ~3 s):**
+  - Meta 3 soniyalik körişni sanaydi, şuning uçun Hook 3 s içida tugaydi.
+  - 0-kadrdanoq matn va harakat bor, böş yoki sekin boşlanadigan kadr yöq. Birinçi kadr muqova sifatida ham işlaydi.
+  - Eng kuçli gap yoki natija Hook'ga olinadi. Videoning örtasidan olinsa, foydalanuvçiga aytiladi.
+- **Body:** asosiy fikrlar. Gapdagi har vaziyat uçun stilning H-jadvali qöllanadi (raqam → C5, röyxat → C8 va hokazo).
+- **CTA (oxirgi ~3–5 s):**
+  - Faqat bitta harakat söraladi.
+  - Organik videoda: obuna, komment yoki saqlaş.
+  - Reklamada: "pastdagi tugmani bosing". Strelka xavfsiz zonada turib, pastga qarab harakatlanadi.
+  - Oxirgi kadr matn töliq öqilgandan keyin yana 1.5–2 s turadi.
 
-## 8-qadam. Topşiriş
-- Videoni `output/` papkasiga qöy (u git'ga kirmaydi) va foydalanuvçiga yubor.
-- Qisqa hisobot ber:
-  - qaysi stil qöllandi;
-  - aniq bölmagan matnlar (ismlar, brend nomi);
-  - stildan çetlanişlar va sababi (masalan, oq kiyimda matnga soya);
-  - işlatilmagan narsalar (masalan, raqam aytilmagani uçun counter yöq).
-- MEMORY.md ga qisqa yozuv qöş, commit va push qil.
+### 1.7. Ovoz
+- Nutq asosiy. Musiqa nutq ostida taxminan −18…−24 dB.
+- SFX stilning F2 jadvali böyiça. Stilda SFX bölmasa, qöşilmaydi.
+
+---
+
+## 2. Ish jarayoni
+
+### 2.1. Kiriş
+- Videoni alohida papkaga qöy, `ffprobe` bilan pasportini yoz.
+- Söra (aytilmagan bölsa): stil (`styles/README.md` dan), video turi (organik / reklama), CTA nima, brend slot'lari (ta'kid rangi, şrift, logo).
+- Stil yöq bölsa, avval Style Creator bilan stil yasaşni taklif qil.
+- Kadrni kör: oynadagidek teskari emasmi (`hflip`), nechta odam bor.
+
+### 2.2. Stilni öqi
+`styles/<nom>/STYLE.md` ni töliq öqi. Ayniqsa B (tokenlar), C (komponentlar), D (ötişlar), H (vaziyat → yeçim) va I (CTA).
+
+### 2.3. Nutqni yozib ol
+- Whisper large-v3, `beam_size=5`, `condition_on_previous_text=False`, `initial_prompt` siz. Söz-söz vaqt olinadi.
+- Özbekça ASR xato qiladi: matnni ma'noga qarab qölda tikla. Aniq bölmagan ismlar va brend nomlari ekranga çiqmaydi, oxirida röyxati foydalanuvçiga aytiladi.
+
+### 2.4. Kim gapiryapti
+Har odamning yuz joyini top. Gapirayotganini oğiz atrofidagi kadrlar farqidan aniqla, vaqt oraliqlarini yoz.
+
+### 2.5. Ssenariy
+Hook, Body va CTA ga böl. Har kalit ibora uçun H-jadvaldan vaziyatni top va qaysi komponent çiqişini belgila.
+
+### 2.6. Montaj rejasi (config JSON)
+- `ranges`: qoldiriladigan bölaklar;
+- `shots`: har kesişdagi kadr (kimga crop, zoom, umumiy kadr);
+- `transitions`: ötişlar (stil D);
+- `events`: matn, raqam, beyj va CTA, söz vaqtiga boğlangan.
+
+### 2.7. Render
+- `engine/mars_render.py <cfg.json> <out.mp4>`.
+- ⚠ Dvigatelda şrift yöli (`FONT`) va Mars ranglari qattiq yozilgan. Boşqa stilda ularni `STYLE.md` tokenlaridan olib, dvigatelni moslaş kerak.
+- Avval 3–5 ta muhim paytdan still kadr render qilib kör, keyin töliq render qil.
+
+### 2.8. Tekşiruv
+Har 2–3 soniyadan kadr olib kontakt varaq qil. Tekşir:
+- matn öqiladimi, yuzni yopmaydimi;
+- xavfsiz zonada va çetlar simmetrikmi;
+- imlo töğrimi;
+- ovoz va matn sinxronmi;
+- stilga mosmi.
+
+Xato bölsa, config'ni tuzatib qayta render qil.
+
+### 2.9. Topşiriş
+- Videoni `output/` ga qöy (git'ga kirmaydi) va foydalanuvçiga yubor.
+- Hisobot ber:
+  - qaysi stil işlatildi;
+  - aniq bölmagan matnlar;
+  - stildan çetlanişlar va sababi;
+  - işlatilmagan narsalar.
+- MEMORY.md ga qisqa yozuv, commit va push.
 
 ---
 
@@ -69,5 +140,4 @@ Qoidalar:
 - Stilda yöq rang, şrift yoki animatsiyani qöşma. Kerak bölsa, avval söra.
 - ASR'ning noaniq matnini tekşirmasdan ekranga çiqarma.
 - Gapning ma'nosini özgartiradigan kesiş qilma.
-- Ekranda bir vaqtda ikki matn bloki qoldirma.
 - Kadrlarni körmasdan videoni "tayyor" dema.
