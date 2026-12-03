@@ -73,7 +73,8 @@
           "color_delay": 0.12,
           "color_duration": 0.28,
           "color_ease": "out",
-          "pixel": { "standard": "C2 B-uslub piksel gradient", "block": 24, "blur": 24 }
+          "pixel": { "standard": "C2 B-uslub piksel gradient", "block": 24, "blur": 10,
+                     "glitch": { "every": 2, "w": [24, 120], "h": [6, 30], "flash": 0.3 } }
         },
         "blur_words": {
           "standard": "C2 A-uslub",

@@ -71,6 +71,29 @@ def exit_keys(end, base_opacity=100):
     return end, end + ex['duration'], ex
 
 
+def glitch_mosaic(px, t0, t1, seed):
+    """Mosaic block size for the pixel gradient. With px['glitch'] the blocks jump to a new random
+    (mostly flat, horizontal) size every `every` frames while letters are colored: a glitch look.
+    Plain hold keyframes (no expressions), so AE and emulate.py give the same frames."""
+    b = px['block']; const = {'1': R.W // b, '2': R.H // b, '3': 0}
+    g = px.get('glitch')
+    if not g: return const
+    import random
+    rnd = random.Random(seed + str(round(t0, 3)))
+    step = g['every'] / R.FPS; keys = []; t = t0
+    while t < t1:
+        keys.append((t, R.W // rnd.randint(*g['w'])))
+        t += step
+    keys.append((t, R.W // b))
+    hk = []; t = t0; rnd2 = random.Random(seed + 'h' + str(round(t0, 3)))
+    while t < t1:
+        hk.append((t, R.H // rnd2.randint(*g['h'])))
+        t += step
+    hk.append((t, R.H // b))
+    hold = lambda ks: K(*ks, e=['hold'] * (len(ks) - 1))
+    return {'1': hold(keys), '2': hold(hk), '3': 0}
+
+
 # ---------- subtitle ----------
 
 def subtitle_layers(ev):
@@ -100,6 +123,14 @@ def subtitle_layers(ev):
             kk = (bezier_expr(bez(tw['color_ease'])) +
                   'var k = Math.min(1, Math.max(0, (time - %s - %s) / %s));\n' % (ti, tw['color_delay'], tw['color_duration']))
             accent = {'name': 'accent', 'fill': rgb(tw['color_from']), 'expr': kk + 'mul(selectorValue, 1 - bz(k));'}
+            gl = (tw.get('pixel') or {}).get('glitch')
+            if gl:
+                # Glitch: while a letter is colored, every `every` frames it may flash white.
+                # Integer hash only, so every JS engine (AE, node) gives the same frames.
+                accent['expr'] = kk + ('var f = Math.floor(time * %s / %s + 1e-6);\n'
+                                       'var h = (textIndex * 7919 + f * 104729) %% 97;\n'
+                                       'var a = (k > 0 && k < 1 && h < %s) ? 0 : 1 - bz(k);\n'
+                                       'mul(selectorValue, a);') % (R.FPS, gl['every'], round(97 * gl['flash']))
             L['animators'] = [{'name': 'typewriter', 'opacity': 0, 'expr': 'mul(selectorValue, time < %s ? 1 : 0);' % ti}, accent]
             px = tw.get('pixel')
             if px:
@@ -107,7 +138,8 @@ def subtitle_layers(ev):
                 # Blur spreads the per-letter colors into a gradient, Mosaic turns it into blocks,
                 # Set Matte puts the sharp glyph alpha back.
                 L['fx'] += [gblur(blur_ae(px['blur'])),
-                            {'match': 'ADBE Mosaic', 'p': {'1': R.W // px['block'], '2': R.H // px['block'], '3': 0}},
+                            {'match': 'ADBE Mosaic', 'p': glitch_mosaic(px, it['t'], it['t'] + len(it['w']) / rate
+                                                                         + tw['color_delay'] + tw['color_duration'], it['w'])},
                             {'match': 'ADBE Set Matte3', 'p': {'layer_self': 1}}]
             L['pos'] = [x, base_y]
             if R.C(tw['color_to'])[:3] != R.C(cs['color'])[:3]:

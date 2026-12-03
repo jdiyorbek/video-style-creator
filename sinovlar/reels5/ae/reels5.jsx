@@ -337,15 +337,133 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+0.0,
+9
+],
+[
+0.08,
+10
+],
+[
+0.16,
+9
+],
+[
+0.24,
+10
+],
+[
+0.32,
+27
+],
+[
+0.4,
+30
+],
+[
+0.48,
+10
+],
+[
+0.56,
+24
+],
+[
+0.64,
+16
+],
+[
+0.72,
+14
+],
+[
+0.8,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+0.0,
+240
+],
+[
+0.08,
+274
+],
+[
+0.16,
+106
+],
+[
+0.24,
+147
+],
+[
+0.32,
+87
+],
+[
+0.4,
+80
+],
+[
+0.48,
+128
+],
+[
+0.56,
+64
+],
+[
+0.64,
+240
+],
+[
+0.72,
+120
+],
+[
+0.8,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -390,7 +508,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.0 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.0 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -431,15 +549,143 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+0.9,
+15
+],
+[
+0.98,
+13
+],
+[
+1.06,
+13
+],
+[
+1.14,
+9
+],
+[
+1.22,
+30
+],
+[
+1.3,
+18
+],
+[
+1.38,
+12
+],
+[
+1.46,
+13
+],
+[
+1.54,
+9
+],
+[
+1.62,
+16
+],
+[
+1.7,
+15
+],
+[
+1.78,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+0.9,
+160
+],
+[
+0.98,
+192
+],
+[
+1.06,
+68
+],
+[
+1.14,
+101
+],
+[
+1.22,
+120
+],
+[
+1.3,
+192
+],
+[
+1.38,
+64
+],
+[
+1.46,
+120
+],
+[
+1.54,
+240
+],
+[
+1.62,
+96
+],
+[
+1.7,
+96
+],
+[
+1.78,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -484,7 +730,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -882,15 +1128,103 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+4.9,
+11
+],
+[
+4.98,
+20
+],
+[
+5.06,
+38
+],
+[
+5.14,
+20
+],
+[
+5.22,
+12
+],
+[
+5.3,
+38
+],
+[
+5.38,
+33
+],
+[
+5.46,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+4.9,
+80
+],
+[
+4.98,
+320
+],
+[
+5.06,
+73
+],
+[
+5.14,
+71
+],
+[
+5.22,
+87
+],
+[
+5.3,
+240
+],
+[
+5.38,
+120
+],
+[
+5.46,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -949,7 +1283,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (4.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (4.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -990,15 +1324,113 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+5.05,
+10
+],
+[
+5.13,
+18
+],
+[
+5.21,
+45
+],
+[
+5.29,
+9
+],
+[
+5.37,
+10
+],
+[
+5.45,
+10
+],
+[
+5.53,
+26
+],
+[
+5.61,
+29
+],
+[
+5.69,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+5.05,
+320
+],
+[
+5.13,
+213
+],
+[
+5.21,
+71
+],
+[
+5.29,
+73
+],
+[
+5.37,
+240
+],
+[
+5.45,
+73
+],
+[
+5.53,
+73
+],
+[
+5.61,
+147
+],
+[
+5.69,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -1057,7 +1489,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.05 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.05 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -1098,15 +1530,113 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+5.3,
+16
+],
+[
+5.38,
+11
+],
+[
+5.46,
+40
+],
+[
+5.54,
+13
+],
+[
+5.62,
+23
+],
+[
+5.7,
+10
+],
+[
+5.78,
+15
+],
+[
+5.86,
+33
+],
+[
+5.94,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+5.3,
+66
+],
+[
+5.38,
+76
+],
+[
+5.46,
+66
+],
+[
+5.54,
+87
+],
+[
+5.62,
+128
+],
+[
+5.7,
+192
+],
+[
+5.78,
+101
+],
+[
+5.86,
+66
+],
+[
+5.94,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -1165,7 +1695,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -1886,15 +2416,103 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+12.1,
+16
+],
+[
+12.18,
+10
+],
+[
+12.26,
+9
+],
+[
+12.34,
+10
+],
+[
+12.42,
+16
+],
+[
+12.5,
+23
+],
+[
+12.58,
+17
+],
+[
+12.66,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+12.1,
+240
+],
+[
+12.18,
+96
+],
+[
+12.26,
+137
+],
+[
+12.34,
+106
+],
+[
+12.42,
+240
+],
+[
+12.5,
+192
+],
+[
+12.58,
+83
+],
+[
+12.66,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -1953,7 +2571,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.1 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.1 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -1994,15 +2612,103 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+12.4,
+9
+],
+[
+12.48,
+22
+],
+[
+12.56,
+11
+],
+[
+12.64,
+26
+],
+[
+12.72,
+11
+],
+[
+12.8,
+10
+],
+[
+12.88,
+10
+],
+[
+12.96,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+12.4,
+91
+],
+[
+12.48,
+320
+],
+[
+12.56,
+101
+],
+[
+12.64,
+64
+],
+[
+12.72,
+128
+],
+[
+12.8,
+106
+],
+[
+12.88,
+128
+],
+[
+12.96,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -2061,7 +2767,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.4 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.4 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -2102,15 +2808,123 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+12.9,
+9
+],
+[
+12.98,
+12
+],
+[
+13.06,
+15
+],
+[
+13.14,
+10
+],
+[
+13.22,
+12
+],
+[
+13.3,
+9
+],
+[
+13.38,
+10
+],
+[
+13.46,
+40
+],
+[
+13.54,
+16
+],
+[
+13.62,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+12.9,
+106
+],
+[
+12.98,
+112
+],
+[
+13.06,
+83
+],
+[
+13.14,
+240
+],
+[
+13.22,
+66
+],
+[
+13.3,
+240
+],
+[
+13.38,
+91
+],
+[
+13.46,
+96
+],
+[
+13.54,
+174
+],
+[
+13.62,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -2169,7 +2983,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -2210,15 +3024,143 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+13.44,
+22
+],
+[
+13.52,
+11
+],
+[
+13.6,
+11
+],
+[
+13.68,
+13
+],
+[
+13.76,
+22
+],
+[
+13.84,
+16
+],
+[
+13.92,
+26
+],
+[
+14.0,
+26
+],
+[
+14.08,
+16
+],
+[
+14.16,
+12
+],
+[
+14.24,
+20
+],
+[
+14.32,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+13.44,
+83
+],
+[
+13.52,
+83
+],
+[
+13.6,
+64
+],
+[
+13.68,
+80
+],
+[
+13.76,
+96
+],
+[
+13.84,
+320
+],
+[
+13.92,
+112
+],
+[
+14.0,
+91
+],
+[
+14.08,
+160
+],
+[
+14.16,
+68
+],
+[
+14.24,
+64
+],
+[
+14.32,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -2277,7 +3219,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.44 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.44 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -2318,15 +3260,123 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+13.86,
+15
+],
+[
+13.94,
+14
+],
+[
+14.02,
+23
+],
+[
+14.1,
+36
+],
+[
+14.18,
+20
+],
+[
+14.26,
+9
+],
+[
+14.34,
+18
+],
+[
+14.42,
+10
+],
+[
+14.5,
+9
+],
+[
+14.58,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+13.86,
+320
+],
+[
+13.94,
+101
+],
+[
+14.02,
+213
+],
+[
+14.1,
+66
+],
+[
+14.18,
+96
+],
+[
+14.26,
+240
+],
+[
+14.34,
+101
+],
+[
+14.42,
+192
+],
+[
+14.5,
+274
+],
+[
+14.58,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -2385,7 +3435,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.86 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.86 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -2591,15 +3641,113 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+16.3,
+18
+],
+[
+16.38,
+10
+],
+[
+16.46,
+30
+],
+[
+16.54,
+15
+],
+[
+16.62,
+9
+],
+[
+16.7,
+24
+],
+[
+16.78,
+30
+],
+[
+16.86,
+9
+],
+[
+16.94,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+16.3,
+80
+],
+[
+16.38,
+96
+],
+[
+16.46,
+240
+],
+[
+16.54,
+240
+],
+[
+16.62,
+64
+],
+[
+16.7,
+83
+],
+[
+16.78,
+76
+],
+[
+16.86,
+76
+],
+[
+16.94,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -2658,7 +3806,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (16.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (16.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -2699,15 +3847,113 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+18.0,
+19
+],
+[
+18.08,
+11
+],
+[
+18.16,
+16
+],
+[
+18.24,
+24
+],
+[
+18.32,
+18
+],
+[
+18.4,
+14
+],
+[
+18.48,
+9
+],
+[
+18.56,
+24
+],
+[
+18.64,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+18.0,
+68
+],
+[
+18.08,
+240
+],
+[
+18.16,
+160
+],
+[
+18.24,
+213
+],
+[
+18.32,
+192
+],
+[
+18.4,
+68
+],
+[
+18.48,
+147
+],
+[
+18.56,
+112
+],
+[
+18.64,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -2766,7 +4012,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.0 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.0 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -2807,15 +4053,103 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+18.64,
+14
+],
+[
+18.72,
+12
+],
+[
+18.8,
+17
+],
+[
+18.88,
+13
+],
+[
+18.96,
+9
+],
+[
+19.04,
+9
+],
+[
+19.12,
+23
+],
+[
+19.2,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+18.64,
+213
+],
+[
+18.72,
+83
+],
+[
+18.8,
+160
+],
+[
+18.88,
+240
+],
+[
+18.96,
+274
+],
+[
+19.04,
+73
+],
+[
+19.12,
+76
+],
+[
+19.2,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -2874,7 +4208,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.64 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.64 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -2915,15 +4249,123 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+19.1,
+14
+],
+[
+19.18,
+10
+],
+[
+19.26,
+15
+],
+[
+19.34,
+31
+],
+[
+19.42,
+18
+],
+[
+19.5,
+18
+],
+[
+19.58,
+9
+],
+[
+19.66,
+34
+],
+[
+19.74,
+16
+],
+[
+19.82,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+19.1,
+64
+],
+[
+19.18,
+106
+],
+[
+19.26,
+213
+],
+[
+19.34,
+174
+],
+[
+19.42,
+91
+],
+[
+19.5,
+96
+],
+[
+19.58,
+73
+],
+[
+19.66,
+96
+],
+[
+19.74,
+240
+],
+[
+19.82,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -2982,7 +4424,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (19.1 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (19.1 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -3023,15 +4465,113 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+19.36,
+12
+],
+[
+19.44,
+22
+],
+[
+19.52,
+12
+],
+[
+19.6,
+13
+],
+[
+19.68,
+16
+],
+[
+19.76,
+16
+],
+[
+19.84,
+20
+],
+[
+19.92,
+13
+],
+[
+20.0,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+19.36,
+174
+],
+[
+19.44,
+76
+],
+[
+19.52,
+66
+],
+[
+19.6,
+274
+],
+[
+19.68,
+112
+],
+[
+19.76,
+137
+],
+[
+19.84,
+91
+],
+[
+19.92,
+91
+],
+[
+20.0,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -3090,7 +4630,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (19.36 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (19.36 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -3176,15 +4716,123 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+20.05,
+10
+],
+[
+20.13,
+20
+],
+[
+20.21,
+10
+],
+[
+20.29,
+25
+],
+[
+20.37,
+24
+],
+[
+20.45,
+10
+],
+[
+20.53,
+30
+],
+[
+20.61,
+11
+],
+[
+20.69,
+36
+],
+[
+20.77,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+20.05,
+120
+],
+[
+20.13,
+91
+],
+[
+20.21,
+128
+],
+[
+20.29,
+80
+],
+[
+20.37,
+274
+],
+[
+20.45,
+112
+],
+[
+20.53,
+68
+],
+[
+20.61,
+101
+],
+[
+20.69,
+106
+],
+[
+20.77,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -3243,7 +4891,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (20.05 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (20.05 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -3284,15 +4932,113 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+20.66,
+37
+],
+[
+20.74,
+10
+],
+[
+20.82,
+16
+],
+[
+20.9,
+9
+],
+[
+20.98,
+16
+],
+[
+21.06,
+9
+],
+[
+21.14,
+18
+],
+[
+21.22,
+27
+],
+[
+21.3,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+20.66,
+120
+],
+[
+20.74,
+137
+],
+[
+20.82,
+213
+],
+[
+20.9,
+274
+],
+[
+20.98,
+192
+],
+[
+21.06,
+91
+],
+[
+21.14,
+120
+],
+[
+21.22,
+68
+],
+[
+21.3,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -3351,7 +5097,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (20.66 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (20.66 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -3392,15 +5138,103 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+21.38,
+11
+],
+[
+21.46,
+13
+],
+[
+21.54,
+27
+],
+[
+21.62,
+11
+],
+[
+21.7,
+34
+],
+[
+21.78,
+13
+],
+[
+21.86,
+27
+],
+[
+21.94,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+21.38,
+64
+],
+[
+21.46,
+80
+],
+[
+21.54,
+320
+],
+[
+21.62,
+68
+],
+[
+21.7,
+213
+],
+[
+21.78,
+137
+],
+[
+21.86,
+192
+],
+[
+21.94,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -3459,7 +5293,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.38 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.38 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -3500,15 +5334,103 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+21.54,
+9
+],
+[
+21.62,
+15
+],
+[
+21.7,
+9
+],
+[
+21.78,
+14
+],
+[
+21.86,
+13
+],
+[
+21.94,
+34
+],
+[
+22.02,
+9
+],
+[
+22.1,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+21.54,
+120
+],
+[
+21.62,
+240
+],
+[
+21.7,
+128
+],
+[
+21.78,
+91
+],
+[
+21.86,
+76
+],
+[
+21.94,
+160
+],
+[
+22.02,
+64
+],
+[
+22.1,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -3567,7 +5489,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.54 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.54 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -3608,15 +5530,123 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+21.7,
+9
+],
+[
+21.78,
+11
+],
+[
+21.86,
+10
+],
+[
+21.94,
+14
+],
+[
+22.02,
+9
+],
+[
+22.1,
+14
+],
+[
+22.18,
+10
+],
+[
+22.26,
+26
+],
+[
+22.34,
+13
+],
+[
+22.42,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+21.7,
+71
+],
+[
+21.78,
+76
+],
+[
+21.86,
+112
+],
+[
+21.94,
+87
+],
+[
+22.02,
+320
+],
+[
+22.1,
+66
+],
+[
+22.18,
+213
+],
+[
+22.26,
+274
+],
+[
+22.34,
+112
+],
+[
+22.42,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -3675,7 +5705,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.7 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.7 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -3716,15 +5746,103 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+22.08,
+30
+],
+[
+22.16,
+30
+],
+[
+22.24,
+12
+],
+[
+22.32,
+20
+],
+[
+22.4,
+21
+],
+[
+22.48,
+14
+],
+[
+22.56,
+20
+],
+[
+22.64,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+22.08,
+240
+],
+[
+22.16,
+213
+],
+[
+22.24,
+137
+],
+[
+22.32,
+73
+],
+[
+22.4,
+137
+],
+[
+22.48,
+137
+],
+[
+22.56,
+128
+],
+[
+22.64,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -3783,7 +5901,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.08 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.08 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -3824,15 +5942,103 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+22.22,
+34
+],
+[
+22.3,
+38
+],
+[
+22.38,
+14
+],
+[
+22.46,
+21
+],
+[
+22.54,
+13
+],
+[
+22.62,
+10
+],
+[
+22.7,
+40
+],
+[
+22.78,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+22.22,
+64
+],
+[
+22.3,
+112
+],
+[
+22.38,
+80
+],
+[
+22.46,
+68
+],
+[
+22.54,
+73
+],
+[
+22.62,
+112
+],
+[
+22.7,
+87
+],
+[
+22.78,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -3891,7 +6097,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.22 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.22 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -4449,15 +6655,103 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+24.5,
+9
+],
+[
+24.58,
+27
+],
+[
+24.66,
+36
+],
+[
+24.74,
+45
+],
+[
+24.82,
+10
+],
+[
+24.9,
+17
+],
+[
+24.98,
+45
+],
+[
+25.06,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+24.5,
+101
+],
+[
+24.58,
+101
+],
+[
+24.66,
+137
+],
+[
+24.74,
+240
+],
+[
+24.82,
+147
+],
+[
+24.9,
+112
+],
+[
+24.98,
+73
+],
+[
+25.06,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -4516,7 +6810,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.5 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.5 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -4557,15 +6851,133 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+24.68,
+16
+],
+[
+24.76,
+16
+],
+[
+24.84,
+36
+],
+[
+24.92,
+30
+],
+[
+25.0,
+16
+],
+[
+25.08,
+45
+],
+[
+25.16,
+13
+],
+[
+25.24,
+18
+],
+[
+25.32,
+25
+],
+[
+25.4,
+14
+],
+[
+25.48,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+24.68,
+73
+],
+[
+24.76,
+83
+],
+[
+24.84,
+64
+],
+[
+24.92,
+66
+],
+[
+25.0,
+101
+],
+[
+25.08,
+128
+],
+[
+25.16,
+213
+],
+[
+25.24,
+137
+],
+[
+25.32,
+87
+],
+[
+25.4,
+112
+],
+[
+25.48,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -4624,7 +7036,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.68 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.68 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -4665,15 +7077,113 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+25.94,
+12
+],
+[
+26.02,
+11
+],
+[
+26.1,
+12
+],
+[
+26.18,
+30
+],
+[
+26.26,
+25
+],
+[
+26.34,
+9
+],
+[
+26.42,
+16
+],
+[
+26.5,
+9
+],
+[
+26.58,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+25.94,
+147
+],
+[
+26.02,
+83
+],
+[
+26.1,
+64
+],
+[
+26.18,
+73
+],
+[
+26.26,
+91
+],
+[
+26.34,
+64
+],
+[
+26.42,
+96
+],
+[
+26.5,
+80
+],
+[
+26.58,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -4732,7 +7242,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (25.94 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (25.94 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -6570,15 +9080,103 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+39.28,
+38
+],
+[
+39.36,
+28
+],
+[
+39.44,
+22
+],
+[
+39.52,
+11
+],
+[
+39.6,
+12
+],
+[
+39.68,
+27
+],
+[
+39.76,
+14
+],
+[
+39.84,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+39.28,
+87
+],
+[
+39.36,
+160
+],
+[
+39.44,
+80
+],
+[
+39.52,
+128
+],
+[
+39.6,
+80
+],
+[
+39.68,
+73
+],
+[
+39.76,
+91
+],
+[
+39.84,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -6637,7 +9235,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.28 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.28 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -6678,15 +9276,103 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+39.45,
+19
+],
+[
+39.53,
+18
+],
+[
+39.61,
+23
+],
+[
+39.69,
+20
+],
+[
+39.77,
+9
+],
+[
+39.85,
+9
+],
+[
+39.93,
+37
+],
+[
+40.01,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+39.45,
+160
+],
+[
+39.53,
+147
+],
+[
+39.61,
+101
+],
+[
+39.69,
+192
+],
+[
+39.77,
+76
+],
+[
+39.85,
+240
+],
+[
+39.93,
+68
+],
+[
+40.01,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -6745,7 +9431,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.45 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.45 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -6786,15 +9472,113 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+40.18,
+13
+],
+[
+40.26,
+14
+],
+[
+40.34,
+34
+],
+[
+40.42,
+12
+],
+[
+40.5,
+9
+],
+[
+40.58,
+13
+],
+[
+40.66,
+10
+],
+[
+40.74,
+22
+],
+[
+40.82,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+40.18,
+80
+],
+[
+40.26,
+91
+],
+[
+40.34,
+274
+],
+[
+40.42,
+147
+],
+[
+40.5,
+66
+],
+[
+40.58,
+106
+],
+[
+40.66,
+66
+],
+[
+40.74,
+128
+],
+[
+40.82,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -6853,7 +9637,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.18 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.18 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -6894,15 +9678,133 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+40.48,
+13
+],
+[
+40.56,
+30
+],
+[
+40.64,
+22
+],
+[
+40.72,
+18
+],
+[
+40.8,
+20
+],
+[
+40.88,
+9
+],
+[
+40.96,
+11
+],
+[
+41.04,
+12
+],
+[
+41.12,
+9
+],
+[
+41.2,
+23
+],
+[
+41.28,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+40.48,
+174
+],
+[
+40.56,
+128
+],
+[
+40.64,
+87
+],
+[
+40.72,
+192
+],
+[
+40.8,
+240
+],
+[
+40.88,
+160
+],
+[
+40.96,
+83
+],
+[
+41.04,
+320
+],
+[
+41.12,
+147
+],
+[
+41.2,
+112
+],
+[
+41.28,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -6961,7 +9863,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.48 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.48 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -7002,15 +9904,113 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+41.12,
+17
+],
+[
+41.2,
+40
+],
+[
+41.28,
+38
+],
+[
+41.36,
+15
+],
+[
+41.44,
+11
+],
+[
+41.52,
+10
+],
+[
+41.6,
+12
+],
+[
+41.68,
+16
+],
+[
+41.76,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+41.12,
+66
+],
+[
+41.2,
+320
+],
+[
+41.28,
+147
+],
+[
+41.36,
+80
+],
+[
+41.44,
+83
+],
+[
+41.52,
+101
+],
+[
+41.6,
+192
+],
+[
+41.68,
+274
+],
+[
+41.76,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -7069,7 +10069,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (41.12 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (41.12 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -7320,15 +10320,113 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+44.3,
+21
+],
+[
+44.38,
+37
+],
+[
+44.46,
+14
+],
+[
+44.54,
+10
+],
+[
+44.62,
+9
+],
+[
+44.7,
+30
+],
+[
+44.78,
+12
+],
+[
+44.86,
+20
+],
+[
+44.94,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+44.3,
+71
+],
+[
+44.38,
+64
+],
+[
+44.46,
+174
+],
+[
+44.54,
+320
+],
+[
+44.62,
+137
+],
+[
+44.7,
+112
+],
+[
+44.78,
+147
+],
+[
+44.86,
+80
+],
+[
+44.94,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -7387,7 +10485,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -7428,15 +10526,113 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+44.55,
+17
+],
+[
+44.63,
+16
+],
+[
+44.71,
+18
+],
+[
+44.79,
+11
+],
+[
+44.87,
+15
+],
+[
+44.95,
+12
+],
+[
+45.03,
+25
+],
+[
+45.11,
+33
+],
+[
+45.19,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+44.55,
+147
+],
+[
+44.63,
+68
+],
+[
+44.71,
+213
+],
+[
+44.79,
+64
+],
+[
+44.87,
+101
+],
+[
+44.95,
+68
+],
+[
+45.03,
+91
+],
+[
+45.11,
+64
+],
+[
+45.19,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -7495,7 +10691,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.55 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.55 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -7536,15 +10732,113 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+45.2,
+25
+],
+[
+45.28,
+20
+],
+[
+45.36,
+17
+],
+[
+45.44,
+20
+],
+[
+45.52,
+19
+],
+[
+45.6,
+10
+],
+[
+45.68,
+13
+],
+[
+45.76,
+11
+],
+[
+45.84,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+45.2,
+128
+],
+[
+45.28,
+71
+],
+[
+45.36,
+128
+],
+[
+45.44,
+274
+],
+[
+45.52,
+112
+],
+[
+45.6,
+87
+],
+[
+45.68,
+192
+],
+[
+45.76,
+68
+],
+[
+45.84,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -7603,7 +10897,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (45.2 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (45.2 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -8043,15 +11337,123 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+48.7,
+10
+],
+[
+48.78,
+18
+],
+[
+48.86,
+13
+],
+[
+48.94,
+13
+],
+[
+49.02,
+17
+],
+[
+49.1,
+40
+],
+[
+49.18,
+40
+],
+[
+49.26,
+15
+],
+[
+49.34,
+21
+],
+[
+49.42,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+48.7,
+64
+],
+[
+48.78,
+128
+],
+[
+48.86,
+320
+],
+[
+48.94,
+120
+],
+[
+49.02,
+274
+],
+[
+49.1,
+106
+],
+[
+49.18,
+112
+],
+[
+49.26,
+66
+],
+[
+49.34,
+240
+],
+[
+49.42,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -8110,7 +11512,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (48.7 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (48.7 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -8151,15 +11553,123 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+50.64,
+20
+],
+[
+50.72,
+13
+],
+[
+50.8,
+43
+],
+[
+50.88,
+23
+],
+[
+50.96,
+21
+],
+[
+51.04,
+24
+],
+[
+51.12,
+20
+],
+[
+51.2,
+28
+],
+[
+51.28,
+18
+],
+[
+51.36,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+50.64,
+274
+],
+[
+50.72,
+137
+],
+[
+50.8,
+192
+],
+[
+50.88,
+76
+],
+[
+50.96,
+66
+],
+[
+51.04,
+192
+],
+[
+51.12,
+83
+],
+[
+51.2,
+71
+],
+[
+51.28,
+71
+],
+[
+51.36,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -8218,7 +11728,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (50.64 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (50.64 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [
@@ -8259,15 +11769,153 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"ADBE Gaussian Blur 2-0001": 48.0,
+"ADBE Gaussian Blur 2-0001": 20.0,
 "ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
 "match": "ADBE Mosaic",
 "p": {
-"1": 45,
-"2": 80,
+"1": {
+"k": [
+[
+50.92,
+14
+],
+[
+51.0,
+12
+],
+[
+51.08,
+21
+],
+[
+51.16,
+9
+],
+[
+51.24,
+13
+],
+[
+51.32,
+18
+],
+[
+51.4,
+30
+],
+[
+51.48,
+11
+],
+[
+51.56,
+19
+],
+[
+51.64,
+18
+],
+[
+51.72,
+27
+],
+[
+51.8,
+14
+],
+[
+51.88,
+45
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
+"2": {
+"k": [
+[
+50.92,
+106
+],
+[
+51.0,
+240
+],
+[
+51.08,
+240
+],
+[
+51.16,
+106
+],
+[
+51.24,
+112
+],
+[
+51.32,
+213
+],
+[
+51.4,
+87
+],
+[
+51.48,
+137
+],
+[
+51.56,
+320
+],
+[
+51.64,
+147
+],
+[
+51.72,
+106
+],
+[
+51.8,
+87
+],
+[
+51.88,
+80
+]
+],
+"e": [
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold",
+"hold"
+]
+},
 "3": 0
 }
 },
@@ -8326,7 +11974,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (50.92 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (50.92 + (textIndex - 1) / 26) - 0.12) / 0.28));\nvar f = Math.floor(time * 25 / 2 + 1e-6);\nvar h = (textIndex * 7919 + f * 104729) % 97;\nvar a = (k > 0 && k < 1 && h < 29) ? 0 : 1 - bz(k);\nmul(selectorValue, a);"
 }
 ],
 "pos": [

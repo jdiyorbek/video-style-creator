@@ -72,7 +72,7 @@ Körinişi: Bold 108, oq, markazda, 1–3 söz. Ikki kiriş uslubi bor:
 | harfma-harf, çapdan öngga | — | ≈26 harf/s | linear (bir tekis) | keskin | yangi harf `#F05028`, söz tugagaç 0.12 s keyin 0.28 s içida çapdan öngga oqqa ötadi | qimirlamaydi | A bilan bir xil | yöq ⚠ |
 
 - Qatorning joyi oldindan markazlanadi: sözlar yakuniy joyida çiqadi, matn "surilmaydi".
-- **Piksel gradient** [foydalanuvçi qarori, 2026-12-03]: harf şakli doim tiniq. Faqat harf içidagi coral → oq gradient piksel (mosaic, 24 px bölak) böladi. AE'da: Gaussian Blur (ranglarni gradientga yoyadi) → Mosaic → Set Matte (öz alfasi, tiniq harf şakli qaytadi). Qiymatlar `style.json` → `typewriter.pixel`.
+- **Glitch piksel gradient** [foydalanuvçi qarori, 2026-12-03]: harf şakli doim tiniq. Faqat harf içidagi coral → oq gradient glitch bölib ötadi: piksel bölaklar (mosaic) har 2 kadrda tasodifiy ölçamga (asosan yassi) sakraydi, rangli harflar tasodifiy oq bölib miltillaydi. AE'da: Gaussian Blur → Mosaic (hold keyframe'lar) → Set Matte (öz alfasi); miltillaş accent animator'ning butun sonli hash expression'i. Qiymatlar `style.json` → `typewriter.pixel`.
 
 ### C3. Subtitr, 2-qator
 Medium 66, oq, 2–4 söz. Kiriş 1-qator bilan bir xil uslubda, sözlar nutq vaqti böyiça davom etadi.
