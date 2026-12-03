@@ -71,28 +71,34 @@ def exit_keys(end, base_opacity=100):
     return end, end + ex['duration'], ex
 
 
-def glitch_mosaic(px, t0, t1, seed):
-    """Mosaic block size for the pixel gradient. With px['glitch'] the blocks jump to a new random
-    (mostly flat, horizontal) size every `every` frames while letters are colored: a glitch look.
-    Plain hold keyframes (no expressions), so AE and emulate.py give the same frames."""
-    b = px['block']; const = {'1': R.W // b, '2': R.H // b, '3': 0}
-    g = px.get('glitch')
-    if not g: return const
+def glitch_layers(L, it, g, f, t0, t1):
+    """Classic digital glitch while a word is being typed (t0..t1): the word is cut into horizontal
+    bands that jump sideways, with red / cyan copies split behind. Hold keyframes from a seeded
+    random, masks and positions only: AE and emulate.py give the same frames. No blur."""
     import random
-    rnd = random.Random(seed + str(round(t0, 3)))
-    step = g['every'] / R.FPS; keys = []; t = t0
-    while t < t1:
-        keys.append((t, R.W // rnd.randint(*g['w'])))
-        t += step
-    keys.append((t, R.W // b))
-    hk = []; t = t0; rnd2 = random.Random(seed + 'h' + str(round(t0, 3)))
-    while t < t1:
-        hk.append((t, R.H // rnd2.randint(*g['h'])))
-        t += step
-    hk.append((t, R.H // b))
-    hold = lambda ks: K(*ks, e=['hold'] * (len(ks) - 1))
-    return {'1': hold(keys), '2': hold(hk), '3': 0}
-
+    rnd = random.Random(it['w'] + str(round(t0, 3)))
+    step = g['every'] / R.FPS
+    times = []; t = t0
+    while t < t1 - 1e-6: times.append(t); t += step
+    hold = lambda ks: K(*ks, e=['hold'] * (len(ks) - 1)) if len(ks) > 1 else ks[0][1]
+    def jumps(lo, hi, chance):
+        ks = [(t, (rnd.choice((-1, 1)) * rnd.randint(lo, hi)) if rnd.random() < chance else 0) for t in times]
+        return ks
+    x, y = L['pos']
+    asc, desc = f.getmetrics(); top, bot = -asc - 20, desc + 20
+    w = it['ww'] + 200
+    out = []
+    for col, sign in zip(g['rgb_colors'], (-1, 1)):
+        ks = [(t, [x + sign * rnd.randint(*g['rgb']) * (1 if rnd.random() < 0.8 else 0), y]) for t in times] + [(t1, [x, y])]
+        out.append(dict(L, name=it['w'] + ' rgb', color=rgb(col), fx=[], in_t=t0, out_t=t1, opacity=g['rgb_opacity'],
+                        animators=[A for A in L['animators'] if A['name'] == 'typewriter'], pos=hold(ks)))
+    cuts = sorted(rnd.uniform(top, bot) for _ in range(g['bands'] - 1))
+    edges = [top - 60] + cuts + [bot + 60]
+    for i in range(len(edges) - 1):
+        ks = [(t, [x + dx, y]) for t, dx in jumps(g['shift'][0], g['shift'][1], g['shift_chance'])] + [(t1, [x, y])]
+        out.append(dict(L, name=it['w'] + ' glitch %d' % (i + 1), in_t=t0, out_t=t1, pos=hold(ks),
+                        fx=[f2 for f2 in L['fx']], mask={'box': [-100, round(edges[i], 1), w, round(edges[i + 1], 1)], 'feather': 0}))
+    return out
 
 # ---------- subtitle ----------
 
@@ -123,27 +129,15 @@ def subtitle_layers(ev):
             kk = (bezier_expr(bez(tw['color_ease'])) +
                   'var k = Math.min(1, Math.max(0, (time - %s - %s) / %s));\n' % (ti, tw['color_delay'], tw['color_duration']))
             accent = {'name': 'accent', 'fill': rgb(tw['color_from']), 'expr': kk + 'mul(selectorValue, 1 - bz(k));'}
-            px = tw.get('pixel')
-            if px:
-                # Glitch pixel: a fresh letter is drawn only by its copy with Mosaic (blocks jump every few
-                # frames), clipped to the sharp glyph (Set Matte, composite with original) -> blocks inside
-                # the letter, sharp outline, no blur. When it starts turning white the sharp layer takes over.
-                on = 'time >= %s + %s' % (ti, tw['color_delay'])
-                P = dict(L, name=it['w'] + ' piksel', pos=[x, base_y], fx=[
-                    {'match': 'ADBE Mosaic', 'p': glitch_mosaic(px, it['t'], it['t'] + len(it['w']) / rate + tw['color_delay'], it['w'])},
-                    {'match': 'ADBE Set Matte3', 'p': {'layer_self': 1, '5': 1}}])
-                P['animators'] = [{'name': 'typewriter', 'opacity': 0,
-                                   'expr': 'mul(selectorValue, (time < %s || %s) ? 1 : 0);' % (ti, on)}]
-                P['color'] = rgb(tw['color_from'])
-                P['out_t'] = it['t'] + len(it['w']) / rate + tw['color_delay'] + 0.1
-                if rd.get('shadow'): P['fx'].append(drop_shadow(rd['shadow']))
-                after = [P]   # on top of the sharp layer
-                # Under the blocks the letter is solid in a darker accent: two-tone blocks, full opacity.
-                dark = [round(c * px['under'], 4) for c in rgb(tw['color_from'])]
-                L['animators'] = [{'name': 'typewriter', 'opacity': 0, 'expr': 'mul(selectorValue, time < %s ? 1 : 0);' % ti}, accent,
-                                  {'name': 'glitch tag', 'fill': dark, 'expr': 'mul(selectorValue, %s ? 0 : 1);' % on}]
-            else:
-                L['animators'] = [{'name': 'typewriter', 'opacity': 0, 'expr': 'mul(selectorValue, time < %s ? 1 : 0);' % ti}, accent]
+            L['animators'] = [{'name': 'typewriter', 'opacity': 0, 'expr': 'mul(selectorValue, time < %s ? 1 : 0);' % ti}, accent]
+            g = tw.get('glitch')
+            if g:
+                g0, g1 = it['t'], min(it['t'] + len(it['w']) / rate + tw['color_delay'], ev['end'])
+                L['pos'] = [x, base_y]
+                if rd.get('shadow'): L['fx'].append(drop_shadow(rd['shadow']))
+                after = glitch_layers(L, it, g, f, g0, g1)
+                L['in_t'] = g1          # sharp word takes over when the glitch ends
+                L['fx'] = [fx for fx in L['fx'] if fx['match'] != 'ADBE Drop Shadow']
             L['pos'] = [x, base_y]
             if R.C(tw['color_to'])[:3] != R.C(cs['color'])[:3]:
                 WARN.append("Typewriter color_to matn rangidan farq qiladi: AE'da matn rangi işlatildi.")

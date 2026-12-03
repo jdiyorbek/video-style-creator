@@ -394,7 +394,10 @@ class Comp:
         if anchor is None: anchor = default_anchor
         if pos is None: pos = [W / 2, H / 2]
         if s.get('mask'):
-            img = img * mask_alpha(s['mask'], img.shape[:2])[..., None]
+            mk = s['mask']
+            if cont:      # mask is in layer space; the raster's origin is (ox, oy) for layer point (0, 0)
+                b = mk['box']; mk = dict(mk, box=[b[0] + ox, b[1] + oy, b[2] + ox, b[3] + oy])
+            img = img * mask_alpha(mk, img.shape[:2])[..., None]
         M = layer_matrix(anchor, pos, scale, rot)
         if cont:      # image origin is (ox, oy) for layer point (0, 0)
             M = M @ np.float32([[1, 0, -ox], [0, 1, -oy], [0, 0, 1]])

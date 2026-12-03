@@ -73,8 +73,9 @@
           "color_delay": 0.12,
           "color_duration": 0.28,
           "color_ease": "out",
-          "pixel": { "standard": "C2 B-uslub glitch piksel", "block": 18, "under": 0.3,
-                     "glitch": { "every": 2, "w": [14, 44], "h": [8, 30] } }
+          "glitch": { "standard": "C2 B-uslub glitch", "every": 2, "bands": 4,
+                      "shift": [10, 45], "shift_chance": 0.5,
+                      "rgb": [5, 14], "rgb_colors": ["#FF2A4D", "#22E5FF"], "rgb_opacity": 85 }
         },
         "blur_words": {
           "standard": "C2 A-uslub",

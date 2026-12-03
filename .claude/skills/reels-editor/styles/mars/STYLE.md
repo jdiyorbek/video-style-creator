@@ -72,7 +72,7 @@ Körinişi: Bold 108, oq, markazda, 1–3 söz. Ikki kiriş uslubi bor:
 | harfma-harf, çapdan öngga | — | ≈26 harf/s | linear (bir tekis) | keskin | yangi harf `#F05028`, söz tugagaç 0.12 s keyin 0.28 s içida çapdan öngga oqqa ötadi | qimirlamaydi | A bilan bir xil | yöq ⚠ |
 
 - Qatorning joyi oldindan markazlanadi: sözlar yakuniy joyida çiqadi, matn "surilmaydi".
-- **Glitch piksel** [foydalanuvçi qarori, 2026-12-03]: blur yöq, harf çetlari doim tiniq. Yangi (coral) harf içida piksel bölaklar: tagi töq coral (accent × 0.3), ustida yorqin coral mosaic, bölak ölçami har 2 kadrda sakraydi. Harf oqqa ötiş boşlanganda keskin tiniq harfga almaşadi. AE'da: tiniq qatlam (tagi) + ustida nusxa: Mosaic (hold keyframe'lar) → Set Matte (öz alfasi, Composite Matte with Original). Qiymatlar `style.json` → `typewriter.pixel`.
+- **Glitch** [foydalanuvçi qarori, 2026-12-03]: söz yozilayotganda (harflar + 0.12 s) klassik raqamli glitch: söz 4 ta gorizontal tilimga bölinadi, tilimlar har 2 kadrda yonga 10–45 px sakraydi, orqada qizil `#FF2A4D` va havorang `#22E5FF` nusxalar 5–14 px ajraladi. Blur yöq. Keyin tiniq söz, oqqa ötiş oldingidek. AE'da: söz nusxalari, mask (tilim) + Position hold keyframe'lar. Qiymatlar `style.json` → `typewriter.glitch`.
 
 ### C3. Subtitr, 2-qator
 Medium 66, oq, 2–4 söz. Kiriş 1-qator bilan bir xil uslubda, sözlar nutq vaqti böyiça davom etadi.
