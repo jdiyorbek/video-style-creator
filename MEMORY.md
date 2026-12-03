@@ -22,6 +22,7 @@ Oxirgi yangilaniş: 2026-12-03
   - Render dvigateli: arxiv/mars/engine/mars_render.py (Python+PIL+ffmpeg, config JSON bilan). Namuna config: vektor_cfg.py. Şrift: Manrope (Gilroy örniga).
 
 ## Muhim qarorlar
+- 2026-12-03: Qoida: öngdan qança böş joy (margin/padding) qolsa, çapdan ham şunça qoladi. Style Creator'ga 2.9-bölim qilib yozildi. Yangi qoidalar aytilsa, skill'ga qöşib boriladi.
 - 2026-12-03: Mars arxivga (arxiv/) olindi. Stil yasaydigan skill nomi: Style Creator.
 - 2026-12-03: Video 3 qismga bölinadi: Hook (boşida yozuv yoki tablo), Body (gap, raqam, motion), CTA (organik: obuna/komment; reklama: pastdagi tugmani bosing). Avval stil yasaydigan skill, keyin stillar.
 - 2026-12-02: GitHub'dagi eski 45 ta repo arxivlandi va private qilindi. Ulangan ilovalar (Vercel, Render, Netlify, Cloudflare, DigitalOcean, Northflank) uzildi.

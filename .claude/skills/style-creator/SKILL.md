@@ -84,9 +84,15 @@ Quyidagi raqamlar umumiy dizayn amaliyotidan olingan boşlanğiç qiymatlar. Sti
 
 ### 2.8. Xavfsiz zonalar (1080×1920)
 Instagram interfeysi kadrning çetlarini yopadi. Manbalardagi raqamlar har xil, şuning uçun ehtiyotkor qiymatlar:
-- **Organik Reels:** tepa ≈ 220 px, past ≈ 350 px, öng ≈ 120 px, çap ≈ 60 px.
+- **Organik Reels:** tepa ≈ 220 px, past ≈ 350 px, yon tomonlar ≈ 120 px (öngdagi ikonkalar sababli).
 - **Reklama (Meta tavsiyasi):** tepa 14% (≈ 270 px), past 35% (≈ 670 px), yon tomonlar 6% (≈ 65 px).
 - Muhim matn va CTA şu zonadan içkarida böladi. Stil qaysi variantga mölçallanganini yozadi.
+
+### 2.9. Simmetrik çetlar (foydalanuvçi qoidasi)
+- Öngdan qança böş joy (margin, padding) qoldirilsa, **çapdan ham xuddi şunça** qoldiriladi. Kontent kenglik böyiça markazda turadi.
+- Ikki tomondan qaysi biri kattaroq talab qilsa (masalan, öngdagi Instagram ikonkalari), **ikkala tomonga şu kattasi** qöyiladi.
+- Bu kadr çetlariga ham, plaşka va beyj içidagi padding'ga ham tegişli: matndan plaşka çetigaça çap va öngda bir xil masofa.
+- Ataylab assimetrik kompozitsiya qilinsa, stil buni alohida yozadi va sababini aytadi.
 
 ---
 
@@ -174,6 +180,6 @@ Stilni boşqa footage'ga qöllab 5–10 s sinov qil (render dvigateli: `arxiv/ma
 - [ ] Hook: birinçi kadr, 2–4 variant, Hook → Body ötişi.
 - [ ] Body: subtitr, raqam, ta'kid, motion va ritm qoidalari.
 - [ ] CTA: organik va reklama variantlari, oxirgi kadr.
-- [ ] Xavfsiz zonalar ichida.
+- [ ] Xavfsiz zonalar içida, çap va öng çetlar bir xil.
 - [ ] "Qilma" röyxatida kamida 5 band.
 - [ ] Taxminiy qiymatlarga ⚠ qöyilgan va foydalanuvçiga aytilgan.

@@ -44,6 +44,7 @@ Kontrast: <matn / fon juftlari va nisbati>. Footage ustida öqilmasa: <yeçim>.
 Easing: kiriş <...>, ketiş <...>.
 
 ## 4. Joylaşuv
+Yon çetlar: çap = öng = <...> px (simmetrik). Plaşka içidagi padding: çap = öng = <...> px.
 Matn bloki markazi, kenglik, çetlardan masofa, xavfsiz zona çegaralari (px).
 
 ---
