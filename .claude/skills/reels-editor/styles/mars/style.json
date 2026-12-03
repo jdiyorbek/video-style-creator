@@ -73,7 +73,7 @@
           "color_delay": 0.12,
           "color_duration": 0.28,
           "color_ease": "out",
-          "pixel": { "standard": "C2 B-uslub piksel izi", "block": 12 }
+          "pixel": { "standard": "C2 B-uslub piksel gradient", "block": 24, "blur": 24 }
         },
         "blur_words": {
           "standard": "C2 A-uslub",

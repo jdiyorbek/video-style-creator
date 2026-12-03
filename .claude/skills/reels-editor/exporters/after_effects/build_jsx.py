@@ -100,22 +100,15 @@ def subtitle_layers(ev):
             kk = (bezier_expr(bez(tw['color_ease'])) +
                   'var k = Math.min(1, Math.max(0, (time - %s - %s) / %s));\n' % (ti, tw['color_delay'], tw['color_duration']))
             accent = {'name': 'accent', 'fill': rgb(tw['color_from']), 'expr': kk + 'mul(selectorValue, 1 - bz(k));'}
+            L['animators'] = [{'name': 'typewriter', 'opacity': 0, 'expr': 'mul(selectorValue, time < %s ? 1 : 0);' % ti}, accent]
             px = tw.get('pixel')
             if px:
-                # Pixel trail: a copy of the line with Mosaic shows the fresh (coral) letters as pixel
-                # blocks; each letter crossfades from it into the sharp layer while turning white.
-                P = dict(L, name=it['w'] + ' piksel', pos=[x, base_y], fx=[
-                    {'match': 'ADBE Mosaic', 'p': {'1': R.W // px['block'], '2': R.H // px['block'], '3': 0}}])
-                P['animators'] = [
-                    {'name': 'typewriter', 'opacity': 0,
-                     'expr': kk + 'mul(selectorValue, time < %s ? 1 : bz(k));' % ti}, accent]
-                P['fx'].append(gblur(K((end, 0), (end2, blur_ae(ex['blur'])))))
-                P['opacity'] = K((end, 100), (end2, 0))
-                if rd.get('shadow'): P['fx'].append(drop_shadow(rd['shadow']))
-                out.append(P)
-                L['animators'] = [{'name': 'typewriter', 'opacity': 0, 'expr': kk + 'mul(selectorValue, 1 - bz(k));'}, accent]
-            else:
-                L['animators'] = [{'name': 'typewriter', 'opacity': 0, 'expr': 'mul(selectorValue, time < %s ? 1 : 0);' % ti}, accent]
+                # Pixel gradient: only the fill colors are pixelated, letter shapes stay sharp.
+                # Blur spreads the per-letter colors into a gradient, Mosaic turns it into blocks,
+                # Set Matte puts the sharp glyph alpha back.
+                L['fx'] += [gblur(blur_ae(px['blur'])),
+                            {'match': 'ADBE Mosaic', 'p': {'1': R.W // px['block'], '2': R.H // px['block'], '3': 0}},
+                            {'match': 'ADBE Set Matte3', 'p': {'layer_self': 1}}]
             L['pos'] = [x, base_y]
             if R.C(tw['color_to'])[:3] != R.C(cs['color'])[:3]:
                 WARN.append("Typewriter color_to matn rangidan farq qiladi: AE'da matn rangi işlatildi.")

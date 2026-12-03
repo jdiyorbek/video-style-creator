@@ -25,7 +25,7 @@ Oxirgi yangilaniş: 2026-12-03
 - Stillar: **mars** (qoralama, standart böyiça qayta yozildi, sinov kutilmoqda). Eski tahlil: arxiv/mars/SKILL.md.
 
 ## Muhim qarorlar
-- 2026-12-03: Mars typewriter izi piksel (mosaic) bölib çiqadi: yangi coral harflar 12 px bölaklar, oqqa ötganda tiniqlaşadi. Remote Control (foydalanuvçi kompyuterida AE) işlatilmaydi: hammasi şu yerda .jsx + emulate.py orqali.
+- 2026-12-03: Mars typewriter: harf şakli tiniq, faqat içidagi coral → oq gradient piksel (mosaic, 24 px). Remote Control (foydalanuvçi kompyuterida AE) işlatilmaydi: hammasi şu yerda .jsx + emulate.py orqali.
 - 2026-12-03: Qoida (buzilmaydi): foydalanuvçiga körsatiladigan har kadr va video .jsx dan (build_jsx.py → emulate.py) çiqadi. Python render.py faqat ölçov va qoidalar uçun.
 - 2026-12-03: AE skripti Linux'da after_effects/emulate.py bilan .jsx ma'lumotining özidan render qilinib tekşiriladi (expression'lar node'da). Foydalanuvçiga .jsx faqat şundan keyin beriladi. Sabab: Python toza, AE xato bölib çiqqan edi.
 - 2026-12-03: Yangi qoida (buzilmaydi): blur, soya, glow çeti heç qaçon to'rtburçak bölib kesilmaydi (söz qutiga solingandek körinmaydi). Style Creator standartida va Reels Editor 1.4 da, kodda check_edges tekşiradi. Sabab: Reels 5 da "Bank" sözining blur'i qutidek kesilgan edi.
