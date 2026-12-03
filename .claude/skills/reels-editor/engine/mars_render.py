@@ -1,9 +1,9 @@
-import json, math, subprocess, sys
+import json, math, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
-FONT = '/tmp/claude-0/-home-user-video-style-creator/87e79b6a-c488-5327-9935-4ea87ff2ee5d/scratchpad/fonts/Manrope.ttf'
+FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'styles', 'mars', 'fonts', 'Manrope.ttf')
 
 CORAL = (240, 80, 40)
 WHITE = (255, 255, 255)
@@ -338,33 +338,43 @@ def crop_frame(src, shot):
         return np.array(bg)
     z = shot.get('zoom', 1.0)
     ch = sh / z; cw = ch * 9 / 16
-    cx = shot['cx']; fy = shot.get('fy', 450)
+    if cw > sw: cw = sw / z * 1.0; ch = cw * 16 / 9
+    cx = shot.get('cx', sw / 2); fy = shot.get('fy', 0.40 * ch)
     top = min(max(fy - 0.40 * ch, 0), sh - ch)
     left = min(max(cx - cw / 2, 0), sw - cw)
     im = Image.fromarray(src).crop((int(left), int(top), int(left + cw), int(top + ch)))
     return np.array(im.resize((W, H), Image.BICUBIC))
 
+def probe_size(path):
+    o = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height',
+                        '-of', 'csv=p=0', path], capture_output=True, text=True).stdout.strip().split(',')
+    return int(o[0]), int(o[1])
+
 def main(cfg_path, out_path):
+    global FPS
     cfg = json.load(open(cfg_path))
+    FPS = cfg.get('fps', FPS)
+    sw, sh = probe_size(cfg['src'])
     src = cfg['src']; ranges = cfg['ranges']  # source [s0,s1] list, concatenated
     shots = cfg['shots']; events = cfg['events']; trans = cfg['transitions']
     total = sum(b - a for a, b in ranges)
     nfr = int(total * FPS)
     # source frames stream for each range
-    vf = 'hflip,eq=contrast=1.06:saturation=1.2:brightness=0.005,unsharp=5:5:0.5'
+    vf = cfg.get('grade', 'eq=contrast=1.06:saturation=1.2:brightness=0.005,unsharp=5:5:0.5')
+    if cfg.get('hflip'): vf = 'hflip,' + vf
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                            '-i', cfg['audio'], '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
+                            '-i', cfg.get('audio', src), '-map', '0:v', '-map', '1:a:0', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
                             '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out_path], stdin=subprocess.PIPE)
     fi = 0
     for (a, b) in ranges:
         dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(a), '-i', src, '-t', str(b - a), '-vf', vf, '-r', str(FPS),
                                 '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-        fsz = 1920 * 1080 * 3
+        fsz = sw * sh * 3
         while fi < nfr:
             buf = dec.stdout.read(fsz)
             if len(buf) < fsz: break
             t = fi / FPS
-            srcf = np.frombuffer(buf, np.uint8).reshape(1080, 1920, 3)
+            srcf = np.frombuffer(buf, np.uint8).reshape(sh, sw, 3)
             shot = [s for s in shots if s['t0'] <= t + 1e-6][-1]
             frame = crop_frame(srcf, shot)
             layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))

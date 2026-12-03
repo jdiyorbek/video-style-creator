@@ -91,5 +91,5 @@ events = [
     lines('type', 56.40, 57.40, [('Biz', 56.40), ('boshladik!', 56.66)]),
 ]
 
-cfg = dict(src=SRC, audio=AUD, ranges=[[0.0, 57.45]], shots=shots, events=events, transitions=transitions)
+cfg = dict(src=SRC, audio=AUD, hflip=True, fps=30, ranges=[[0.0, 57.45]], shots=shots, events=events, transitions=transitions)
 json.dump(cfg, open(sys.argv[1], 'w'), ensure_ascii=False, indent=1)
