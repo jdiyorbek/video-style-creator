@@ -54,6 +54,9 @@ Birinçi montaj qilişdan oldin, har yangi videoda, şu tekşiruv töliq qilinad
    - matn qayerda tursin (past, örta, tepa) va qança katta;
    - video turi: organik Reels yoki reklama;
    - subtitrni qisqartiraymi, yöqmi (standart: qisqartirilmaydi, faqat uzun gap qisqaradi yoki bölinadi).
+   - Hook qanday bölsin (standart: `hook_card` tablosi, savolning qisqa varianti; matnini taklif qil);
+   - ötiş kerakmi (standart: yöq, oddiy kesiş);
+   - **full screen motion** (1.9): bölsinmi, yöqmi; video davomida nečta; qanday körinişda (reference bölsa söra); qaysi gaplarga. Foydalanuvçi gaplarni özi aytsa, aynan öşalarga qöy. Aytmasa, özing 1–3 ta kuçli gapni (raqam, asosiy fikr, burilişli joy) vaqti bilan taklif qil va tasdiqlat.
    Javoblarni `timeline.json` dagi `style_overrides` va `notes` ga yoz. Foydalanuvçi "özing hal qil" desa, stildagi qiymatlar qoladi.
 7. **Qisqa hisobot.** Montajni boşlaşdan oldin özing uçun (sörasa, foydalanuvçiga ham) yoz: xavfsiz zona qiymatlari, har kadrdagi asosiy obyekt, har kadr uçun tanlangan yozuv zonasi, muammoli kadrlar va yeçimi.
 
@@ -112,6 +115,14 @@ Instagram interfeysi kadrning çetlarini yopadi. Manbalarda raqamlar har xil, ş
 - Obyekt kadrda siljisa, matn ham unga qarab joyini özgartiradi yoki obyekt böş joy qoldirgan tomonga qöyiladi.
 - Joy topilmasa (obyekt kadrni töliq egallagan), kadr kiçraytiriladi yoki zoom-out qilinadi, matn obyekt ustiga qöyilmaydi.
 - Xavfsiz zona va simmetrik çetlar qoidasi bu yerda ham işlaydi.
+
+### 1.9. Full screen motion [foydalanuvçi qarori, 2026-12-03]
+- Full screen motion: kadrni butunlay yopadigan qisqa motion grafika (masalan, gapdagi fikr yoki raqamni körsatadigan animatsiya). Nutq (ovoz) davom etadi, video ostida qoladi.
+- Montajdan oldin söraladi (0-bölim, 6-qadam): bölsinmi, nečta, qanday, qaysi gaplarga. Foydalanuvçi aytgan gaplarga aynan qöyiladi.
+- Standart soni: foydalanuvçi aytmasa 1–3 ta, bir-biriga yaqin emas (orasida kamida ≈8 s).
+- Davomiyligi gapga teng: gap boşlanişi bilan çiqadi, gap tugagaç ketadi (odatda 1.5–4 s). Hook'ning birinçi 1.5 s ida qöyilmaydi: tomoşabin avval odamni körişi kerak.
+- Full screen payti subtitr, badge va boşqa yozuvlar çiqmaydi (ikki blok ustma-ust bölmaydi); motion içidagi matn ham xavfsiz zona va simmetrik çet qoidalariga böysunadi.
+- Ko'rinişi stilning ranglari va şriftida; aniq körinişi foydalanuvçining reference'i böyiça.
 
 ### 1.6. Kesiş va ritm
 - "Ee", takror, uzun pauza va xato boşlangan gaplar kesiladi. Gapning ma'nosi özgarmaydi.
