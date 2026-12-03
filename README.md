@@ -18,10 +18,13 @@ Video montaj tizimi: Reels va reklama videolarini stillar asosida montaj qiliş.
                                                                  ▼
                                                sinovlar/<video>/timeline.json  (montaj rejasi)
                                                                  │
-                                       ┌─────────────────────────┼─────────────────────────┐
-                                       ▼                         ▼                         ▼
-                              python/render.py         after_effects/build_jsx.py     (keyin: Premiere)
-                              output/<video>.mp4       sinovlar/<video>/ae/*.jsx
+                                                                 ▼
+                                               after_effects/build_jsx.py → <video>.jsx
+                                                                 │
+                                                  ┌──────────────┴──────────────┐
+                                                  ▼                             ▼
+                                         emulate.py (Linux)              After Effects
+                                         output/<video>.mp4              (foydalanuvçida)
 ```
 
 ### Yagona tizim: hammasi aniq faylda
@@ -30,7 +33,7 @@ Video montaj tizimi: Reels va reklama videolarini stillar asosida montaj qiliş.
 | `styles/<nom>/style.json` | stilning **qonuni**: HEX ranglar, px ölçamlar, soniyalar, cubic-bezier easing | Style Creator |
 | `styles/<nom>/STYLE.md` | odam uçun tuşuntiriş (standart kodlari). Zid kelsa `style.json` yutadi | Style Creator |
 | `sinovlar/<video>/timeline.json` | bitta videoning montaj rejasi: bölaklar, kadrlar, matn, raqam, beyj, ötişlar | Reels Editor |
-| `exporters/*` | timeline + stil → mp4, After Effects `.jsx` ... Natija har dasturda bir xil | kod |
+| `exporters/*` | timeline + stil → After Effects `.jsx`; mp4 va kadrlar şu `.jsx` dan (`emulate.py`). Körsatilgan narsa = AE'dagi narsa | kod |
 
 Formatlar `reels-editor/schema/` da (JSON Schema). Dastur stil qiymatini heç qaçon özi "taxmin qilmaydi": hammasi `style.json` dan.
 

@@ -165,9 +165,17 @@ Format: `schema/timeline.schema.json`. Namuna: `sinovlar/reels5/timeline.json`.
 Stil qiymatlarini timeline'ga köçirma: timeline faqat "nima, qaçon, qayerda" ni aytadi, "qanday körinadi" stilda.
 
 ### 2.7. Render
+**Bitta yöl (buzilmaydi):** foydalanuvçiga körsatiladigan har kadr va har video `.jsx` dan çiqadi: `build_jsx.py` → `.jsx` → `emulate.py`. Şunda men körsatgan narsa va foydalanuvçining After Effects'ida oçiladigan skript bir xil. `python/render.py` faqat ölçov va qoidalar (layout, `enforce_rules`) uçun işlatiladi, uning çiziş qismi foydalanuvçiga körsatiş uçun işlatilmaydi.
+
+```bash
+python3 after_effects/build_jsx.py <timeline.json> <video>.jsx
+python3 after_effects/emulate.py <video>.jsx <sheet.jpg> 2.5 14.6 33.5    # kadrlar
+python3 after_effects/emulate.py <video>.jsx <video>.mp4                  # töliq video
+```
+
 Hammasi `exporters/` dan işga tuşadi:
-- Kontakt varaq (avval şu): `python3 python/preview.py <timeline.json> <sheet.jpg> 1.0 4.8 12.5 ...`
-- mp4: `python3 python/render.py <timeline.json> <out.mp4>`
+- Qoidalarni tez tekşiriş (faqat özing uçun): `python3 python/preview.py <timeline.json> <sheet.jpg> 1.0 4.8 12.5 ...`
+- Eski Python render (faqat solişiriş uçun): `python3 python/render.py <timeline.json> <out.mp4>`
 - After Effects: `python3 after_effects/build_jsx.py <timeline.json> <out.jsx> --source main=<foydalanuvçi kompyuteridagi yöl>` (batafsil: `after_effects/README.md`).
 - **AE skriptini berişdan oldin (buzilmaydi):** `python3 after_effects/emulate.py <out.jsx> <sheet.jpg> <soniyalar>` bilan AE ma'lumotining özidan kontakt varaq çiqar va xuddi şu soniyalardagi `python/preview.py` varaği bilan yonma-yon solişir. Emulyator `XATO` bersa yoki kadrlar farq qilsa, `.jsx` berilmaydi.
 - Timeline va stil yuklanganda JSON Schema bilan tekşiriladi (`jsonschema` örnatilgan bölsa).
