@@ -378,7 +378,72 @@ def draw_flyer(layer, ev, t):
     out_p = clamp01((t - end) / ex['duration']) if t > end else 0
     paste(layer, fx(mb, 1 - out_p), (int(cx - img.width / 2 + dx + moff[0]), int(cy - img.height / 2 + dy + moff[1])))
 
-DRAW = {'subtitle': draw_subtitle, 'number': draw_number, 'badge': draw_flyer, 'pill': draw_flyer}
+# ---------- hook card (user reference, 2026-12-03) ----------
+
+def hook_lines(ev):
+    ch = comp('hook_card')
+    return [SL.glyphs(ST, l.upper() if ch['text']['uppercase'] else l) for l in ev['lines']]
+
+def hook_card_layout(ev):
+    """Font (shrunk to fit the safe width), per-line baselines and the plate size, in plate px."""
+    ch = comp('hook_card'); tx, pl = ch['text'], ch['plate']
+    lines = hook_lines(ev)
+    x0, _, x1, _ = safe_box()
+    size = tx['size']
+    while size > 40:
+        f = font(size, tx['weight'])
+        if max(f.getlength(l) for l in lines) + 2 * pl['pad_x'] <= x1 - x0: break
+        size -= 2
+    f = font(size, tx['weight'])
+    asc_cap = -f.getbbox('H', anchor='ls')[1]                     # cap height
+    step = size * tx['line_gap']
+    tw = max(f.getlength(l) for l in lines)
+    pw = int(round(tw + 2 * pl['pad_x'])); ph = int(round(asc_cap + step * (len(lines) - 1) + 2 * pl['pad_y']))
+    bases = [pl['pad_y'] + asc_cap + i * step for i in range(len(lines))]
+    return f, lines, pw, ph, bases
+
+def hook_text_img(line, f, grad):
+    l, t, r, b = f.getbbox(line, anchor='ls')
+    m = Image.new('L', (int(r - l) + 4, int(b - t) + 4), 0)
+    ImageDraw.Draw(m).text((2 - l, 2 - t), line, font=f, fill=255, anchor='ls')
+    h = m.height; k = np.linspace(0, 1, h)[:, None, None]
+    top, bot = (np.array(C(c)[:3], float) for c in grad)
+    rgb = np.broadcast_to(top * (1 - k) + bot * k, (h, m.width, 3))
+    return Image.fromarray(np.dstack([rgb, np.array(m)]).astype(np.uint8)), (l - 2, t - 2)
+
+def hook_card_img(ev):
+    ch = comp('hook_card'); tx, pl = ch['text'], ch['plate']
+    f, lines, pw, ph, bases = hook_card_layout(ev)
+    plate = rounded((pw, ph), pl['radius'], C(pl['fill']), pl['border'], pl['gradient_strength'])
+    if pl['opacity'] < 1: plate = fx(plate, pl['opacity'])
+    for line, by in zip(lines, bases):
+        im, (ox, oy) = hook_text_img(line, f, tx['gradient'])
+        x = int(round(pw / 2 - f.getlength(line) / 2 + ox)); y = int(round(by + oy))
+        sh = tx['shadow']
+        plate.alpha_composite(shadow_of(im, sh['radius'], sh['strength']), (x, y + sh['offset_y']))
+        plate.alpha_composite(im, (x, y))
+    m = edge(); sh = ch['shadow']
+    out = Image.new('RGBA', (pw + 2 * m, ph + 2 * m), (0, 0, 0, 0))
+    out.alpha_composite(shadow_of(plate, sh['radius'], sh['strength']), (m, m + sh['offset_y']))
+    out.alpha_composite(plate, (m, m))
+    return out
+
+def hook_motion(ev, t):
+    """Rise from below while fading in from 0, then a slow levitation; gone at the cut (end)."""
+    ch = comp('hook_card'); en, fl = ch['enter'], ch['float']
+    dt = t - ev['t0']
+    a = clamp01(dt / en['opacity_duration'])
+    rise = en['dy'] * (1 - E(en['ease'])(clamp01(dt / en['duration'])))
+    lev = -fl['amp'] * math.sin(2 * math.pi * max(0.0, dt - en['duration']) / fl['period'])
+    return a, rise + lev
+
+def draw_hook_card(layer, ev, t):
+    if t < ev['t0'] or t >= ev['end']: return            # exit: hard cut with the shot
+    if '_img' not in ev: ev['_img'] = hook_card_img(ev)
+    im = ev['_img']; a, dy = hook_motion(ev, t)
+    paste(layer, fx(im, a), (int(W / 2 - im.width / 2), int(ev['cy'] + dy - im.height / 2)))
+
+DRAW = {'subtitle': draw_subtitle, 'number': draw_number, 'badge': draw_flyer, 'pill': draw_flyer, 'hook_card': draw_hook_card}
 
 # ---------- transitions (frame curves defined at style ref_fps) ----------
 
@@ -581,6 +646,9 @@ def event_box(ev):
         for cap in ev.get('captions', []):
             boxes.append(_words_box(layout_lines([], cap['words'], ev['cy'] + cn['caption']['dy'] - comp('subtitle')['line2']['dy'])))
         return _union(boxes)
+    if ev['type'] == 'hook_card':
+        im = hook_card_img(ev)
+        return _alpha_box(im, W / 2 - im.width / 2, ev['cy'] - im.height / 2)
     im = badge_img(ev['num'], ev['label']) if ev['type'] == 'badge' else pill_img(ev['label'])
     cx = ev.get('cx', W / 2)
     return _alpha_box(im, cx - im.width / 2, ev['cy'] - im.height / 2)

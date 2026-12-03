@@ -194,6 +194,18 @@
       "type": "array",
       "items": {
         "oneOf": [
+        {
+          "type": "object",
+          "description": "Hook tablosi (style.components.hook_card): savolning qisqa varianti, 1-2 qator",
+          "required": ["type", "t0", "end", "cy", "lines"],
+          "properties": {
+            "type": {"const": "hook_card"},
+            "t0": {"type": "number"},
+            "end": {"type": "number"},
+            "cy": {"type": "number"},
+            "lines": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 3}
+          }
+        },
           {
             "type": "object",
             "required": [

@@ -141,6 +141,17 @@
       "shadow": { "radius": 12, "strength": 0.4, "offset_y": 6 },
       "enter": "badge",
       "exit": "badge"
+    },
+    "hook_card": {
+      "standard": "Hook tablosi [foydalanuvçi reference'i, 2026-12-03]: Hook'da subtitr örniga bitta tablo, savolning qisqa (ma'nosi saqlangan) varianti",
+      "text": {"size": 124, "weight": "ExtraBold", "uppercase": true, "line_gap": 0.98,
+               "gradient": ["#FFB57E", "#F2581C"], "shadow": {"radius": 6, "strength": 0.45, "offset_y": 3}},
+      "plate": {"fill": "#3A190C", "gradient_strength": 0.3, "opacity": 0.9, "radius": 26, "pad_x": 40, "pad_y": 28,
+                "border": {"color": "#E9642C", "width": 4}},
+      "shadow": {"radius": 18, "strength": 0.45, "offset_y": 10},
+      "enter": {"duration": 0.55, "dy": 110, "ease": "out", "opacity_duration": 0.35},
+      "float": {"amp": 9, "period": 2.6},
+      "exit": "cut"
     }
   },
 

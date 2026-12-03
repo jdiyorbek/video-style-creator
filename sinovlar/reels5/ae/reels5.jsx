@@ -320,371 +320,281 @@ var D = {
 ]
 },
 {
-"type": "text",
-"name": "Biz",
-"text": "Biz",
-"font": "Manrope-Bold",
-"size": 108,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 0.0,
-"out_t": 2.4400000000000004,
-"fx": [
+"type": "precomp",
+"name": "hook BANK NIMAGA QARAYDI?",
+"w": 913,
+"h": 323,
+"layers": [
 {
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-2.24,
-0
+"type": "rect",
+"name": "border",
+"size": [
+833,
+243
 ],
-[
-2.44,
-20.0
-]
-],
-"e": [
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-}
+"radius": 26,
+"color": [
+0.9137,
+0.3922,
+0.1725
 ],
 "pos": [
-263.8046875,
-1256
+456.5,
+161.5
 ],
-"animators": [
-{
-"name": "typewriter",
-"opacity": 0,
-"expr": "mul(selectorValue, time < (0.0 + (textIndex - 1) / 34) ? 1 : 0);"
+"opacity": 90.0
 },
 {
-"name": "accent",
-"fill": [
-0.9412,
-0.3137,
-0.1569
+"type": "rect",
+"name": "plate gradient",
+"size": [
+825,
+235
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.0 + (textIndex - 1) / 34) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
-}
-],
-"opacity": {
-"k": [
-[
-2.24,
-100
-],
-[
-2.44,
-0
-]
-],
-"e": [
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "bankka",
-"text": "bankka",
-"font": "Manrope-Bold",
-"size": 108,
+"radius": 22,
 "color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 0.11764705882352941,
-"out_t": 2.4400000000000004,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-2.24,
-0
-],
-[
-2.44,
-20.0
-]
-],
-"e": [
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-}
+0.3433,
+0.2333,
+0.19
 ],
 "pos": [
-441.4609375,
-1256
+456.5,
+161.5
 ],
-"animators": [
+"fx": [
 {
-"name": "typewriter",
-"opacity": 0,
-"expr": "mul(selectorValue, time < (0.1176 + (textIndex - 1) / 34) ? 1 : 0);"
+"match": "ADBE Ramp",
+"p": {
+"1": [
+456.5,
+44.0
+],
+"2": [
+0.3433,
+0.2333,
+0.19
+],
+"3": [
+456.5,
+279.0
+],
+"4": [
+0.1933,
+0.0833,
+0.04
+]
+}
 },
 {
-"name": "accent",
-"fill": [
-0.9412,
-0.3137,
-0.1569
-],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.1176 + (textIndex - 1) / 34) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"match": "ADBE Set Matte3",
+"p": {
+"layer_self": 1
+}
 }
 ],
-"opacity": {
-"k": [
-[
-2.24,
-100
-],
-[
-2.44,
-0
-]
-],
-"e": [
-"linear"
-]
-}
+"opacity": 90.0
 },
 {
 "type": "text",
-"name": "hisob-kitobimizni",
-"text": "hisob-kitobimizni",
-"font": "Manrope-SemiBold",
-"size": 54,
+"name": "BANK NIMAGA",
+"text": "BANK NIMAGA",
+"font": "Manrope-ExtraBold",
+"size": 110,
 "color": [
-1.0,
-1.0,
-1.0
+1,
+1,
+1
 ],
-"justify": "left",
-"in_t": 0.3235294117647059,
-"out_t": 2.4400000000000004,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-2.24,
-0
-],
-[
-2.44,
-20.0
-]
-],
-"e": [
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-}
-],
+"justify": "center",
 "pos": [
-120.296875,
-1336
+456.5,
+147.0
 ],
-"animators": [
+"fx": [
 {
-"name": "typewriter",
-"opacity": 0,
-"expr": "mul(selectorValue, time < (0.3235 + (textIndex - 1) / 34) ? 1 : 0);"
+"match": "ADBE Ramp",
+"p": {
+"1": [
+456.5,
+81.5
+],
+"2": [
+1.0,
+0.7098,
+0.4941
+],
+"3": [
+456.5,
+163.5
+],
+"4": [
+0.949,
+0.3451,
+0.1098
+]
+}
 },
 {
-"name": "accent",
-"fill": [
-0.9412,
-0.3137,
-0.1569
-],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.3235 + (textIndex - 1) / 34) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"match": "ADBE Set Matte3",
+"p": {
+"layer_self": 1
 }
-],
-"opacity": {
-"k": [
-[
-2.24,
-100
-],
-[
-2.44,
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
 0
-]
 ],
-"e": [
-"linear"
-]
+"2": 115,
+"3": 180,
+"4": 3,
+"5": 12
 }
+}
+]
 },
 {
 "type": "text",
-"name": "topshiryapmiz.",
-"text": "topshiryapmiz.",
-"font": "Manrope-SemiBold",
-"size": 54,
+"name": "QARAYDI?",
+"text": "QARAYDI?",
+"font": "Manrope-ExtraBold",
+"size": 110,
 "color": [
-1.0,
-1.0,
-1.0
+1,
+1,
+1
 ],
-"justify": "left",
-"in_t": 0.8529411764705882,
-"out_t": 2.4400000000000004,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-2.24,
-0
-],
-[
-2.44,
-20.0
-]
-],
-"e": [
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-}
-],
+"justify": "center",
 "pos": [
-578.203125,
-1336
+456.5,
+254.8
 ],
-"animators": [
-{
-"name": "typewriter",
-"opacity": 0,
-"expr": "mul(selectorValue, time < (0.8529 + (textIndex - 1) / 34) ? 1 : 0);"
-},
-{
-"name": "accent",
-"fill": [
-0.9412,
-0.3137,
-0.1569
-],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.8529 + (textIndex - 1) / 34) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
-}
-],
-"opacity": {
-"k": [
-[
-2.24,
-100
-],
-[
-2.44,
-0
-]
-],
-"e": [
-"linear"
-]
-}
-},
-{
-"type": "text",
-"name": "Bank",
-"text": "Bank",
-"font": "Manrope-Bold",
-"size": 108,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 2.44,
-"out_t": 4.62,
 "fx": [
 {
-"match": "ADBE Gaussian Blur 2",
+"match": "ADBE Ramp",
 "p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-2.44,
-32.0
+"1": [
+456.5,
+80.5
 ],
-[
-2.78,
-0
-],
-[
-4.42,
-0
-],
-[
-4.62,
-20.0
-]
-],
-"e": [
-[
-0.16,
+"2": [
 1.0,
-0.3,
-1.0
+0.7098,
+0.4941
 ],
-"linear",
-"linear"
+"3": [
+456.5,
+164.5
+],
+"4": [
+0.949,
+0.3451,
+0.1098
 ]
-},
-"ADBE Gaussian Blur 2-0003": 0
 }
+},
+{
+"match": "ADBE Set Matte3",
+"p": {
+"layer_self": 1
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 115,
+"3": 180,
+"4": 3,
+"5": 12
+}
+}
+]
 }
 ],
+"in_t": 0.1,
+"out_t": 4.76,
 "pos": {
 "k": [
 [
-2.44,
+0.1,
 [
-179.92578125,
-1256
+540.0,
+1558.5
 ]
 ],
 [
-2.78,
+0.65,
 [
-141.5234375,
-1256
+540.0,
+1448.5
+]
+],
+[
+1.95,
+[
+540.0,
+1439.5
+]
+],
+[
+3.25,
+[
+540.0,
+1457.5
+]
+],
+[
+4.55,
+[
+540.0,
+1439.5
+]
+],
+[
+4.76,
+[
+540.0,
+1449.9538461538461
 ]
 ]
 ],
 "e": [
 [
-0.16,
+0.33,
 1.0,
-0.3,
+0.68,
+1.0
+],
+[
+0.65,
+0.0,
+0.35,
+1.0
+],
+[
+0.65,
+0.0,
+0.35,
+1.0
+],
+[
+0.65,
+0.0,
+0.35,
+1.0
+],
+[
+0.65,
+0.0,
+0.35,
 1.0
 ]
 ]
@@ -692,227 +602,70 @@ var D = {
 "opacity": {
 "k": [
 [
-2.44,
+0.1,
 0
 ],
 [
-2.6525,
+0.45,
 100
-],
-[
-4.42,
-100
-],
-[
-4.62,
-0
 ]
 ],
 "e": [
-"linear",
-"linear",
 "linear"
 ]
-}
 },
-{
-"type": "text",
-"name": "nimalarga",
-"text": "nimalarga",
-"font": "Manrope-Bold",
-"size": 108,
-"color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 2.53,
-"out_t": 4.62,
 "fx": [
 {
-"match": "ADBE Gaussian Blur 2",
+"match": "ADBE Drop Shadow",
 "p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-2.53,
-32.0
-],
-[
-2.87,
+"1": [
+0,
+0,
 0
 ],
-[
-4.42,
-0
-],
-[
-4.62,
-20.0
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-],
-"linear",
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
+"2": 115,
+"3": 180,
+"4": 10,
+"5": 36
 }
 }
-],
-"pos": {
-"k": [
-[
-2.53,
-[
-497.034375,
-1256
 ]
-],
-[
-2.87,
-[
-419.1328125,
-1256
-]
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
-]
-},
-"opacity": {
-"k": [
-[
-2.53,
-0
-],
-[
-2.7425,
-100
-],
-[
-4.42,
-100
-],
-[
-4.62,
-0
-]
-],
-"e": [
-"linear",
-"linear",
-"linear"
-]
-}
 },
 {
-"type": "text",
-"name": "qaraydi?",
-"text": "qaraydi?",
-"font": "Manrope-SemiBold",
-"size": 66,
+"type": "solid",
+"name": "scrim",
 "color": [
-1.0,
-1.0,
-1.0
-],
-"justify": "left",
-"in_t": 2.62,
-"out_t": 4.62,
-"fx": [
-{
-"match": "ADBE Gaussian Blur 2",
-"p": {
-"ADBE Gaussian Blur 2-0001": {
-"k": [
-[
-2.62,
-32.0
-],
-[
-2.96,
+0,
+0,
 0
 ],
-[
-4.42,
-0
+"in_t": 4.78,
+"out_t": 6.8,
+"mask": {
+"box": [
+90,
+1060.0,
+990,
+1360.0
 ],
-[
-4.62,
-20.0
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-],
-"linear",
-"linear"
-]
-},
-"ADBE Gaussian Blur 2-0003": 0
-}
-}
-],
-"pos": {
-"k": [
-[
-2.62,
-[
-446.8125,
-1349
-]
-],
-[
-2.96,
-[
-406.875,
-1349
-]
-]
-],
-"e": [
-[
-0.16,
-1.0,
-0.3,
-1.0
-]
-]
+"feather": 140
 },
 "opacity": {
 "k": [
 [
-2.62,
+4.78,
 0
 ],
 [
-2.8325,
-100
+4.98,
+38.0
 ],
 [
-4.42,
-100
+6.6,
+38.0
 ],
 [
-4.62,
+6.8,
 0
 ]
 ],
@@ -935,8 +688,8 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 4.62,
-"out_t": 6.34,
+"in_t": 4.78,
+"out_t": 6.8,
 "fx": [
 {
 "match": "ADBE Gaussian Blur 2",
@@ -944,11 +697,11 @@ var D = {
 "ADBE Gaussian Blur 2-0001": {
 "k": [
 [
-6.14,
+6.6,
 0
 ],
 [
-6.34,
+6.8,
 20.0
 ]
 ],
@@ -957,6 +710,20 @@ var D = {
 ]
 },
 "ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
 }
 }
 ],
@@ -968,7 +735,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (4.62 + (textIndex - 1) / 34) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (4.78 + (textIndex - 1) / 25.352) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -977,17 +744,17 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (4.62 + (textIndex - 1) / 34) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (4.78 + (textIndex - 1) / 25.352) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
 "k": [
 [
-6.14,
+6.6,
 100
 ],
 [
-6.34,
+6.8,
 0
 ]
 ],
@@ -1008,8 +775,8 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 4.767058823529412,
-"out_t": 6.34,
+"in_t": 4.977222222222222,
+"out_t": 6.8,
 "fx": [
 {
 "match": "ADBE Gaussian Blur 2",
@@ -1017,11 +784,11 @@ var D = {
 "ADBE Gaussian Blur 2-0001": {
 "k": [
 [
-6.14,
+6.6,
 0
 ],
 [
-6.34,
+6.8,
 20.0
 ]
 ],
@@ -1030,6 +797,20 @@ var D = {
 ]
 },
 "ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
 }
 }
 ],
@@ -1041,7 +822,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (4.7671 + (textIndex - 1) / 34) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (4.9772 + (textIndex - 1) / 25.352) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -1050,17 +831,17 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (4.7671 + (textIndex - 1) / 34) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (4.9772 + (textIndex - 1) / 25.352) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
 "k": [
 [
-6.14,
+6.6,
 100
 ],
 [
-6.34,
+6.8,
 0
 ]
 ],
@@ -1081,8 +862,8 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 4.972941176470588,
-"out_t": 6.34,
+"in_t": 5.253333333333333,
+"out_t": 6.8,
 "fx": [
 {
 "match": "ADBE Gaussian Blur 2",
@@ -1090,11 +871,11 @@ var D = {
 "ADBE Gaussian Blur 2-0001": {
 "k": [
 [
-6.14,
+6.6,
 0
 ],
 [
-6.34,
+6.8,
 20.0
 ]
 ],
@@ -1103,6 +884,20 @@ var D = {
 ]
 },
 "ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
 }
 }
 ],
@@ -1114,7 +909,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (4.9729 + (textIndex - 1) / 34) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (5.2533 + (textIndex - 1) / 25.352) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -1123,17 +918,17 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (4.9729 + (textIndex - 1) / 34) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.2533 + (textIndex - 1) / 25.352) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
 "k": [
 [
-6.14,
+6.6,
 100
 ],
 [
-6.34,
+6.8,
 0
 ]
 ],
@@ -9638,6 +9433,7 @@ var D = {
 ],
 "warnings": [
 "Qoida: XATO badge 29.40s: q\u00f6l ni 20% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
+"Qoida: XATO hook_card 0.10s: q\u00f6l ni 69% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
 "Qoida: XATO subtitle 11.90s: q\u00f6l ni 8% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
 "Qoida: XATO subtitle 16.30s: q\u00f6l ni 100% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",
 "Qoida: XATO subtitle 19.90s: q\u00f6l ni 78% vaqt yopadi (bu kadrda b\u00f6\u015f zona y\u00f6q: kadrni bo\u015fqa\u00e7a crop qili\u015f kerak)",

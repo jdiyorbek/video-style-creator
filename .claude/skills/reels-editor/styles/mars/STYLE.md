@@ -169,6 +169,7 @@ Hook'ning boşida (0.0 s): kenglik ≈55%, markazda, pastdan blur bilan çiqadi 
 | 2. Fakt hook [taklif] | raqam yöq, kuçli bir gap bor | 0.0 typewriter 1-qator → 0.8 2-qator (A) → ~3.0 mozaika kesib ötiş | C2 (B), C3 |
 | 3. E'lon hook [taklif] | sana, muddat, tanlov, aksiya | 0.0 typewriter sarlavha → 1.5 beyj `[6] Dekabrgaça` öngdan → ~3.0 mozaika kesib ötiş | C2 (B), C6 |
 
+- **Hook tablosi (asosiy hook, foydalanuvçi qarori 2026-12-03, reference: "BOYIB KETISH FORMULASI"):** Hook'da subtitr çiqmaydi. Örniga bitta tablo: savolning qisqa, lekin ma'nosi saqlangan varianti, katta harflar bilan, 1–2 qator (masalan "BANK NIMAGA / QARAYDI?"). Tablo töq jigarrang (`#3A190C`, 90%, yengil gradient), to'q sariq ramka (`#E9642C`, 4 px), radius 26; matn ExtraBold, to'q sariq gradient (`#FFB57E` → `#F2581C`), yengil soya. Kiriş: şaffoflik 0 → 1 (0.35 s) va 110 px pastdan yuqoriga ko'tariladi (0.55 s, ease-out). Keyin havoda sekin suzib turadi (±9 px, 2.6 s davr). Ketiş: animatsiyasiz, keyingi kadrga kesilganda birdan yöqoladi. Kod: `hook_card`.
 - **G3. Hook → Body ötişi:** mozaika kesib ötiş (D), nutq pauzasida. Body → CTA ham şunday.
 
 ## H. Body: vaziyat → yeçim

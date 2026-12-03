@@ -260,6 +260,51 @@ def flyer_layers(ev):
     return [L]
 
 
+# ---------- hook card ----------
+
+def hook_card_layers(ev):
+    """Plate (border rect + fill rect + gradient overlay) and one text layer per line with a Ramp
+    (text gradient) in a precomp; the precomp layer fades in from 0 while rising, then levitates,
+    and is cut with the shot at ev['end'] (no exit animation). Same geometry as render.hook_card_layout."""
+    ch = R.comp('hook_card'); tx, pl, en, fl = ch['text'], ch['plate'], ch['enter'], ch['float']
+    f, lines, pw, ph, bases = R.hook_card_layout(ev)
+    bw = pl['border']['width']; m = 40
+    Wc, Hc = pw + 2 * m, ph + 2 * m
+    cx0, cy0 = Wc / 2, Hc / 2
+    inner = [
+        {'type': 'rect', 'name': 'border', 'size': [pw, ph], 'radius': pl['radius'], 'color': rgb(pl['border']['color']), 'pos': [cx0, cy0],
+         'opacity': round(pl['opacity'] * 100, 2)},
+        dict(grad_rect('plate', [pw, ph], pl['radius'], pl['fill'], pl['gradient_strength'], [cx0, cy0], Wc, Hc, bw),
+             opacity=round(pl['opacity'] * 100, 2)),
+    ]
+    sh = tx['shadow']
+    for line, by in zip(lines, bases):
+        _, it, _, ib = f.getbbox(line, anchor='ms')
+        base_y = m + by
+        inner.append({'type': 'text', 'name': line, 'text': line, 'font': ps(tx['weight']), 'size': f.size, 'color': [1, 1, 1],
+                      'justify': 'center', 'pos': [cx0, base_y],
+                      'fx': [{'match': 'ADBE Ramp', 'p': {'1': [Wc / 2, Hc / 2 + it], '2': rgb(tx['gradient'][0]),
+                                                          '3': [Wc / 2, Hc / 2 + ib], '4': rgb(tx['gradient'][1])}},
+                             {'match': 'ADBE Set Matte3', 'p': {'layer_self': 1}},
+                             {'match': 'ADBE Drop Shadow', 'p': {'1': [0, 0, 0], '2': round(sh['strength'] * 255), '3': 180,
+                                                                 '4': sh['offset_y'], '5': sh['radius'] * 2}}]})
+    t0, end = ev['t0'], ev['end']
+    cx, cy = R.W / 2, ev['cy']
+    # position: rise (ease) then levitation, sampled every half period of the float with ease in-out
+    keys, eases = [(t0, [cx, cy + en['dy']]), (t0 + en['duration'], [cx, cy])], [bez(en['ease'])]
+    t, sgn = t0 + en['duration'], 1
+    while t < end:
+        t2 = min(end, t + fl['period'] / 2)
+        keys.append((t2, [cx, cy - sgn * fl['amp'] * (1 if t2 - t >= fl['period'] / 2 - 1e-6 else (t2 - t) / (fl['period'] / 2))]))
+        eases.append(bez('in_out')); t, sgn = t2, -sgn
+    cs = ch['shadow']
+    return [{'type': 'precomp', 'name': 'hook ' + ' '.join(lines), 'w': Wc, 'h': Hc, 'layers': inner,
+             'in_t': t0, 'out_t': end, 'pos': K(*keys, e=eases),
+             'opacity': K((t0, 0), (t0 + en['opacity_duration'], 100)),
+             'fx': [{'match': 'ADBE Drop Shadow', 'p': {'1': [0, 0, 0], '2': round(cs['strength'] * 255), '3': 180,
+                                                        '4': cs['offset_y'], '5': cs['radius'] * 2}}]}]
+
+
 # ---------- transitions ----------
 
 def diag_strip(c, hw):
@@ -448,7 +493,8 @@ def main(timeline_path, out_path, overrides):
     sources.update(overrides)
     layers, total = footage_layers(sizes)
     for ev in R.TL['events']:
-        layers += {'subtitle': subtitle_layers, 'number': number_layers, 'badge': flyer_layers, 'pill': flyer_layers}[ev['type']](ev)
+        layers += {'subtitle': subtitle_layers, 'number': number_layers, 'badge': flyer_layers, 'pill': flyer_layers,
+                   'hook_card': hook_card_layers}[ev['type']](ev)
     seam_wipes(layers)
     for tr in R.TL['transitions']:
         layers += transition_layers(tr)
