@@ -1,6 +1,6 @@
 """Render the After Effects script's own data on Linux, the way After Effects builds it.
 
-    python3 emulate.py <file.jsx> <out.mp4>                 full video
+    python3 emulate.py <file.jsx> <out.mp4> [--jobs N]      full video (parallel on N cores, default: all)
     python3 emulate.py <file.jsx> <sheet.jpg> t1 t2 ...     contact sheet of those times
     options: --source name=/local/path.mp4   (when the .jsx holds a path from another computer)
 
@@ -449,8 +449,25 @@ def setup(D, overrides):
     return ctx, srcs
 
 
+def render_part(D, ctx, times, out):
+    """Frames -> video-only mp4 (one worker)."""
+    ctx['exprs'], ctx['sel'] = precompute(D, times)
+    comp = Comp(D, D['w'], D['h'], D['layers'], ctx)
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f"{D['w']}x{D['h']}",
+                            '-r', str(D['fps']), '-i', '-', '-an', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
+                            '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+    for i, t in enumerate(times):
+        enc.stdin.write(np.clip(comp.render(t)[..., :3] * 255, 0, 255).astype(np.uint8).tobytes())
+        if i % 100 == 0: print(f'{out}: {i}/{len(times)}', flush=True)
+    enc.stdin.close(); enc.wait()
+
+
 def main():
     args = sys.argv[1:]
+    opts = {}
+    for name in ('--jobs', '--part'):
+        if name in args:
+            i = args.index(name); opts[name] = args[i + 1]; del args[i:i + 2]
     ov = {}
     if '--source' in args:
         i = args.index('--source')
@@ -460,10 +477,15 @@ def main():
         args = args[:i]
     D = load_jsx(args[0]); out = args[1]
     ctx, srcs = setup(D, ov)
-    comp = Comp(D, D['w'], D['h'], D['layers'], ctx)
+    n = int(round(D['duration'] * D['fps']))
+    if '--part' in opts:                       # worker: frames a..b-1
+        a, b = map(int, opts['--part'].split(':'))
+        render_part(D, ctx, [round(i / D['fps'], 4) for i in range(a, b)], out)
+        print('xatolar:', len(ERRORS)); return
     if out.endswith(('.jpg', '.png')):
         times = [float(x) for x in args[2:]]
         ctx['exprs'], ctx['sel'] = precompute(D, [round(t, 4) for t in times])
+        comp = Comp(D, D['w'], D['h'], D['layers'], ctx)
         tiles = []
         for t in times:
             f = np.clip(comp.render(round(t, 4))[..., :3] * 255, 0, 255).astype(np.uint8)
@@ -472,28 +494,36 @@ def main():
         sheet = Image.new('RGB', (cols * 360, rows * 640))
         for i, im in enumerate(tiles): sheet.paste(im, ((i % cols) * 360, (i // cols) * 640))
         sheet.save(out, quality=88)
-    else:
-        n = int(round(D['duration'] * D['fps']))
-        times = [round(i / D['fps'], 4) for i in range(n)]
-        ctx['exprs'], ctx['sel'] = precompute(D, times)
-        aud = [s for s in D['layers'] if s['type'] == 'footage' and s.get('video') is False]
-        cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f"{D['w']}x{D['h']}", '-r', str(D['fps']), '-i', '-']
-        filt = []
-        for j, a in enumerate(aud):
-            cmd += ['-i', srcs[a['source']]]
-            s0 = a['in_t'] - a.get('start', 0); s1 = a['out_t'] - a.get('start', 0)
-            filt.append(f"[{j + 1}:a]atrim={s0}:{s1},asetpts=PTS-STARTPTS,adelay={int(a['in_t'] * 1000)}:all=1[a{j}]")
-        if aud:
-            filt.append(''.join(f'[a{j}]' for j in range(len(aud))) + f'amix=inputs={len(aud)}:normalize=0[aout]')
-            cmd += ['-filter_complex', ';'.join(filt), '-map', '0:v', '-map', '[aout]', '-c:a', 'aac', '-b:a', '192k']
-        cmd += ['-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-shortest', '-movflags', '+faststart', out]
-        enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-        for i, t in enumerate(times):
-            f = np.clip(comp.render(t)[..., :3] * 255, 0, 255).astype(np.uint8)
-            enc.stdin.write(f.tobytes())
-            if i % 100 == 0: print(f'{i}/{n}', flush=True)
-        enc.stdin.close(); enc.wait()
-    print('xatolar:', len(ERRORS))
+        print('xatolar:', len(ERRORS)); return
+    # full video: split into parts on all CPU cores, then join and add the audio layers
+    jobs = max(1, int(opts.get('--jobs', os.cpu_count() or 1)))
+    tmp = out + '.parts'; os.makedirs(tmp, exist_ok=True)
+    bounds = [round(n * k / jobs) for k in range(jobs + 1)]
+    me = os.path.abspath(__file__)
+    procs = []
+    for k in range(jobs):
+        cmd = [sys.executable, me, args[0], os.path.join(tmp, f'p{k}.mp4'), '--part', f'{bounds[k]}:{bounds[k + 1]}']
+        for name, p in ov.items(): cmd += ['--source', f'{name}={p}']
+        procs.append(subprocess.Popen(cmd))
+    bad = [p.wait() for p in procs]
+    if any(bad): raise SystemExit('render böläklaridan biri xato bilan tugadi')
+    with open(os.path.join(tmp, 'list.txt'), 'w') as f:
+        for k in range(jobs): f.write(f"file 'p{k}.mp4'\n")
+    aud = [s for s in D['layers'] if s['type'] == 'footage' and s.get('video') is False]
+    cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', os.path.join(tmp, 'list.txt')]
+    filt = []
+    for j, a in enumerate(aud):
+        cmd += ['-i', srcs[a['source']]]
+        s0 = a['in_t'] - a.get('start', 0); s1 = a['out_t'] - a.get('start', 0)
+        filt.append(f"[{j + 1}:a]atrim={s0}:{s1},asetpts=PTS-STARTPTS,adelay={int(a['in_t'] * 1000)}:all=1[a{j}]")
+    if aud:
+        filt.append(''.join(f'[a{j}]' for j in range(len(aud))) + f'amix=inputs={len(aud)}:normalize=0[aout]')
+        cmd += ['-filter_complex', ';'.join(filt), '-map', '0:v', '-map', '[aout]', '-c:a', 'aac', '-b:a', '192k']
+    cmd += ['-c:v', 'copy', '-t', str(D['duration']), '-movflags', '+faststart', out]
+    subprocess.run(cmd, check=True)
+    for k in range(jobs): os.remove(os.path.join(tmp, f'p{k}.mp4'))
+    os.remove(os.path.join(tmp, 'list.txt')); os.rmdir(tmp)
+    print(out, 'tayyor')
 
 
 if __name__ == '__main__':
