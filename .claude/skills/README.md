@@ -14,5 +14,6 @@ description: Qaçon işlatiliş kerakligini bir gapda yoz.
 Keyin skill'ning özi: qadamlar, qoidalar, misollar.
 
 ## Hozirgi skill'lar
-- **stil-yaratish**: yangi video stil yasaydigan skill (Hook / Body / CTA tuzilmasi, `shablon.md`).
-- **mars**: birinçi stil, gapiruvçi Reels uçun.
+- **style-creator** (Style Creator): yangi video stil yasaydigan skill (Hook / Body / CTA, `shablon.md`).
+
+Arxivdagi eski stillar: `arxiv/` (skill sifatida yuklanmaydi).
