@@ -40,6 +40,20 @@ reels-editor/
 ```
 Videolar rejasi repo ildizida: `sinovlar/<video>/timeline.json`, `transcript.json`, `ae/`.
 
+## 0. Montajdan oldin tekşiruv (buzilmaydi)
+Birinçi montaj qilişdan oldin, har yangi videoda, şu tekşiruv töliq qilinadi. Usiz `timeline.json` yozilmaydi va render qilinmaydi.
+
+1. **Qoidalarni qayta öqi.** Şu faylning 1-bölimini (umumiy qoidalar) va tanlangan stilning `style.json` + `STYLE.md` ini boşidan oxirigaça öqi. Ayniqsa "buzilmaydi" deb belgilanganlarni.
+2. **Xavfsiz zonani belgila.** Video turi (organik yoki reklama) böyiça 1.2 dagi çegaralarni ol. Yozuvlar uçun ruxsat etilgan soha: çap = öng (1.3).
+3. **Asosiy obyektni aniqla.** Har kadrda (har kesişdan keyin) yuz, qöllar va mahsulot qayerda turadi: `python/detect.py` bilan, mahsulotni kontakt varaqdan körib `shots[].protect` ga yoz (2.4).
+4. **Yozuv joyini oldindan tanla.** Har kadr uçun yozuv qayerga tuşişini aniqla: xavfsiz zona içida va asosiy obyektni yopmaydigan böş soha (stil joyi, past yoki tepa). Böş soha yöq bölsa, avval crop'ni özgartir (1.5).
+5. **Öqiş vaqtini reja qil.** Har subtitr gap tugagaç kamida 1 s turişi kerak (1.4). Yozuvlar ketma-ket zič bölsa, buni oldindan bil.
+6. **Qisqa hisobot.** Montajni boşlaşdan oldin özing uçun (sörasa, foydalanuvçiga ham) yoz: xavfsiz zona qiymatlari, har kadrdagi asosiy obyekt, har kadr uçun tanlangan yozuv zonasi, muammoli kadrlar va yeçimi.
+
+Render paytida kod (`enforce_rules`) şu qoidalarni yana bir bor tekşiradi. `[qoida] XATO` çiqsa, video tayyor hisoblanmaydi: sababini tuzat yoki foydalanuvçiga ayt. Lekin kod tekşiruvi şu 0-bölimning örnini bosmaydi, montajga tekşiruvdan keyin kiriladi.
+
+---
+
 ## Qoidalar ustuvorligi
 1. Foydalanuvçining hozirgi gapi.
 2. Umumiy montaj qoidalarining "buzilmaydi" deb belgilanganlari (xavfsiz zona, simmetrik çetlar, bitta matn bloki, öqişga ulguriş, asosiy obyektni yopmaslik).
@@ -113,6 +127,8 @@ Instagram interfeysi kadrning çetlarini yopadi. Manbalarda raqamlar har xil, ş
 ---
 
 ## 2. Ish jarayoni
+
+Har bir video 0-bölimdagi tekşiruvdan boşlanadi.
 
 ### 2.1. Kiriş
 - Videoni alohida papkaga qöy, `ffprobe` bilan pasportini yoz.
