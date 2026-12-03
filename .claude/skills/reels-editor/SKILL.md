@@ -144,7 +144,7 @@ Instagram interfeysi kadrning çetlarini yopadi. Manbalarda raqamlar har xil, ş
 - Full screen motion: kadrni butunlay yopadigan qisqa motion grafika (masalan, gapdagi fikr yoki raqamni körsatadigan animatsiya). Nutq (ovoz) davom etadi, video ostida qoladi.
 - Montajdan oldin söraladi (0-bölim, 6-qadam): bölsinmi, nečta, qanday, qaysi gaplarga. Foydalanuvçi aytgan gaplarga aynan qöyiladi.
 - Standart soni: foydalanuvçi aytmasa 1–3 ta, bir-biriga yaqin emas (orasida kamida ≈8 s).
-- Davomiyligi gapga teng: gap boşlanişi bilan çiqadi, gap tugagaç ketadi (odatda 1.5–4 s). Hook'ning birinçi 1.5 s ida qöyilmaydi: tomoşabin avval odamni körişi kerak.
+- Davomiyligi qat'iy emas: 1, 2, 3, 5, 6 s yoki gap qança davom etsa, şunça böladi. Gap boşlanişi bilan çiqadi, gap tugagaç ketadi. Hook'ning birinçi 1.5 s ida qöyilmaydi: tomoşabin avval odamni körişi kerak.
 - Full screen payti subtitr, badge va boşqa yozuvlar çiqmaydi (ikki blok ustma-ust bölmaydi); motion içidagi matn ham xavfsiz zona va simmetrik çet qoidalariga böysunadi.
 - Ko'rinişi stilning ranglari va şriftida; aniq körinişi foydalanuvçining reference'i böyiça.
 
