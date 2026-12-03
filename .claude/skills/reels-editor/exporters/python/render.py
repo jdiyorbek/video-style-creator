@@ -430,6 +430,11 @@ def apply_transition(frame, tr, t):
             small = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).resize((max(1, W // b), max(1, H // b)), Image.BOX)
             mos = np.array(small.resize((W, H), Image.NEAREST), float)
             out = np.where(m, out * (1 - op) + mos * op, out)
+        cu = sm['cubes']; cm = np.zeros((H, W), bool)
+        for x0, y0, x1, y1 in mosaic_cubes(sm):
+            cm[int(y0):int(y1), int(x0):int(x1)] = True
+        cm &= r < 1 - cu['level'] / nl
+        out[cm] = np.array(C(cu['color'])[:3], float)
         f = out
     elif tr['type'] == 'diag':
         e_lead, e_tail = diag_edges(TR['diag'], d)
@@ -461,6 +466,15 @@ def mosaic_seam(s, d):
     e = E(s['ease'])(k)
     w = s['half_width']
     return -w + e * (1 + 2 * w)
+
+def mosaic_cubes(s):
+    """Fixed random cells of the mosaic grid of level cubes.level, filled with the main colour (user,
+    2026-12-03). They show only inside the inner band. Returns comp-px rects."""
+    cu = s['cubes']; b = s['blocks'][cu['level']]
+    nx, ny = max(1, W // b), max(1, H // b); bw, bh = W / nx, H / ny
+    rng = np.random.default_rng(cu['seed'])
+    cells = rng.choice(nx * ny, int(nx * ny * cu['share']), replace=False)
+    return [(c % nx * bw, c // nx * bh, (c % nx + 1) * bw, (c // nx + 1) * bh) for c in sorted(cells)]
 
 def diag_proj():
     yy, xx = np.mgrid[0:H, 0:W].astype(float)

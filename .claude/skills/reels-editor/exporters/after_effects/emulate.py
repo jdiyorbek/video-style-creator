@@ -327,6 +327,10 @@ def mask_alpha(mk, shape_hw):
     if 'poly' in mk:
         pts = np.array(value(mk['poly'], mk.get('_t', 0)), np.float32)
         cv2.fillPoly(a, [np.round(pts).astype(np.int32)], 1.0, lineType=cv2.LINE_AA)
+        if 'rects' in mk:      # boxes added together, then intersected with the polygon
+            u = np.zeros((H, W), np.float32)
+            for b in mk['rects']: u[int(round(b[1])):int(round(b[3])), int(round(b[0])):int(round(b[2]))] = 1
+            a = a * u
         return blur(a, f / 4.0) if f else a
     b = mk['box']
     cv2.rectangle(a, (int(b[0]), int(b[1])), (int(b[2]), int(b[3])), 1.0, -1)
@@ -408,7 +412,7 @@ class Comp:
             mk = s['mask']
             if cont:      # mask is in layer space; the raster's origin is (ox, oy) for layer point (0, 0)
                 b = mk['box']; mk = dict(mk, box=[b[0] + ox, b[1] + oy, b[2] + ox, b[3] + oy])
-            img = img * mask_alpha(mk, img.shape[:2])[..., None]
+            img = img * mask_alpha(dict(mk, _t=t), img.shape[:2])[..., None]
         M = layer_matrix(anchor, pos, scale, rot)
         if cont:      # image origin is (ox, oy) for layer point (0, 0)
             M = M @ np.float32([[1, 0, -ox], [0, 1, -oy], [0, 0, 1]])

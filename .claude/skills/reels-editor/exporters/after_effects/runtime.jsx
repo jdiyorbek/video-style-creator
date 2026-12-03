@@ -136,7 +136,15 @@ function polyShape(pts) {
 }
 
 function maskRect(layer, s) {
-    var m = layer.property("ADBE Mask Parade").addProperty("ADBE Mask Atom");
+    var mpar = layer.property("ADBE Mask Parade");
+    if (s.rects) {   // several boxes (Add), then the keyframed polygon intersects them
+        for (var ri = 0; ri < s.rects.length; ri++) {
+            var b = s.rects[ri], rm = mpar.addProperty("ADBE Mask Atom");
+            rm.property("ADBE Mask Shape").setValue(polyShape([[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]));
+        }
+    }
+    var m = mpar.addProperty("ADBE Mask Atom");
+    if (s.rects) m.maskMode = MaskMode.INTERSECT;
     if (s.poly) {   // keyframed polygon, hold between keys
         var mp = m.property("ADBE Mask Shape"), k = s.poly.k, i;
         for (i = 0; i < k.length; i++) mp.setValueAtTime(k[i][0], polyShape(k[i][1]));

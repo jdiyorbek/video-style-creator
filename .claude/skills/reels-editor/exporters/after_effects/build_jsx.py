@@ -356,6 +356,12 @@ def transition_layers(tr):
                         'opacity': round(op * 100, 2),
                         'mask': {'poly': K(*keys, e=['hold'] * (len(keys) - 1)), 'feather': 0},
                         'fx': [{'match': 'ADBE Mosaic', 'p': {'1': max(1, R.W // b), '2': max(1, R.H // b), '3': 1}}]})
+        cu = s['cubes']; hw = s['half_width'] * (1 - cu['level'] / nl)
+        keys = [(ft(d), diag_strip(R.mosaic_seam(s, d), hw)) for d in frames]
+        out.append({'type': 'solid', 'name': 'mosaic cut cubes', 'color': rgb(cu['color']),
+                    'in_t': ft(-s['pre_frames']), 'out_t': ft(s['post_frames'] + 1),
+                    'mask': {'rects': [[round(v, 1) for v in r_] for r_ in R.mosaic_cubes(s)],
+                             'poly': K(*keys, e=['hold'] * (len(keys) - 1)), 'feather': 0}})
     elif tr['type'] == 'diag':
         # Two Linear Wipes on one solid, feather 0 (sharp): 135 deg hides the part ahead of the leading edge
         # (from the top-left), 315 deg hides the part behind the trailing edge (from the bottom-right).
