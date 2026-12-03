@@ -150,7 +150,8 @@ def number_layers(ev):
             if c is not counts[-1]: me.append('linear')
         fxl.append({'match': 'ADBE Motion Blur', 'p': {'1': 90, '2': K(*mk, e=me)}})
     L = {'type': 'text', 'name': 'number', 'text': R.fmt_num(counts[-1]['to']) + suffix, 'font': ps(cn['weight']), 'size': cn['size'],
-         'color': [1, 1, 1], 'justify': 'center', 'expr': expr, 'center_anchor': end,
+         'color': [1, 1, 1], 'justify': 'center', 'expr': expr,
+         'anchor': ink_anchor(R.fmt_num(counts[-1]['to']) + suffix, R.font(cn['size'], cn['weight'])),
          'pos': [R.W / 2, ev['cy']], 'in_t': t0, 'out_t': end2,
          'scale': K((first['t'], [en['scale_from'] * 100] * 2), (first['t'] + first['dur'], [100, 100]), e=[bez(en['scale_ease'])]),
          'opacity': K((first['t'], 0), (first['t'] + first['dur'] / en['opacity_speed'], 100), (end, 100), (end2, 0)),
@@ -165,6 +166,13 @@ def number_layers(ev):
 
 
 # ---------- badge / pill (precomp + fly-in on the precomp layer) ----------
+
+def ink_anchor(txt, f, justify='center'):
+    """Anchor point = centre of the glyph ink, in AE text-layer space (origin: baseline at the
+    justification point). Same box the Python renderer centres, so placement matches exactly
+    (sourceRectAtTime uses line metrics, not ink, and puts digits too high)."""
+    l, t, r, b = f.getbbox(txt, anchor='ms' if justify == 'center' else 'ls')
+    return [round((l + r) / 2, 2), round((t + b) / 2, 2)]
 
 def text_w(txt, f):
     return f.getlength(txt)
@@ -187,10 +195,11 @@ def badge_precomp(ev):
         {'type': 'rect', 'name': 'pill', 'size': [pw, lb['height']], 'radius': lb['radius'], 'color': fill, 'stroke': stroke, 'pos': [lx + pw / 2, py]},
         {'type': 'rect', 'name': 'tile', 'size': [tw, tl['size']], 'radius': tl['radius'], 'color': fill, 'stroke': stroke, 'pos': [ox + tw / 2, py]},
         {'type': 'text', 'name': 'num', 'text': num, 'font': ps(tl['num_weight']), 'size': nsize, 'color': rgb('text'), 'justify': 'center',
-         'center_anchor': 0, 'pos': [ox + tw / 2, py]},
+         'anchor': ink_anchor(num, nf), 'pos': [ox + tw / 2, py]},
         {'type': 'text', 'name': 'label', 'text': label, 'font': ps(lb['weight']), 'size': lb['size'], 'color': rgb('text'), 'justify': 'left',
-         'pos': [lx + lb['pad_left'], py + lf.getmetrics()[0] / 2 - 4],
-         'fx': [{'match': 'ADBE Geometry2', 'p': {'6': round(-math.degrees(math.atan(lb['italic_shear'])), 2)}}]},
+         'italic': lb['italic_shear'] > 0,
+         'anchor': [lf.getbbox(label, anchor='ls')[0], ink_anchor(label, lf, 'left')[1]],   # ink left edge, ink middle
+         'pos': [lx + lb['pad_left'], py - 4]},
     ]
     return Wc, Hc, layers, cb['shadow']
 
@@ -204,7 +213,7 @@ def pill_precomp(ev):
     layers = [
         {'type': 'rect', 'name': 'pill', 'size': [pw, ph], 'radius': cp['radius'], 'color': fill, 'stroke': stroke, 'pos': [Wc / 2, Hc / 2]},
         {'type': 'text', 'name': 'label', 'text': label, 'font': ps(tx['weight']), 'size': tx['size'], 'color': rgb('text'), 'justify': 'center',
-         'center_anchor': 0, 'pos': [Wc / 2, Hc / 2]},
+         'anchor': ink_anchor(label, f), 'pos': [Wc / 2, Hc / 2]},
     ]
     return Wc, Hc, layers, cp['shadow']
 

@@ -83,6 +83,7 @@ function textLayer(comp, s) {
     td.font = s.font; td.fontSize = s.size;
     td.applyFill = true; td.fillColor = s.color; td.applyStroke = false;
     td.tracking = 0;
+    td.fauxItalic = !!s.italic;   // Style italic_shear: AE's own italic slant (leans right, like render.py shear)
     td.justification = s.justify === "center" ? ParagraphJustification.CENTER_JUSTIFY : ParagraphJustification.LEFT_JUSTIFY;
     tp.setValue(td);
     if (s.expr) tp.expression = s.expr;

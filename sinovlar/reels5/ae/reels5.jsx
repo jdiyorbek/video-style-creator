@@ -2252,7 +2252,10 @@ var D = {
 1.0
 ],
 "justify": "center",
-"center_anchor": 0,
+"anchor": [
+0.0,
+-43.0
+],
 "pos": [
 104.0,
 104.0
@@ -2270,17 +2273,14 @@ var D = {
 1.0
 ],
 "justify": "left",
+"italic": true,
+"anchor": [
+0,
+-15.5
+],
 "pos": [
 218,
-134.5
-],
-"fx": [
-{
-"match": "ADBE Geometry2",
-"p": {
-"6": -11.31
-}
-}
+100.0
 ]
 }
 ],
@@ -5084,7 +5084,10 @@ var D = {
 1.0
 ],
 "justify": "center",
-"center_anchor": 0,
+"anchor": [
+-0.5,
+-44.0
+],
 "pos": [
 104.0,
 104.0
@@ -5102,17 +5105,14 @@ var D = {
 1.0
 ],
 "justify": "left",
+"italic": true,
+"anchor": [
+0,
+-16.0
+],
 "pos": [
 218,
-134.5
-],
-"fx": [
-{
-"match": "ADBE Geometry2",
-"p": {
-"6": -11.31
-}
-}
+100.0
 ]
 }
 ],
@@ -5190,7 +5190,10 @@ var D = {
 ],
 "justify": "center",
 "expr": "var n = Math.round(effect(\"Count\")(1)); var s = n.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \",\"); s + \" mln\";",
-"center_anchor": 36.45,
+"anchor": [
+-0.5,
+-72.0
+],
 "pos": [
 540.0,
 295.0
@@ -5904,7 +5907,10 @@ var D = {
 1.0
 ],
 "justify": "center",
-"center_anchor": 0,
+"anchor": [
+0.5,
+-18.5
+],
 "pos": [
 206.0,
 78.5
@@ -6474,7 +6480,10 @@ var D = {
 1.0
 ],
 "justify": "center",
-"center_anchor": 0,
+"anchor": [
+0.0,
+-42.0
+],
 "pos": [
 104.0,
 104.0
@@ -6492,17 +6501,14 @@ var D = {
 1.0
 ],
 "justify": "left",
+"italic": true,
+"anchor": [
+0,
+-23.5
+],
 "pos": [
 218,
-134.5
-],
-"fx": [
-{
-"match": "ADBE Geometry2",
-"p": {
-"6": -11.31
-}
-}
+100.0
 ]
 }
 ],
@@ -8996,6 +9002,7 @@ function textLayer(comp, s) {
     td.font = s.font; td.fontSize = s.size;
     td.applyFill = true; td.fillColor = s.color; td.applyStroke = false;
     td.tracking = 0;
+    td.fauxItalic = !!s.italic;   // Style italic_shear: AE's own italic slant (leans right, like render.py shear)
     td.justification = s.justify === "center" ? ParagraphJustification.CENTER_JUSTIFY : ParagraphJustification.LEFT_JUSTIFY;
     tp.setValue(td);
     if (s.expr) tp.expression = s.expr;
