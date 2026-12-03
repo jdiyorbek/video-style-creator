@@ -22,14 +22,14 @@ Eski namuna stil (arxivda): `arxiv/mars/`. Render dvigateli: `arxiv/mars/engine/
 
 Stil 3 qatlamdan iborat, xuddi dizayn tizimidagidek:
 1. **Tokenlar:** ranglar, şriftlar, ölçamlar, tezliklar. Bular raqamlar.
-2. **Komponentlar:** matn turlari, beyj, plaşka, counter, strelka. Har biri tokenlardan yig'iladi.
+2. **Komponentlar:** matn turlari, beyj, plaşka, counter, strelka. Har biri tokenlardan yiğiladi.
 3. **Qismlar:** Hook, Body va CTA. Ularda qaysi komponent qaçon va qayerda çiqişi belgilanadi.
 
 ---
 
 ## 2. Dizayn qoidalari (har stil şularga bösinadi)
 
-Quyidagi raqamlar umumiy dizayn amaliyotidan olingan boşlang'iç qiymatlar. Stil ulardan çetga çiqsa, sababini yozadi.
+Quyidagi raqamlar umumiy dizayn amaliyotidan olingan boşlanğiç qiymatlar. Stil ulardan çetga çiqsa, sababini yozadi.
 
 ### 2.1. Şriftlar: köpi bilan 2 oila
 - **Display şrift:** Hook, sarlavha, raqam va qisqa qalin iboralar uçun.
@@ -68,7 +68,7 @@ Quyidagi raqamlar umumiy dizayn amaliyotidan olingan boşlang'iç qiymatlar. Sti
 - Har animatsiya hodisasiga ovoz bormi, aytiladi (2.7 ga qara).
 
 ### 2.5. Ötişlar
-- **Ko'pi bilan 3 tur**, har biri uçun: davomiyligi, qaçon işlatilişi (Hook → Body, mavzu özgarişi, oddiy kesiş).
+- **Köpi bilan 3 tur**, har biri uçun: davomiyligi, qaçon işlatilişi (Hook → Body, mavzu özgarişi, oddiy kesiş).
 - Oddiy kesişlarning köpi ötişsiz (jump cut) böladi. Ötiş ma'no özgarganda qöyiladi.
 
 ### 2.6. Footage
