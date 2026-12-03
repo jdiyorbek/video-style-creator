@@ -1,16 +1,12 @@
 # Yo'riqnoma: skill'larni boşqa çat yoki kompyuterda işlatiş
 
-## 1. Eng muhimi: branch
-Hamma iş hozir `claude/upbeat-rubin-3rp8g0` branch'ida turibdi. `main` da faqat README bor.
-Yangi Claude sessiyasi odatda `main` dan boşlanadi, şunda skill'lar, stil va MEMORY.md körinmaydi.
-
-Ikki yöl bor:
-- **Yaxşisi:** branch'ni `main` ga birlaştiriş (Pull Request oçib, merge qiliş). Keyin har qanday yangi sessiya hammasini köradi. Buni Claude'dan "PR oçib main'ga birlaştir" deb söraş mumkin.
-- **Vaqtinça:** yangi sessiya oçganda branch sifatida `claude/upbeat-rubin-3rp8g0` ni tanlaş.
+## 1. Branch
+Hamma iş `main` branch'ida (2026-12-03 da birlaştirildi). Yangi sessiya `main` dan boşlanadi va skill'lar, stil, MEMORY.md ni köradi.
+Claude har sessiyada öz işçi branch'ida işlaydi; iş tugagaç uni yana `main` ga birlaştiriş kerak (Claude'dan "main'ga ötkaz" deb söraş mumkin).
 
 ## 2. Claude Code (web yoki ilova) da yangi çat
 1. claude.ai/code ni oç va yangi sessiya boşla.
-2. Repo: `jdiyorbek/video-style-creator`; branch: `main` (birlaştirilgandan keyin) yoki `claude/upbeat-rubin-3rp8g0`.
+2. Repo: `jdiyorbek/video-style-creator`, branch: `main`.
 3. Claude repo'dagi `CLAUDE.md` ni özi öqiydi: u MEMORY.md, README.md ni öqiydi, özbekça (yangi alifboda) gapiradi.
 4. Videoni yukla va yoz, masalan: "Şu videoni Reels qilib ber, mars stilida".
 5. Claude montajdan oldin söraydi:
@@ -37,9 +33,6 @@ git clone https://github.com/jdiyorbek/video-style-creator.git
 ```
 ```bash
 cd video-style-creator
-```
-```bash
-git checkout claude/upbeat-rubin-3rp8g0
 ```
 Kerakli dasturlar (Linux'da tekşiruv render uçun):
 - Python 3;
