@@ -44,6 +44,14 @@ def bezier_expr(b):
             '  return 3*%s*t*(1-t)*(1-t) + 3*%s*t*t*(1-t) + t*t*t; }\n'
             % (x1, x2, x1, x2, x1, x2, y1, y2))
 
+GB = 'ADBE Gaussian Blur 2'
+
+def gblur(spec, repeat_edge=False):
+    """Gaussian Blur with parameters by match name (stable across AE versions and languages).
+    Repeat Edge Pixels is always set explicitly: when it is on, AE keeps the blur inside the
+    layer bounds and the soft edge is cut into a box (Style Creator rule)."""
+    return {'match': GB, 'p': {GB + '-0001': spec, GB + '-0003': 1 if repeat_edge else 0}}
+
 def K(*pairs, e=None):
     return {'k': [[round(t, 4), v] for t, v in pairs], 'e': e or ['linear'] * (len(pairs) - 1)}
 
@@ -100,15 +108,15 @@ def subtitle_layers(ev):
             ]
             if R.C(tw['color_to'])[:3] != R.C(cs['color'])[:3]:
                 WARN.append("Typewriter color_to matn rangidan farq qiladi: AE'da matn rangi işlatildi.")
-            L['fx'].append({'match': 'ADBE Gaussian Blur 2', 'p': {'1': K((end, 0), (end2, blur_ae(ex['blur'])))}})
+            L['fx'].append(gblur(K((end, 0), (end2, blur_ae(ex['blur'])))))
             L['opacity'] = K((end, 100), (end2, 0))
         else:
             b = cs['enter']['blur_words']; d = b['duration']
             x0 = x + it['ww'] * b['offset_x_rel']
             L['pos'] = K((t0, [x0, base_y]), (t0 + d, [x, base_y]), e=[bez(b['ease'])])
             L['opacity'] = K((t0, 0), (t0 + d / b['opacity_speed'], 100), (end, 100), (end2, 0))
-            L['fx'].append({'match': 'ADBE Gaussian Blur 2', 'p': {'1': K((t0, blur_ae(b['blur'])), (t0 + d, 0), (end, 0), (end2, blur_ae(ex['blur'])),
-                                                                           e=[bez(b['ease']), 'linear', 'linear'])}})
+            L['fx'].append(gblur(K((t0, blur_ae(b['blur'])), (t0 + d, 0), (end, 0), (end2, blur_ae(ex['blur'])),
+                                                                           e=[bez(b['ease']), 'linear', 'linear'])))
         if rd.get('shadow'):
             L['fx'].append(drop_shadow(rd['shadow']))
         out.append(L)
@@ -137,7 +145,7 @@ def number_layers(ev):
            {'match': 'ADBE Ramp', 'p': {'1': [0, ink_top], '2': rgb(cn['gradient'][0]),
                                         '3': [0, ink_bot], '4': rgb(cn['gradient'][1])}},
            {'match': 'ADBE Set Matte3', 'p': {'layer_self': 1}},
-           {'match': 'ADBE Gaussian Blur 2', 'p': {'1': K((first['t'], blur_ae(en['blur'])), (first['t'] + first['dur'], 0), (end, 0), (end2, blur_ae(ex['blur'])))}},
+           gblur(K((first['t'], blur_ae(en['blur'])), (first['t'] + first['dur'], 0), (end, 0), (end2, blur_ae(ex['blur'])))),
            drop_shadow(max(rd.get('shadow', 0), cn['glow_shadow']['strength']))]
     if len(counts) > 1:
         mk = []; me = []
@@ -309,7 +317,7 @@ def footage_layers(src_sizes):
                 sc = R.H / sh * 100
                 out.append(dict(base, name=f'shot {si + 1} bg', anchor=[sw / 2, sh / 2], pos=[R.W / 2, R.H / 2],
                                 scale=[-sc if hflip else sc, sc],
-                                fx=[{'match': 'ADBE Gaussian Blur 2', 'p': {'1': wb['blur'] * 6, '3': 1}}]))
+                                fx=[gblur(wb['blur'] * 6, repeat_edge=True)]))   # full-frame background: edges repeated on purpose
                 out.append({'type': 'solid', 'name': f'shot {si + 1} dim', 'color': [0, 0, 0], 'in_t': a, 'out_t': b,
                             'opacity': round((1 - wb['dim']) * 100, 2)})
                 sc = R.W / sw * 100

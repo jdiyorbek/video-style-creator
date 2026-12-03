@@ -47,3 +47,5 @@ python3 emulate.py <file.jsx> <out.mp4>                          # töliq video
 ## Tekşirilgan
 - Sintaksis (`node --check`) va AE obyekt modelining soxta nusxasi (mock) bilan quruq yurgiziş: xatosiz.
 - Haqiqiy AE'da hali sinalmagan.
+
+- Gaussian Blur'da Repeat Edge Pixels doim aniq beriladi (matnda öçiq): yoqilsa AE blur'ni qatlam çegarasida kesadi.

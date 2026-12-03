@@ -337,7 +337,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 2.3,
@@ -351,7 +351,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 }
 ],
@@ -409,7 +410,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 2.3,
@@ -423,7 +424,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 }
 ],
@@ -481,7 +483,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 2.44,
@@ -510,7 +512,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 }
 ],
@@ -584,7 +587,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 2.9,
@@ -613,7 +616,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 }
 ],
@@ -687,7 +691,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 3.98,
@@ -716,7 +720,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 }
 ],
@@ -835,7 +840,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 7.55,
@@ -849,7 +854,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -921,7 +927,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 7.55,
@@ -935,7 +941,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -1007,7 +1014,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 7.55,
@@ -1021,7 +1028,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -1138,7 +1146,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 7.96,
@@ -1167,7 +1175,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -1255,7 +1264,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 8.74,
@@ -1284,7 +1293,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -1372,7 +1382,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 9.52,
@@ -1401,7 +1411,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -1489,7 +1500,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 10.42,
@@ -1518,7 +1529,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -1606,7 +1618,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 11.4,
@@ -1635,7 +1647,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -1768,7 +1781,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 14.3,
@@ -1782,7 +1795,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -1854,7 +1868,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 14.3,
@@ -1868,7 +1882,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -1940,7 +1955,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 14.3,
@@ -1954,7 +1969,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -2026,7 +2042,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 14.3,
@@ -2040,7 +2056,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -2112,7 +2129,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 14.3,
@@ -2126,7 +2143,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -2363,7 +2381,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 19.9,
@@ -2377,7 +2395,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -2449,7 +2468,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 19.9,
@@ -2463,7 +2482,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -2535,7 +2555,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 19.9,
@@ -2549,7 +2569,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -2621,7 +2642,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 19.9,
@@ -2635,7 +2656,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -2707,7 +2729,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 19.9,
@@ -2721,7 +2743,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -2838,7 +2861,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 22.6,
@@ -2852,7 +2875,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -2924,7 +2948,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 22.6,
@@ -2938,7 +2962,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -3010,7 +3035,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 22.6,
@@ -3024,7 +3049,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -3096,7 +3122,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 22.6,
@@ -3110,7 +3136,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -3182,7 +3209,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 22.6,
@@ -3196,7 +3223,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -3268,7 +3296,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 22.6,
@@ -3282,7 +3310,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -3354,7 +3383,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 22.6,
@@ -3368,7 +3397,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -3485,7 +3515,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 22.72,
@@ -3514,7 +3544,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -3602,7 +3633,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 22.9,
@@ -3631,7 +3662,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -3719,7 +3751,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 23.06,
@@ -3748,7 +3780,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -3836,7 +3869,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 23.54,
@@ -3865,7 +3898,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -3953,7 +3987,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 26.2,
@@ -3967,7 +4001,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -4039,7 +4074,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 26.2,
@@ -4053,7 +4088,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -4125,7 +4161,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 26.2,
@@ -4139,7 +4175,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -4211,7 +4248,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 26.28,
@@ -4240,7 +4277,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -4328,7 +4366,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 26.44,
@@ -4357,7 +4395,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -4445,7 +4484,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 26.82,
@@ -4474,7 +4513,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -4562,7 +4602,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 27.86,
@@ -4591,7 +4631,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -4679,7 +4720,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 28.2,
@@ -4708,7 +4749,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -4796,7 +4838,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 28.36,
@@ -4825,7 +4867,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -4913,7 +4956,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 28.68,
@@ -4942,7 +4985,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -5325,7 +5369,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 33.1,
@@ -5349,7 +5393,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -5412,7 +5457,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 33.7,
@@ -5441,7 +5486,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -5529,7 +5575,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 33.85,
@@ -5558,7 +5604,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -5646,7 +5693,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 35.55,
@@ -5675,7 +5722,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -5763,7 +5811,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 35.75,
@@ -5792,7 +5840,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -5996,7 +6045,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 42.05,
@@ -6010,7 +6059,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -6082,7 +6132,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 42.05,
@@ -6096,7 +6146,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -6168,7 +6219,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 42.05,
@@ -6182,7 +6233,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -6254,7 +6306,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 42.05,
@@ -6268,7 +6320,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -6340,7 +6393,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 42.05,
@@ -6354,7 +6407,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -6636,7 +6690,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 46.4,
@@ -6650,7 +6704,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -6722,7 +6777,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 46.4,
@@ -6736,7 +6791,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -6808,7 +6864,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 46.4,
@@ -6822,7 +6878,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -6939,7 +6996,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 46.86,
@@ -6968,7 +7025,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -7056,7 +7114,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 47.1,
@@ -7085,7 +7143,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -7173,7 +7232,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 47.5,
@@ -7202,7 +7261,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -7290,7 +7350,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 51.4,
@@ -7304,7 +7364,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -7376,7 +7437,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 51.4,
@@ -7390,7 +7451,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -7462,7 +7524,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 51.4,
@@ -7476,7 +7538,8 @@ var D = {
 "e": [
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -7548,7 +7611,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 51.5,
@@ -7577,7 +7640,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -7665,7 +7729,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 52.48,
@@ -7694,7 +7758,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -7782,7 +7847,7 @@ var D = {
 {
 "match": "ADBE Gaussian Blur 2",
 "p": {
-"1": {
+"ADBE Gaussian Blur 2-0001": {
 "k": [
 [
 52.78,
@@ -7811,7 +7876,8 @@ var D = {
 "linear",
 "linear"
 ]
-}
+},
+"ADBE Gaussian Blur 2-0003": 0
 }
 },
 {
@@ -9000,13 +9066,14 @@ function applyEffects(layer, list) {
         if (list[i].name) fx.name = list[i].name;
         var p = list[i].p || {};
         for (var key in p) {
-            var pr = fx.property(parseInt(key, 10));
+            // key: parameter match name ("ADBE Gaussian Blur 2-0001", stable across versions) or index ("1")
+            var pr = /^\d+$/.test(key) ? fx.property(parseInt(key, 10)) : fx.property(key);
             try {
                 if (key === "layer_self") pr.setValue(layer.index);
                 else setProp(pr, p[key]);
             } catch (err) {
                 // Effect parameters differ between AE versions: skip this one, keep building.
-                RUN_WARN.push(layer.name + " / " + fx.name + " / " + (pr ? pr.name : "#" + key) + ": " + err.message);
+                RUN_WARN.push(layer.name + " / " + fx.name + " / " + (pr ? pr.name : key) + ": " + err.message);
             }
         }
     }

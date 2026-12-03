@@ -63,13 +63,14 @@ function applyEffects(layer, list) {
         if (list[i].name) fx.name = list[i].name;
         var p = list[i].p || {};
         for (var key in p) {
-            var pr = fx.property(parseInt(key, 10));
+            // key: parameter match name ("ADBE Gaussian Blur 2-0001", stable across versions) or index ("1")
+            var pr = /^\d+$/.test(key) ? fx.property(parseInt(key, 10)) : fx.property(key);
             try {
                 if (key === "layer_self") pr.setValue(layer.index);
                 else setProp(pr, p[key]);
             } catch (err) {
                 // Effect parameters differ between AE versions: skip this one, keep building.
-                RUN_WARN.push(layer.name + " / " + fx.name + " / " + (pr ? pr.name : "#" + key) + ": " + err.message);
+                RUN_WARN.push(layer.name + " / " + fx.name + " / " + (pr ? pr.name : key) + ": " + err.message);
             }
         }
     }

@@ -145,12 +145,20 @@ def straight(img):
 
 def fx_apply(img, fx, t, ctx):
     """img: premultiplied comp-space (continuously rasterized) or layer-space image. ctx: M (layer->img), source alpha."""
-    m = fx['match']; P = fx.get('p', {})
+    m = fx['match']
+    # parameters by index ("1") or by match name ("ADBE Gaussian Blur 2-0001" -> "1")
+    P = {(re.search(r'-(\d{4})$', k) and str(int(k[-4:])) or k): v for k, v in fx.get('p', {}).items()}
     g = lambda i, d=0: value(P.get(str(i), d), t)
     H, W = img.shape[:2]
     if m == 'ADBE Slider Control':
         return img
     if m == 'ADBE Gaussian Blur 2':
+        if '3' not in P: err('Gaussian Blur: Repeat Edge Pixels aniq berilmagan (AE versiyasiga qarab yoqilgan bölişi mumkin)')
+        if g(3, 0) and ctx.get('bounds') is not None:
+            # AE: with Repeat Edge Pixels the blur stays inside the layer bounds -> hard box edge
+            x0, y0, x1, y1 = ctx['bounds']
+            inner = np.zeros_like(img); inner[y0:y1, x0:x1] = blur(img[y0:y1, x0:x1].copy(), g(1) / 2.0, True)
+            return inner
         return blur(img, g(1) / 2.0, bool(g(3, 0)))
     if m == 'ADBE Drop Shadow':
         col, op, ang, dist, soft = g(1, [0, 0, 0]), g(2, 127) / 255, g(3, 135), g(4, 5), g(5, 0)
@@ -396,8 +404,10 @@ class Comp:
         if cont:
             src_alpha = img[..., 3].copy()
             Mlayer = layer_matrix(anchor, pos, scale, rot)
+            ys, xs = np.nonzero(src_alpha > 0.01)
+            bounds = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1) if len(xs) else None
             for fx in s.get('fx', []):
-                img = fx_apply(img, fx, t, {'M': Mlayer, 'src_alpha': src_alpha})
+                img = fx_apply(img, fx, t, {'M': Mlayer, 'src_alpha': src_alpha, 'bounds': bounds})
         return img * op
 
 
