@@ -94,18 +94,29 @@ def subtitle_layers(ev):
              'justify': 'left', 'in_t': t0, 'out_t': end2, 'fx': []}
         if ev['enter'] == 'typewriter':
             tw = cs['enter']['typewriter']; n = len(it['w']); rate = tw['rate_chars_per_s']
-            L['pos'] = [x, base_y]
             # Letter i (from 1) appears at t0 + (i-1)/rate, then fades color_from -> color_to
             # over color_duration after color_delay, with the style's cubic-bezier (as render.py).
             ti = '(%s + (textIndex - 1) / %s)' % (round(t0, 4), rate)
-            L['animators'] = [
-                {'name': 'typewriter', 'opacity': 0,
-                 'expr': 'mul(selectorValue, time < %s ? 1 : 0);' % ti},
-                {'name': 'accent', 'fill': rgb(tw['color_from']),
-                 'expr': bezier_expr(bez(tw['color_ease'])) +
-                         'var k = Math.min(1, Math.max(0, (time - %s - %s) / %s));\nmul(selectorValue, 1 - bz(k));'
-                         % (ti, tw['color_delay'], tw['color_duration'])},
-            ]
+            kk = (bezier_expr(bez(tw['color_ease'])) +
+                  'var k = Math.min(1, Math.max(0, (time - %s - %s) / %s));\n' % (ti, tw['color_delay'], tw['color_duration']))
+            accent = {'name': 'accent', 'fill': rgb(tw['color_from']), 'expr': kk + 'mul(selectorValue, 1 - bz(k));'}
+            px = tw.get('pixel')
+            if px:
+                # Pixel trail: a copy of the line with Mosaic shows the fresh (coral) letters as pixel
+                # blocks; each letter crossfades from it into the sharp layer while turning white.
+                P = dict(L, name=it['w'] + ' piksel', pos=[x, base_y], fx=[
+                    {'match': 'ADBE Mosaic', 'p': {'1': R.W // px['block'], '2': R.H // px['block'], '3': 0}}])
+                P['animators'] = [
+                    {'name': 'typewriter', 'opacity': 0,
+                     'expr': kk + 'mul(selectorValue, time < %s ? 1 : bz(k));' % ti}, accent]
+                P['fx'].append(gblur(K((end, 0), (end2, blur_ae(ex['blur'])))))
+                P['opacity'] = K((end, 100), (end2, 0))
+                if rd.get('shadow'): P['fx'].append(drop_shadow(rd['shadow']))
+                out.append(P)
+                L['animators'] = [{'name': 'typewriter', 'opacity': 0, 'expr': kk + 'mul(selectorValue, 1 - bz(k));'}, accent]
+            else:
+                L['animators'] = [{'name': 'typewriter', 'opacity': 0, 'expr': 'mul(selectorValue, time < %s ? 1 : 0);' % ti}, accent]
+            L['pos'] = [x, base_y]
             if R.C(tw['color_to'])[:3] != R.C(cs['color'])[:3]:
                 WARN.append("Typewriter color_to matn rangidan farq qiladi: AE'da matn rangi işlatildi.")
             L['fx'].append(gblur(K((end, 0), (end2, blur_ae(ex['blur'])))))

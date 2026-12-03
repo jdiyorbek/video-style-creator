@@ -1,7 +1,7 @@
 """Render the After Effects script's own data on Linux, the way After Effects builds it.
 
     python3 emulate.py <file.jsx> <out.mp4> [--jobs N]      full video (parallel on N cores, default: all)
-    python3 emulate.py <file.jsx> <sheet.jpg> t1 t2 ...     contact sheet of those times
+    python3 emulate.py <file.jsx> <sheet.jpg> t1 t2 ...     contact sheet of those times (one time: full-size frame)
     options: --source name=/local/path.mp4   (when the .jsx holds a path from another computer)
 
 It reads `var D = {...}` from the .jsx (exactly what runtime.jsx gets in AE) and follows AE's rules:
@@ -499,6 +499,8 @@ def main():
         tiles = []
         for t in times:
             f = np.clip(comp.render(round(t, 4))[..., :3] * 255, 0, 255).astype(np.uint8)
+            if len(times) == 1:          # one time: full-size frame
+                Image.fromarray(f).save(out, quality=92); return
             tiles.append(Image.fromarray(f).resize((360, 640)))
         cols = min(6, len(tiles)); rows = (len(tiles) + cols - 1) // cols
         sheet = Image.new('RGB', (cols * 360, rows * 640))

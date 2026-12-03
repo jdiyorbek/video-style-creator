@@ -321,6 +321,87 @@ var D = {
 },
 {
 "type": "text",
+"name": "Hisobotni piksel",
+"text": "Hisobotni",
+"font": "Manrope-Bold",
+"size": 108,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 0.0,
+"out_t": 2.5,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+2.3,
+0
+],
+[
+2.5,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+}
+],
+"pos": [
+284.3125,
+1256
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.0 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (0.0 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.0 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"opacity": {
+"k": [
+[
+2.3,
+100
+],
+[
+2.5,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
 "name": "Hisobotni",
 "text": "Hisobotni",
 "font": "Manrope-Bold",
@@ -356,15 +437,11 @@ var D = {
 }
 }
 ],
-"pos": [
-284.3125,
-1256
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (0.0 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.0 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -374,6 +451,91 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.0 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+284.3125,
+1256
+],
+"opacity": {
+"k": [
+[
+2.3,
+100
+],
+[
+2.5,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "topshirsak, piksel",
+"text": "topshirsak,",
+"font": "Manrope-SemiBold",
+"size": 66,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 0.9,
+"out_t": 2.5,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+2.3,
+0
+],
+[
+2.5,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+}
+],
+"pos": [
+364.8671875,
+1349
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (0.9 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -429,15 +591,11 @@ var D = {
 }
 }
 ],
-"pos": [
-364.8671875,
-1349
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (0.9 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -448,6 +606,10 @@ var D = {
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
+],
+"pos": [
+364.8671875,
+1349
 ],
 "opacity": {
 "k": [
@@ -824,6 +986,101 @@ var D = {
 },
 {
 "type": "text",
+"name": "Juda piksel",
+"text": "Juda",
+"font": "Manrope-Bold",
+"size": 108,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 4.9,
+"out_t": 7.75,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+7.55,
+0
+],
+[
+7.75,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+235.6640625,
+1156
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (4.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (4.9 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (4.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"opacity": {
+"k": [
+[
+7.55,
+100
+],
+[
+7.75,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
 "name": "Juda",
 "text": "Juda",
 "font": "Manrope-Bold",
@@ -873,15 +1130,11 @@ var D = {
 }
 }
 ],
-"pos": [
-235.6640625,
-1156
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (4.9 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (4.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -891,6 +1144,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (4.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+235.6640625,
+1156
+],
+"opacity": {
+"k": [
+[
+7.55,
+100
+],
+[
+7.75,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "yaxshi piksel",
+"text": "yaxshi",
+"font": "Manrope-Bold",
+"size": 108,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 5.05,
+"out_t": 7.75,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+7.55,
+0
+],
+[
+7.75,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+507.7265625,
+1156
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.05 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (5.05 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.05 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -960,15 +1312,11 @@ var D = {
 }
 }
 ],
-"pos": [
-507.7265625,
-1156
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (5.05 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.05 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -978,6 +1326,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.05 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+507.7265625,
+1156
+],
+"opacity": {
+"k": [
+[
+7.55,
+100
+],
+[
+7.75,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "savol piksel",
+"text": "savol",
+"font": "Manrope-SemiBold",
+"size": 66,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 5.3,
+"out_t": 7.75,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+7.55,
+0
+],
+[
+7.75,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+458.234375,
+1249
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (5.3 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -1047,15 +1494,11 @@ var D = {
 }
 }
 ],
-"pos": [
-458.234375,
-1249
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (5.3 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -1066,6 +1509,10 @@ var D = {
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
+],
+"pos": [
+458.234375,
+1249
 ],
 "opacity": {
 "k": [
@@ -1765,6 +2212,101 @@ var D = {
 },
 {
 "type": "text",
+"name": "Eng piksel",
+"text": "Eng",
+"font": "Manrope-Bold",
+"size": 108,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 12.1,
+"out_t": 14.5,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+14.3,
+0
+],
+[
+14.5,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+134.6796875,
+1156
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.1 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (12.1 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.1 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"opacity": {
+"k": [
+[
+14.3,
+100
+],
+[
+14.5,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
 "name": "Eng",
 "text": "Eng",
 "font": "Manrope-Bold",
@@ -1814,15 +2356,11 @@ var D = {
 }
 }
 ],
-"pos": [
-134.6796875,
-1156
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (12.1 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.1 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -1832,6 +2370,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.1 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+134.6796875,
+1156
+],
+"opacity": {
+"k": [
+[
+14.3,
+100
+],
+[
+14.5,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "ko\u2018p piksel",
+"text": "ko\u2018p",
+"font": "Manrope-Bold",
+"size": 108,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 12.4,
+"out_t": 14.5,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+14.3,
+0
+],
+[
+14.5,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+353.5390625,
+1156
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.4 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (12.4 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.4 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -1901,15 +2538,11 @@ var D = {
 }
 }
 ],
-"pos": [
-353.5390625,
-1156
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (12.4 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.4 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -1919,6 +2552,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.4 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+353.5390625,
+1156
+],
+"opacity": {
+"k": [
+[
+14.3,
+100
+],
+[
+14.5,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "e\u2019tibor piksel",
+"text": "e\u2019tibor",
+"font": "Manrope-Bold",
+"size": 108,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 12.9,
+"out_t": 14.5,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+14.3,
+0
+],
+[
+14.5,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+596.1484375,
+1156
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (12.9 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -1988,15 +2720,11 @@ var D = {
 }
 }
 ],
-"pos": [
-596.1484375,
-1156
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (12.9 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -2006,6 +2734,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+596.1484375,
+1156
+],
+"opacity": {
+"k": [
+[
+14.3,
+100
+],
+[
+14.5,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "beriladigan piksel",
+"text": "beriladigan",
+"font": "Manrope-SemiBold",
+"size": 66,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 13.44,
+"out_t": 14.5,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+14.3,
+0
+],
+[
+14.5,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+228.75,
+1249
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.44 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (13.44 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.44 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2075,15 +2902,11 @@ var D = {
 }
 }
 ],
-"pos": [
-228.75,
-1249
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (13.44 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.44 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -2093,6 +2916,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.44 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+228.75,
+1249
+],
+"opacity": {
+"k": [
+[
+14.3,
+100
+],
+[
+14.5,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "narsalar piksel",
+"text": "narsalar",
+"font": "Manrope-SemiBold",
+"size": 66,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 13.86,
+"out_t": 14.5,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+14.3,
+0
+],
+[
+14.5,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+595.390625,
+1249
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.86 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (13.86 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.86 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2162,15 +3084,11 @@ var D = {
 }
 }
 ],
-"pos": [
-595.390625,
-1249
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (13.86 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.86 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -2181,6 +3099,10 @@ var D = {
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.86 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
+],
+"pos": [
+595.390625,
+1249
 ],
 "opacity": {
 "k": [
@@ -2365,6 +3287,101 @@ var D = {
 },
 {
 "type": "text",
+"name": "Bankda piksel",
+"text": "Bankda",
+"font": "Manrope-Bold",
+"size": 108,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 16.3,
+"out_t": 20.099999999999998,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+19.9,
+0
+],
+[
+20.1,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 115,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+348.109375,
+298
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (16.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (16.3 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (16.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"opacity": {
+"k": [
+[
+19.9,
+100
+],
+[
+20.1,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
 "name": "Bankda",
 "text": "Bankda",
 "font": "Manrope-Bold",
@@ -2414,15 +3431,11 @@ var D = {
 }
 }
 ],
-"pos": [
-348.109375,
-298
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (16.3 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (16.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -2432,6 +3445,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (16.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+348.109375,
+298
+],
+"opacity": {
+"k": [
+[
+19.9,
+100
+],
+[
+20.1,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "doimiy piksel",
+"text": "doimiy",
+"font": "Manrope-SemiBold",
+"size": 66,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 18.0,
+"out_t": 20.099999999999998,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+19.9,
+0
+],
+[
+20.1,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 115,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+178.8125,
+391
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.0 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (18.0 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.0 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2501,15 +3613,11 @@ var D = {
 }
 }
 ],
-"pos": [
-178.8125,
-391
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (18.0 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.0 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -2519,6 +3627,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.0 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+178.8125,
+391
+],
+"opacity": {
+"k": [
+[
+19.9,
+100
+],
+[
+20.1,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "pul piksel",
+"text": "pul",
+"font": "Manrope-SemiBold",
+"size": 66,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 18.64,
+"out_t": 20.099999999999998,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+19.9,
+0
+],
+[
+20.1,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 115,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+401.78125,
+391
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.64 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (18.64 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.64 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2588,15 +3795,11 @@ var D = {
 }
 }
 ],
-"pos": [
-401.78125,
-391
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (18.64 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.64 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -2606,6 +3809,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.64 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+401.78125,
+391
+],
+"opacity": {
+"k": [
+[
+19.9,
+100
+],
+[
+20.1,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "turishi piksel",
+"text": "turishi",
+"font": "Manrope-SemiBold",
+"size": 66,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 19.1,
+"out_t": 20.099999999999998,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+19.9,
+0
+],
+[
+20.1,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 115,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+513.171875,
+391
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (19.1 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (19.1 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (19.1 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2675,15 +3977,11 @@ var D = {
 }
 }
 ],
-"pos": [
-513.171875,
-391
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (19.1 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (19.1 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -2693,6 +3991,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (19.1 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+513.171875,
+391
+],
+"opacity": {
+"k": [
+[
+19.9,
+100
+],
+[
+20.1,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "kerak piksel",
+"text": "kerak",
+"font": "Manrope-SemiBold",
+"size": 66,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 19.36,
+"out_t": 20.099999999999998,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+19.9,
+0
+],
+[
+20.1,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 115,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+731.25,
+391
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (19.36 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (19.36 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (19.36 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2762,15 +4159,11 @@ var D = {
 }
 }
 ],
-"pos": [
-731.25,
-391
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (19.36 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (19.36 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -2781,6 +4174,10 @@ var D = {
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (19.36 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
+],
+"pos": [
+731.25,
+391
 ],
 "opacity": {
 "k": [
@@ -2845,6 +4242,101 @@ var D = {
 },
 {
 "type": "text",
+"name": "Mavsumga piksel",
+"text": "Mavsumga",
+"font": "Manrope-Bold",
+"size": 102,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 20.05,
+"out_t": 22.8,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+22.6,
+0
+],
+[
+22.8,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+123.109375,
+1149
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (20.05 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (20.05 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (20.05 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"opacity": {
+"k": [
+[
+22.6,
+100
+],
+[
+22.8,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
 "name": "Mavsumga",
 "text": "Mavsumga",
 "font": "Manrope-Bold",
@@ -2894,15 +4386,11 @@ var D = {
 }
 }
 ],
-"pos": [
-123.109375,
-1149
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (20.05 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (20.05 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -2912,6 +4400,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (20.05 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+123.109375,
+1149
+],
+"opacity": {
+"k": [
+[
+22.6,
+100
+],
+[
+22.8,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "qarab piksel",
+"text": "qarab",
+"font": "Manrope-Bold",
+"size": 102,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 20.66,
+"out_t": 22.8,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+22.6,
+0
+],
+[
+22.8,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+674.15625,
+1149
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (20.66 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (20.66 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (20.66 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2981,15 +4568,11 @@ var D = {
 }
 }
 ],
-"pos": [
-674.15625,
-1149
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (20.66 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (20.66 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -2999,6 +4582,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (20.66 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+674.15625,
+1149
+],
+"opacity": {
+"k": [
+[
+22.6,
+100
+],
+[
+22.8,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "pul piksel",
+"text": "pul",
+"font": "Manrope-SemiBold",
+"size": 66,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 21.38,
+"out_t": 22.8,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+22.6,
+0
+],
+[
+22.8,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+147.8046875,
+1249
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.38 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (21.38 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.38 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3068,15 +4750,11 @@ var D = {
 }
 }
 ],
-"pos": [
-147.8046875,
-1249
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (21.38 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.38 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -3086,6 +4764,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.38 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+147.8046875,
+1249
+],
+"opacity": {
+"k": [
+[
+22.6,
+100
+],
+[
+22.8,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "goh piksel",
+"text": "goh",
+"font": "Manrope-SemiBold",
+"size": 66,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 21.54,
+"out_t": 22.8,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+22.6,
+0
+],
+[
+22.8,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+259.1953125,
+1249
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.54 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (21.54 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.54 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3155,15 +4932,11 @@ var D = {
 }
 }
 ],
-"pos": [
-259.1953125,
-1249
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (21.54 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.54 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -3173,6 +4946,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.54 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+259.1953125,
+1249
+],
+"opacity": {
+"k": [
+[
+22.6,
+100
+],
+[
+22.8,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "tushadi, piksel",
+"text": "tushadi,",
+"font": "Manrope-SemiBold",
+"size": 66,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 21.7,
+"out_t": 22.8,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+22.6,
+0
+],
+[
+22.8,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+393.3359375,
+1249
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.7 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (21.7 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.7 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3242,15 +5114,11 @@ var D = {
 }
 }
 ],
-"pos": [
-393.3359375,
-1249
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (21.7 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.7 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -3260,6 +5128,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.7 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+393.3359375,
+1249
+],
+"opacity": {
+"k": [
+[
+22.6,
+100
+],
+[
+22.8,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "goh piksel",
+"text": "goh",
+"font": "Manrope-SemiBold",
+"size": 66,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 22.08,
+"out_t": 22.8,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+22.6,
+0
+],
+[
+22.8,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+665.3828125,
+1249
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.08 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (22.08 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.08 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3329,15 +5296,11 @@ var D = {
 }
 }
 ],
-"pos": [
-665.3828125,
-1249
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (22.08 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.08 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -3347,6 +5310,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.08 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+665.3828125,
+1249
+],
+"opacity": {
+"k": [
+[
+22.6,
+100
+],
+[
+22.8,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "yo\u2018q piksel",
+"text": "yo\u2018q",
+"font": "Manrope-SemiBold",
+"size": 66,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 22.22,
+"out_t": 22.8,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+22.6,
+0
+],
+[
+22.8,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+799.5234375,
+1249
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.22 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (22.22 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.22 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3416,15 +5478,11 @@ var D = {
 }
 }
 ],
-"pos": [
-799.5234375,
-1249
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (22.22 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.22 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -3435,6 +5493,10 @@ var D = {
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.22 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
+],
+"pos": [
+799.5234375,
+1249
 ],
 "opacity": {
 "k": [
@@ -3971,6 +6033,101 @@ var D = {
 },
 {
 "type": "text",
+"name": "Buni piksel",
+"text": "Buni",
+"font": "Manrope-Bold",
+"size": 108,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 24.5,
+"out_t": 26.4,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+26.2,
+0
+],
+[
+26.4,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 115,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+152.828125,
+300
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.5 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (24.5 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.5 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"opacity": {
+"k": [
+[
+26.2,
+100
+],
+[
+26.4,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
 "name": "Buni",
 "text": "Buni",
 "font": "Manrope-Bold",
@@ -4020,15 +6177,11 @@ var D = {
 }
 }
 ],
-"pos": [
-152.828125,
-300
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (24.5 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.5 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -4038,6 +6191,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.5 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+152.828125,
+300
+],
+"opacity": {
+"k": [
+[
+26.2,
+100
+],
+[
+26.4,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "ko\u2018rsatish piksel",
+"text": "ko\u2018rsatish",
+"font": "Manrope-Bold",
+"size": 108,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 24.68,
+"out_t": 26.4,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+26.2,
+0
+],
+[
+26.4,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 115,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+407.9375,
+300
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.68 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (24.68 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.68 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -4107,15 +6359,11 @@ var D = {
 }
 }
 ],
-"pos": [
-407.9375,
-300
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (24.68 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.68 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -4125,6 +6373,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.68 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+407.9375,
+300
+],
+"opacity": {
+"k": [
+[
+26.2,
+100
+],
+[
+26.4,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "kerak piksel",
+"text": "kerak",
+"font": "Manrope-SemiBold",
+"size": 66,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 25.94,
+"out_t": 26.4,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+26.2,
+0
+],
+[
+26.4,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 115,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+455.03125,
+393
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (25.94 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (25.94 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (25.94 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -4194,15 +6541,11 @@ var D = {
 }
 }
 ],
-"pos": [
-455.03125,
-393
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (25.94 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (25.94 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -4213,6 +6556,10 @@ var D = {
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (25.94 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
+],
+"pos": [
+455.03125,
+393
 ],
 "opacity": {
 "k": [
@@ -6029,6 +8376,101 @@ var D = {
 },
 {
 "type": "text",
+"name": "Har piksel",
+"text": "Har",
+"font": "Manrope-Bold",
+"size": 108,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 39.28,
+"out_t": 42.25,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+42.05,
+0
+],
+[
+42.25,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 115,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+361.9453125,
+300
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.28 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (39.28 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.28 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"opacity": {
+"k": [
+[
+42.05,
+100
+],
+[
+42.25,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
 "name": "Har",
 "text": "Har",
 "font": "Manrope-Bold",
@@ -6078,15 +8520,11 @@ var D = {
 }
 }
 ],
-"pos": [
-361.9453125,
-300
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (39.28 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.28 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -6096,6 +8534,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.28 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+361.9453125,
+300
+],
+"opacity": {
+"k": [
+[
+42.05,
+100
+],
+[
+42.25,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "yili piksel",
+"text": "yili",
+"font": "Manrope-Bold",
+"size": 108,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 39.45,
+"out_t": 42.25,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+42.05,
+0
+],
+[
+42.25,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 115,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+566.8046875,
+300
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.45 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (39.45 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.45 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -6165,15 +8702,11 @@ var D = {
 }
 }
 ],
-"pos": [
-566.8046875,
-300
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (39.45 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.45 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -6183,6 +8716,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.45 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+566.8046875,
+300
+],
+"opacity": {
+"k": [
+[
+42.05,
+100
+],
+[
+42.25,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "o\u2018sish piksel",
+"text": "o\u2018sish",
+"font": "Manrope-SemiBold",
+"size": 66,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 40.18,
+"out_t": 42.25,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+42.05,
+0
+],
+[
+42.25,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 115,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+205.6328125,
+393
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.18 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (40.18 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.18 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -6252,15 +8884,11 @@ var D = {
 }
 }
 ],
-"pos": [
-205.6328125,
-393
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (40.18 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.18 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -6270,6 +8898,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.18 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+205.6328125,
+393
+],
+"opacity": {
+"k": [
+[
+42.05,
+100
+],
+[
+42.25,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "ko\u2018rinishi piksel",
+"text": "ko\u2018rinishi",
+"font": "Manrope-SemiBold",
+"size": 66,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 40.48,
+"out_t": 42.25,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+42.05,
+0
+],
+[
+42.25,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 115,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+405.2421875,
+393
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.48 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (40.48 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.48 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -6339,15 +9066,11 @@ var D = {
 }
 }
 ],
-"pos": [
-405.2421875,
-393
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (40.48 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.48 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -6357,6 +9080,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.48 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+405.2421875,
+393
+],
+"opacity": {
+"k": [
+[
+42.05,
+100
+],
+[
+42.25,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "kerak piksel",
+"text": "kerak",
+"font": "Manrope-SemiBold",
+"size": 66,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 41.12,
+"out_t": 42.25,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+42.05,
+0
+],
+[
+42.25,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 115,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+704.4296875,
+393
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (41.12 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (41.12 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (41.12 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -6426,15 +9248,11 @@ var D = {
 }
 }
 ],
-"pos": [
-704.4296875,
-393
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (41.12 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (41.12 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -6445,6 +9263,10 @@ var D = {
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (41.12 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
+],
+"pos": [
+704.4296875,
+393
 ],
 "opacity": {
 "k": [
@@ -6674,6 +9496,101 @@ var D = {
 },
 {
 "type": "text",
+"name": "Credit piksel",
+"text": "Credit",
+"font": "Manrope-Bold",
+"size": 90,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 44.3,
+"out_t": 46.6,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+46.4,
+0
+],
+[
+46.6,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+122.015625,
+1136
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (44.3 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"opacity": {
+"k": [
+[
+46.4,
+100
+],
+[
+46.6,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
 "name": "Credit",
 "text": "Credit",
 "font": "Manrope-Bold",
@@ -6723,15 +9640,11 @@ var D = {
 }
 }
 ],
-"pos": [
-122.015625,
-1136
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (44.3 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -6741,6 +9654,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+122.015625,
+1136
+],
+"opacity": {
+"k": [
+[
+46.4,
+100
+],
+[
+46.6,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "score piksel",
+"text": "score",
+"font": "Manrope-Bold",
+"size": 90,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 44.55,
+"out_t": 46.6,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+46.4,
+0
+],
+[
+46.6,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+415.40625,
+1136
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.55 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (44.55 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.55 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -6810,15 +9822,11 @@ var D = {
 }
 }
 ],
-"pos": [
-415.40625,
-1136
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (44.55 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.55 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -6828,6 +9836,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.55 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+415.40625,
+1136
+],
+"opacity": {
+"k": [
+[
+46.4,
+100
+],
+[
+46.6,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "yaxshi piksel",
+"text": "yaxshi",
+"font": "Manrope-Bold",
+"size": 90,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 45.2,
+"out_t": 46.6,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+46.4,
+0
+],
+[
+46.6,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 128,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+677.453125,
+1136
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (45.2 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (45.2 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (45.2 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -6897,15 +10004,11 @@ var D = {
 }
 }
 ],
-"pos": [
-677.453125,
-1136
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (45.2 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (45.2 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -6916,6 +10019,10 @@ var D = {
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (45.2 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
+],
+"pos": [
+677.453125,
+1136
 ],
 "opacity": {
 "k": [
@@ -7334,6 +10441,101 @@ var D = {
 },
 {
 "type": "text",
+"name": "Soliqlar piksel",
+"text": "Soliqlar",
+"font": "Manrope-Bold",
+"size": 108,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 48.7,
+"out_t": 51.6,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+51.4,
+0
+],
+[
+51.6,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 115,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+339.71875,
+300
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (48.7 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (48.7 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (48.7 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"opacity": {
+"k": [
+[
+51.4,
+100
+],
+[
+51.6,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
 "name": "Soliqlar",
 "text": "Soliqlar",
 "font": "Manrope-Bold",
@@ -7383,15 +10585,11 @@ var D = {
 }
 }
 ],
-"pos": [
-339.71875,
-300
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (48.7 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (48.7 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -7401,6 +10599,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (48.7 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+339.71875,
+300
+],
+"opacity": {
+"k": [
+[
+51.4,
+100
+],
+[
+51.6,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "to\u2018g\u2018ri piksel",
+"text": "to\u2018g\u2018ri",
+"font": "Manrope-SemiBold",
+"size": 66,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 50.64,
+"out_t": 51.6,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+51.4,
+0
+],
+[
+51.6,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 115,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+209.546875,
+393
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (50.64 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (50.64 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (50.64 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -7470,15 +10767,11 @@ var D = {
 }
 }
 ],
-"pos": [
-209.546875,
-393
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (50.64 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (50.64 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -7488,6 +10781,105 @@ var D = {
 0.1569
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (50.64 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+}
+],
+"pos": [
+209.546875,
+393
+],
+"opacity": {
+"k": [
+[
+51.4,
+100
+],
+[
+51.6,
+0
+]
+],
+"e": [
+"linear"
+]
+}
+},
+{
+"type": "text",
+"name": "hisoblanganmi piksel",
+"text": "hisoblanganmi",
+"font": "Manrope-SemiBold",
+"size": 66,
+"color": [
+1.0,
+1.0,
+1.0
+],
+"justify": "left",
+"in_t": 50.92,
+"out_t": 51.6,
+"fx": [
+{
+"match": "ADBE Mosaic",
+"p": {
+"1": 90,
+"2": 160,
+"3": 0
+}
+},
+{
+"match": "ADBE Gaussian Blur 2",
+"p": {
+"ADBE Gaussian Blur 2-0001": {
+"k": [
+[
+51.4,
+0
+],
+[
+51.6,
+20.0
+]
+],
+"e": [
+"linear"
+]
+},
+"ADBE Gaussian Blur 2-0003": 0
+}
+},
+{
+"match": "ADBE Drop Shadow",
+"p": {
+"1": [
+0,
+0,
+0
+],
+"2": 115,
+"3": 180,
+"4": 4,
+"5": 36
+}
+}
+],
+"pos": [
+407.046875,
+393
+],
+"animators": [
+{
+"name": "typewriter",
+"opacity": 0,
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (50.92 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, time < (50.92 + (textIndex - 1) / 26) ? 1 : bz(k));"
+},
+{
+"name": "accent",
+"fill": [
+0.9412,
+0.3137,
+0.1569
+],
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (50.92 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -7557,15 +10949,11 @@ var D = {
 }
 }
 ],
-"pos": [
-407.046875,
-393
-],
 "animators": [
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (50.92 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (50.92 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 },
 {
 "name": "accent",
@@ -7576,6 +10964,10 @@ var D = {
 ],
 "expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (50.92 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
+],
+"pos": [
+407.046875,
+393
 ],
 "opacity": {
 "k": [

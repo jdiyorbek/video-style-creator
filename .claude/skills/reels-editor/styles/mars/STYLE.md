@@ -72,6 +72,7 @@ Körinişi: Bold 108, oq, markazda, 1–3 söz. Ikki kiriş uslubi bor:
 | harfma-harf, çapdan öngga | — | ≈26 harf/s | linear (bir tekis) | keskin | yangi harf `#F05028`, söz tugagaç 0.12 s keyin 0.28 s içida çapdan öngga oqqa ötadi | qimirlamaydi | A bilan bir xil | yöq ⚠ |
 
 - Qatorning joyi oldindan markazlanadi: sözlar yakuniy joyida çiqadi, matn "surilmaydi".
+- **Piksel izi** [foydalanuvçi qarori, 2026-12-03]: yangi harflar coral rangda mosaic (piksel bölak, 12 px) bölib çiqadi; oqqa ötiş paytida har harf piksel holatdan tiniq holatga ötadi. AE'da: matnning ikkinçi nusxasi + Mosaic effekti (`style.json` → `typewriter.pixel.block`).
 
 ### C3. Subtitr, 2-qator
 Medium 66, oq, 2–4 söz. Kiriş 1-qator bilan bir xil uslubda, sözlar nutq vaqti böyiça davom etadi.
