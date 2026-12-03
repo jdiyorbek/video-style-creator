@@ -142,6 +142,7 @@ Xato bölsa, config'ni tuzatib qayta render qil.
 
 ### 2.9. Topşiriş
 - Videoni `output/` ga qöy (git'ga kirmaydi) va foydalanuvçiga yubor.
+- **Sinov videolari** 1080p, 5 Mbps (AAC 128k) qilib yuboriladi, şunda yuklab oliş oson böladi: `ffmpeg -i in.mp4 -c:v libx264 -preset slow -b:v 5M -maxrate 5M -bufsize 10M -c:a aac -b:a 128k -movflags +faststart out.mp4`. Yakuniy video CRF 18 da qoladi.
 - Hisobot ber:
   - qaysi stil işlatildi;
   - aniq bölmagan matnlar;

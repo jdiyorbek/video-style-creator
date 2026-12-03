@@ -23,6 +23,7 @@ Oxirgi yangilaniş: 2026-12-03
 - Stillar: **mars** (qoralama, standart böyiça qayta yozildi, sinov kutilmoqda). Eski tahlil: arxiv/mars/SKILL.md.
 
 ## Muhim qarorlar
+- 2026-12-03: Sinov videolari 1080p, 5 Mbps qilib yuboriladi (katta fayl yuklab oliş qiyin).
 - 2026-12-03: Yangi umumiy montaj qoidalari (buzilmaydi): subtitr öqib ulgurişga yetarli turadi (öqiş vaqti, gap tugagaç yana 1–2 s); asosiy obyekt (yuz, mahsulot) heç qaçon yopilmaydi, yozuv uning tepasi, pasti yoki yonida.
 - 2026-12-03: Tuzilma: Style Creator stil yasaydi va Reels Editor içiga soladi (10–100 stil böliş mumkin). Har stil bir xil standartga javob beradi (A–K, har element uçun 9 animatsiya parametri). Umumiy montaj qoidalari (xavfsiz zona, kesiş) Reels Editor'da.
 - 2026-12-03: Qoida: öngdan qança böş joy (margin/padding) qolsa, çapdan ham şunça qoladi. Reels Editor'ning 1.3-bölimida (buzilmaydi). Yangi qoidalar aytilsa, skill'ga qöşib boriladi.
