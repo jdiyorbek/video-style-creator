@@ -131,8 +131,19 @@ function shapeRect(comp, s) {
     return l;
 }
 
+function polyShape(pts) {
+    var sh = new Shape(); sh.vertices = pts; sh.closed = true; return sh;
+}
+
 function maskRect(layer, s) {
     var m = layer.property("ADBE Mask Parade").addProperty("ADBE Mask Atom");
+    if (s.poly) {   // keyframed polygon, hold between keys
+        var mp = m.property("ADBE Mask Shape"), k = s.poly.k, i;
+        for (i = 0; i < k.length; i++) mp.setValueAtTime(k[i][0], polyShape(k[i][1]));
+        for (i = 1; i <= mp.numKeys; i++) mp.setInterpolationTypeAtKey(i, KeyframeInterpolationType.HOLD, KeyframeInterpolationType.HOLD);
+        m.property("ADBE Mask Feather").setValue([s.feather || 0, s.feather || 0]);
+        return;
+    }
     var sh = new Shape();
     sh.vertices = [[s.box[0], s.box[1]], [s.box[2], s.box[1]], [s.box[2], s.box[3]], [s.box[0], s.box[3]]];
     sh.closed = true;

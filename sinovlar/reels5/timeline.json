@@ -701,7 +701,7 @@
   "transitions": [
     {
       "t": 4.76,
-      "type": "diag"
+      "type": "mosaic_cut"
     },
     {
       "t": 16.16,
@@ -713,7 +713,7 @@
     },
     {
       "t": 32.68,
-      "type": "diag"
+      "type": "mosaic_cut"
     },
     {
       "t": 42.08,

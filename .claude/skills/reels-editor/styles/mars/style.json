@@ -153,6 +153,15 @@
       "post_white": [0.55, 0.25, 0.08],
       "post_leak": 0.5
     },
+    "mosaic_cut": {
+      "standard": "D mozaika kesib ötiş [foydalanuvçi qarori, 2026-12-03]",
+      "pre_frames": 8,
+      "post_frames": 8,
+      "ease": "in_out",
+      "half_width": 0.2,
+      "blocks": [10, 18, 30, 48, 72],
+      "opacity": [0.5, 0.8, 1, 1, 1]
+    },
     "diag": {
       "standard": "D diagonal kesib ötiş [foydalanuvçi qarori, 2026-12-03]",
       "color": "primary",

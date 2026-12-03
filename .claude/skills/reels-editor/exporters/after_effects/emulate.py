@@ -322,8 +322,13 @@ def rect_raster(s):
 
 def mask_alpha(mk, shape_hw):
     H, W = shape_hw
-    b = mk['box']; f = mk.get('feather', 0)
+    f = mk.get('feather', 0)
     a = np.zeros((H, W), np.float32)
+    if 'poly' in mk:
+        pts = np.array(value(mk['poly'], mk.get('_t', 0)), np.float32)
+        cv2.fillPoly(a, [np.round(pts).astype(np.int32)], 1.0, lineType=cv2.LINE_AA)
+        return blur(a, f / 4.0) if f else a
+    b = mk['box']
     cv2.rectangle(a, (int(b[0]), int(b[1])), (int(b[2]), int(b[3])), 1.0, -1)
     return blur(a, f / 4.0)          # AE feather = total soft width; ~4 sigma
 
@@ -346,6 +351,8 @@ class Comp:
                 adj = out
                 for fx in s.get('fx', []):
                     adj = fx_apply(adj, fx, t, {'M': np.float32([[1, 0, 0], [0, 1, 0]]), 'src_alpha': out[..., 3]})
+                if s.get('mask'):      # the mask limits where the adjustment applies
+                    op = op * mask_alpha(dict(s['mask'], _t=t), out.shape[:2])[..., None]
                 out = out * (1 - op) + adj * op
                 continue
             if s.get('motion_blur') and self.ctx['motion_blur']:

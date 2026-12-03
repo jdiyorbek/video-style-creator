@@ -133,7 +133,8 @@ Hook'ning boşida (0.0 s): kenglik ≈55%, markazda, pastdan blur bilan çiqadi 
 | Nomi | Körinişi | Kadr @30 | Ovoz | Qaçon |
 |---|---|---|---|---|
 | Oq çaqnaş (asosiy) | kadr 4 kadrda oqarib ketadi, 2–3 kadr toza oq, yangi sahna iliq sariq light leak bilan oçiladi | 10 kadr (≈0.35 s) | yöq ⚠ | oddiy sahna almaşişi |
-| Diagonal kesib ötiş (kuçli) [foydalanuvçi qarori, 2026-12-03] | `#F04014` tekis polosa öng-pastki burçakdan 45° bilan kirib, ekranni töliq yopadi (kesiş şu payt), keyin çap-yuqoriga çiqib ketib yangi sahnani oçadi. Çetlari keskin: blur, swipe, xiralik yöq. Kod: `diag` | 6 + 1 + 6 = 13 kadr (≈0.43 s) | yöq ⚠ | Hook → Body, Body → CTA, raqamlar bölimidan oldin |
+| Mozaika kesib ötiş (asosiy kuçli) [foydalanuvçi qarori, 2026-12-03] | videoning öziga mozaika polosasi öng-pastki burçakdan 45° bilan çap-yuqoriga ötadi. Polosa çetida kvadratlar mayda (10–18 px) va yarim şaffof, orqasi körinib turadi; örtasida katta (30–72 px). Polosa örtasi kesiş çizigi: oldinda eski kadr, orqasida yangi kadr. Bir xil rang yöq. Kod: `mosaic_cut` | 8 + 8 = 16 kadr (≈0.53 s), ease in-out | yöq ⚠ | Hook → Body, Body → CTA, raqamlar bölimidan oldin |
+| Diagonal kesib ötiş (eski: foydalanuvçi bir xil rangni xohlamadi) | `#F04014` tekis polosa öng-pastki burçakdan 45° bilan kirib, ekranni töliq yopadi (kesiş şu payt), keyin çap-yuqoriga çiqib ketib yangi sahnani oçadi. Çetlari keskin: blur, swipe, xiralik yöq. Kod: `diag` | 6 + 1 + 6 = 13 kadr (≈0.43 s) | yöq ⚠ | Hook → Body, Body → CTA, raqamlar bölimidan oldin |
 | Piksel çaqnaş (eski, işlatilmaydi: foydalanuvçi xira deb rad etdi) | kadr 40–60 px bloklarga bölinadi, ustidan töq sariq-sariq-qizil leak (tint 75%), 2 kadr oq, bloklar tarqalib yangi sahna | 13–14 kadr (≈0.45 s) | yöq ⚠ | Hook → Body, katta mavzu özgarişi, raqamlar bölimidan oldin, CTA ga ötiş |
 | Whip pan | gorizontal kuçli motion blur bilan surilib almaşadi | 7 kadr | yöq ⚠ | vaqtni "ötkazib yuboriş", videoda bir marta |
 
@@ -162,11 +163,11 @@ Hook'ning boşida (0.0 s): kenglik ≈55%, markazda, pastdan blur bilan çiqadi 
 
 | Variant | Qaçon tanlanadi | Vaqt jadvali | Komponentlar |
 |---|---|---|---|
-| 1. Raqam hook [ölçangan] | gapda boşida raqam yoki natija bor | 0.0 logo → 1.2 fakt (A) → 2.4 raqam counter + izoh → 3.8 diagonal kesib ötiş | C14, C2, C5 |
-| 2. Fakt hook [taklif] | raqam yöq, kuçli bir gap bor | 0.0 typewriter 1-qator → 0.8 2-qator (A) → ~3.0 diagonal kesib ötiş | C2 (B), C3 |
-| 3. E'lon hook [taklif] | sana, muddat, tanlov, aksiya | 0.0 typewriter sarlavha → 1.5 beyj `[6] Dekabrgaça` öngdan → ~3.0 diagonal kesib ötiş | C2 (B), C6 |
+| 1. Raqam hook [ölçangan] | gapda boşida raqam yoki natija bor | 0.0 logo → 1.2 fakt (A) → 2.4 raqam counter + izoh → 3.8 mozaika kesib ötiş | C14, C2, C5 |
+| 2. Fakt hook [taklif] | raqam yöq, kuçli bir gap bor | 0.0 typewriter 1-qator → 0.8 2-qator (A) → ~3.0 mozaika kesib ötiş | C2 (B), C3 |
+| 3. E'lon hook [taklif] | sana, muddat, tanlov, aksiya | 0.0 typewriter sarlavha → 1.5 beyj `[6] Dekabrgaça` öngdan → ~3.0 mozaika kesib ötiş | C2 (B), C6 |
 
-- **G3. Hook → Body ötişi:** diagonal kesib ötiş (D), nutq pauzasida. Body → CTA ham şunday.
+- **G3. Hook → Body ötişi:** mozaika kesib ötiş (D), nutq pauzasida. Body → CTA ham şunday.
 
 ## H. Body: vaziyat → yeçim
 | Vaziyat | Nima çiqadi | Izoh |
@@ -177,7 +178,7 @@ Hook'ning boşida (0.0 s): kenglik ≈55%, markazda, pastdan blur bilan çiqadi 
 | H4. Röyxat | C8: har band alohida beyj | bitta-bitta |
 | H5. Savol | C10, typewriter [taklif] | |
 | H6. Taqqoslaş | C9: ikki plaşka [taklif] | |
-| H7. Mavzu özgardi | oq çaqnaş; katta burilişda diagonal kesib ötiş | |
+| H7. Mavzu özgardi | oq çaqnaş; katta burilişda mozaika kesib ötiş | |
 | H8. Brend nomi | C7 plaşka öngdan uçib [Vektor sinovidan] | logo bölsa, logo emas, faqat nom |
 | H9. Muhim fikr | C2 B-uslub (typewriter) | |
 | H10. Uzun tuşuntiriş | bloklarga bölinadi (1–2 qator), full screen yöq | |
@@ -187,7 +188,7 @@ Hook'ning boşida (0.0 s): kenglik ≈55%, markazda, pastdan blur bilan çiqadi 
 
 ## I. CTA
 - **I1. Organik:** [ölçangan] CTA alohida dizaynsiz, subtitr bilan: oq çaqnaş → typewriter `Şoşiling / ishtirok etiş uçun`, keyin `6-dekabr / oxirgi kun`. Obuna yoki komment söralsa [taklif]: typewriter `Obuna böling` + C7 plaşka bilan nima uçun (masalan `Har kuni foydali video`).
-- **I2. Reklama:** [taklif] diagonal kesib ötiş → typewriter asosiy taklif → C7 plaşka `Pastdagi tugmani bosing` pastdan, xavfsiz zonaning pastki çegarasidan yuqorida (y ≤ 1250), sakraydi (C13).
+- **I2. Reklama:** [taklif] mozaika kesib ötiş → typewriter asosiy taklif → C7 plaşka `Pastdagi tugmani bosing` pastdan, xavfsiz zonaning pastki çegarasidan yuqorida (y ≤ 1250), sakraydi (C13).
 - **I3. Oxirgi kadr:** oxirgi blok töliq öqilgandan keyin 1.5–2 s turadi. Namunada video Mars studiyasi fonida tugaydi. Logo slot'i [taklif]. Ovoz: musiqa 0.5 s fade.
 
 ## J. Qilma

@@ -421,6 +421,16 @@ def apply_transition(frame, tr, t):
             if i < s['post_pixel_frames']: f = pix(f)
             f = f * (1 - k * a) + tint * k * a
             f = f + (255 - f) * (a ** 2) * s['post_white']
+    elif tr['type'] == 'mosaic_cut':
+        sm = TR['mosaic_cut']; c = mosaic_seam(sm, d); p = diag_proj()
+        r = np.abs(p - c) / sm['half_width']
+        out = f.copy(); nl = len(sm['blocks'])
+        for i, (b, op) in enumerate(zip(sm['blocks'], sm['opacity'])):
+            m = (r < 1 - i / nl)[..., None]
+            small = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).resize((max(1, W // b), max(1, H // b)), Image.BOX)
+            mos = np.array(small.resize((W, H), Image.NEAREST), float)
+            out = np.where(m, out * (1 - op) + mos * op, out)
+        f = out
     elif tr['type'] == 'diag':
         e_lead, e_tail = diag_edges(TR['diag'], d)
         p = diag_proj()
@@ -441,6 +451,17 @@ def diag_edges(s, d):
         return 1.01, 1 - (1 - k) ** s['ease_out_power']
     return 1.01, 1.01
 
+def mosaic_seam(s, d):
+    """Mosaic cut (user, 2026-12-03): a pixelated band at 45 degrees crosses from the bottom-right corner to
+    the top-left; its centre line is the seam (new shot behind it, old shot ahead). Blocks are small and
+    see-through at the band edges, large in the middle. Returns the seam position along the diagonal
+    (0 = bottom-right corner, 1 = top-left) for frame offset d; it reaches 0.5 at the cut."""
+    n = s['pre_frames'] + s['post_frames']
+    k = min(max((d + s['pre_frames']) / n, 0), 1)
+    e = E(s['ease'])(k)
+    w = s['half_width']
+    return -w + e * (1 + 2 * w)
+
 def diag_proj():
     yy, xx = np.mgrid[0:H, 0:W].astype(float)
     return ((W - 1 - xx) + (H - 1 - yy)) / (W + H - 2)
@@ -449,7 +470,7 @@ def transition_window(tr, t):
     TR = ST['transitions']; s = TR[tr['type']]
     d = (t - tr['t']) * TR['ref_fps']
     post = s['post_frames'] if 'post_frames' in s else len(s.get('post', s.get('post_white', [])))
-    return -s['pre_frames'] <= d < s['hold_frames'] + post
+    return -s['pre_frames'] <= d < s.get('hold_frames', 0) + post
 
 # ---------- footage ----------
 

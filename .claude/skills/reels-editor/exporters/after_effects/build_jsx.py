@@ -262,6 +262,48 @@ def flyer_layers(ev):
 
 # ---------- transitions ----------
 
+def diag_strip(c, hw):
+    """Polygon (comp px) of the strip |p - c| < hw, p = ((W-1-x) + (H-1-y)) / (W+H-2): 0 at the bottom-right."""
+    S = R.W + R.H - 2; M = 400
+    a, b = S * (1 - c - hw), S * (1 - c + hw)          # x + y = a (top-left edge) .. x + y = b (bottom-right edge)
+    pts = [[-M, a + M], [a + M, -M], [b + M, -M], [-M, b + M]]
+    return [[round(x, 1), round(y, 1)] for x, y in pts]
+
+def seam_wipes(layers):
+    """mosaic_cut: the seam (band centre) separates the old shot (ahead, top-left) from the new one (behind,
+    bottom-right). The source is one pre-cut video, so the other side of the seam is a short time-shifted
+    copy of the neighbouring shot: before the cut, a copy of the new shot (playing from the cut onward) over
+    the old one; after the cut, a copy of the old shot (ending at the cut) over the new one. Linear Wipe
+    with feather 0 cuts each copy along the seam. Audio is untouched."""
+    TR = R.ST['transitions']; rf = TR['ref_fps']
+    S = R.W + R.H - 2
+    def wipe(L, s, ft, frames, keep_behind):
+        sw, sh = L['_src_size']; (ax, ay), (px, py) = L['anchor'], L['pos']
+        sc = abs(L['scale'][1]) / 100; flip = L['scale'][0] < 0
+        lo, hi = (-sw, sh) if flip else (0, sw + sh)
+        keys = []
+        for d in frames:
+            v = (S * (1 - R.mosaic_seam(s, d)) - px - py) / sc + ((-ax + ay) if flip else (ax + ay))
+            f = min(max((v - lo) / (hi - lo), 0), 1)          # share of the layer ahead of the seam (top-left)
+            keys.append((ft(d), round(100 * (f if keep_behind else 1 - f), 3)))
+        ang = (225 if flip else 135) if keep_behind else (45 if flip else 315)
+        return {'match': 'ADBE Linear Wipe', 'p': {'1': K(*keys, e=['hold'] * (len(keys) - 1)), '2': ang, '3': 0}}
+    for tr in R.TL['transitions']:
+        if tr['type'] != 'mosaic_cut': continue
+        s = TR['mosaic_cut']; tc = tr['t']; ft = lambda d: tc + d / rf
+        t0, t1 = ft(-s['pre_frames']), ft(s['post_frames'] + 1)
+        shots = [L for L in layers if L['type'] == 'footage' and L.get('video') is not False and L['name'].startswith('shot ')]
+        new_l = next((L for L in shots if abs(L['in_t'] - tc) < 1e-3), None)
+        old_l = next((L for L in shots if abs(L['out_t'] - tc) < 1e-3), None)
+        if not new_l or not old_l:
+            WARN.append(f'mosaic_cut {tc}: kesiş joyida kadr topilmadi'); continue
+        pre = dict(new_l, name=new_l['name'] + ' (ötiş)', in_t=t0, out_t=tc, start=new_l['start'] - (tc - t0),
+                   fx=[wipe(new_l, s, ft, range(-s['pre_frames'], 1), True)] + list(new_l.get('fx', [])))
+        post = dict(old_l, name=old_l['name'] + ' (ötiş)', in_t=tc, out_t=t1, start=old_l['start'] + (t1 - tc),
+                    fx=[wipe(old_l, s, ft, range(0, s['post_frames'] + 2), False)] + list(old_l.get('fx', [])))
+        layers.insert(layers.index(old_l) + 1, pre)
+        layers.insert(layers.index(new_l) + 1, post)
+
 def transition_layers(tr):
     TR = R.ST['transitions']; s = TR[tr['type']]; rf = TR['ref_fps']; tc = tr['t']
     ft = lambda d: tc + d / rf
@@ -302,6 +344,18 @@ def transition_layers(tr):
         out.append({'type': 'solid', 'name': 'pixel tint', 'color': [1, 1, 1], 'in_t': tint[0][0], 'out_t': endk + 0.01, 'opacity': hold(tint),
                     'fx': [{'match': 'ADBE Ramp', 'p': {'1': [R.W / 2, 0], '2': rgb('pixel_tint_top'), '3': [R.W / 2, R.H], '4': rgb('pixel_tint_bottom')}}]})
         out.append({'type': 'solid', 'name': 'pixel white', 'color': white, 'in_t': wht[0][0], 'out_t': endk + 0.01, 'opacity': hold(wht)})
+    elif tr['type'] == 'mosaic_cut':
+        # Band of nested adjustment layers (Mosaic), each limited by a 45-degree strip mask that moves per frame
+        # (hold keys). Outer strips: small blocks, partly see-through; inner: big blocks.
+        n = s['pre_frames'] + s['post_frames']; nl = len(s['blocks'])
+        frames = range(-s['pre_frames'], s['post_frames'] + 1)
+        for i, (b, op) in enumerate(zip(s['blocks'], s['opacity'])):
+            hw = s['half_width'] * (1 - i / nl)
+            keys = [(ft(d), diag_strip(R.mosaic_seam(s, d), hw)) for d in frames]
+            out.append({'type': 'adjust', 'name': f'mosaic cut {b}px', 'in_t': ft(-s['pre_frames']), 'out_t': ft(s['post_frames'] + 1),
+                        'opacity': round(op * 100, 2),
+                        'mask': {'poly': K(*keys, e=['hold'] * (len(keys) - 1)), 'feather': 0},
+                        'fx': [{'match': 'ADBE Mosaic', 'p': {'1': max(1, R.W // b), '2': max(1, R.H // b), '3': 1}}]})
     elif tr['type'] == 'diag':
         # Two Linear Wipes on one solid, feather 0 (sharp): 135 deg hides the part ahead of the leading edge
         # (from the top-left), 315 deg hides the part behind the trailing edge (from the bottom-right).
@@ -339,7 +393,8 @@ def footage_layers(src_sizes):
             a = max(s['t'], cs); b = min(shots[si + 1]['t'] if si + 1 < len(shots) else total, ce)
             if b <= a: continue
             cr = s.get('crop', {})
-            base = {'type': 'footage', 'source': c['source'], 'start': cs - c['in'], 'in_t': a, 'out_t': b, 'audio': False}
+            base = {'type': 'footage', 'source': c['source'], 'start': cs - c['in'], 'in_t': a, 'out_t': b, 'audio': False,
+                    '_src_size': (sw, sh)}
             if cr.get('mode') == 'wide_blur':
                 wb = R.ST['footage']['wide_blur_bg']
                 sc = R.H / sh * 100
@@ -380,9 +435,11 @@ def main(timeline_path, out_path, overrides):
     layers, total = footage_layers(sizes)
     for ev in R.TL['events']:
         layers += {'subtitle': subtitle_layers, 'number': number_layers, 'badge': flyer_layers, 'pill': flyer_layers}[ev['type']](ev)
+    seam_wipes(layers)
     for tr in R.TL['transitions']:
         layers += transition_layers(tr)
     WARN.append(f"Şrift örnatilgan bölişi kerak: {R.ST['fonts']['display']['fallback_family']} ({', '.join(R.ST['fonts']['display']['postscript'].values())}).")
+    for L in layers: L.pop('_src_size', None)
     D = {'title': R.TL.get('title', 'Reels'), 'w': R.W, 'h': R.H, 'fps': R.FPS, 'duration': round(total, 4),
          'sources': sources, 'layers': layers, 'warnings': sorted(set(WARN)),
          # for emulate.py (Linux preview of this same data); AE itself uses the installed fonts
