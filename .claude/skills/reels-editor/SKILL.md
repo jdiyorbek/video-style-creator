@@ -169,6 +169,7 @@ Hammasi `exporters/` dan işga tuşadi:
 - Kontakt varaq (avval şu): `python3 python/preview.py <timeline.json> <sheet.jpg> 1.0 4.8 12.5 ...`
 - mp4: `python3 python/render.py <timeline.json> <out.mp4>`
 - After Effects: `python3 after_effects/build_jsx.py <timeline.json> <out.jsx> --source main=<foydalanuvçi kompyuteridagi yöl>` (batafsil: `after_effects/README.md`).
+- **AE skriptini berişdan oldin (buzilmaydi):** `python3 after_effects/emulate.py <out.jsx> <sheet.jpg> <soniyalar>` bilan AE ma'lumotining özidan kontakt varaq çiqar va xuddi şu soniyalardagi `python/preview.py` varaği bilan yonma-yon solişir. Emulyator `XATO` bersa yoki kadrlar farq qilsa, `.jsx` berilmaydi.
 - Timeline va stil yuklanganda JSON Schema bilan tekşiriladi (`jsonschema` örnatilgan bölsa).
 - **Qoidalar kodda majburiy** (`render.py`: `enforce_rules`, `place_by_shot`). Ikkala eksportçi ham yuklaşda şularni qöllaydi va `[qoida]` qatorlarini çiqaradi:
   - 1.2 + 1.3: qator xavfsiz zonaga sığmasa, şrifti kiçraytiriladi (markazda, çap = öng); element xavfsiz zonadan çiqsa, içkariga suriladi;

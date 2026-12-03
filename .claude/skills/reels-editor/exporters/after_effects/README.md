@@ -17,6 +17,17 @@ python3 build_jsx.py ../../../../../sinovlar/<nom>/timeline.json ../../../../../
 3. Loyiha paneli: `<title>` papkasi, içida asosiy kompozitsiya va beyj prekomplari.
 4. Oxirida "Eslatma" oynasi taxminiy joylarni aytadi.
 
+## Linux'da tekşiriş: emulate.py
+AE skripti foydalanuvçiga berilişidan oldin şu yerda, AE'siz render qilinadi:
+```bash
+python3 emulate.py <file.jsx> <sheet.jpg> 2.5 14.6 33.5 36.8     # kontakt varaq
+python3 emulate.py <file.jsx> <out.mp4>                          # töliq video
+```
+- `.jsx` içidagi `var D = {...}` ni (AE oladigan ma'lumotning özini) AE qoidalari böyiça çizadi: qatlam tartibi, anchor/position/scale/rotation, in/out, keyframe va easing, matn tayanç çizigi, matn animatorlari, effektlar (match name + indeks), maskalar, prekomplar, adjustment layer, motion blur.
+- Expression'lar haqiqiy JavaScript bilan (node) hisoblanadi. Faqat bir AE dvigatelida tasodifan işlaydigan expression bu yerda xato beradi.
+- Emulyatsiya qilinmaydigan narsa (yangi effekt, `sourceRectAtTime`, boşqa qatlamdan matte) `XATO` deb çiqadi: uni işlatma yoki avval emulyatorga qöş.
+- Bu AE'ning özi emas. Aniq tekşiriladi: nima, qayerda, qaçon, qaysi tartibda, qaysi matn va easing bilan. Taxminiy: AE'ning şrift çizişi va effektlar körinişi (blur kuçi, rang effektlari, Faux Italic burçagi).
+
 ## Qanday işlaydi
 - Joylaşuv (matn ölçami, qator kengligi, söz joylari) Python render bilan **bir xil kod** bilan hisoblanadi (`python/render.py`), şuning uçun joylar piksel aniqligida bir xil.
 - Easing: stildagi cubic-bezier AE keyframe ease'ga (speed + influence) ötkaziladi.
