@@ -71,35 +71,6 @@ def exit_keys(end, base_opacity=100):
     return end, end + ex['duration'], ex
 
 
-def glitch_layers(L, it, g, f, t0, t1):
-    """Classic digital glitch while a word is being typed (t0..t1): the word is cut into horizontal
-    bands that jump sideways, with red / cyan copies split behind. Hold keyframes from a seeded
-    random, masks and positions only: AE and emulate.py give the same frames. No blur."""
-    import random
-    rnd = random.Random(it['w'] + str(round(t0, 3)))
-    step = g['every'] / R.FPS
-    times = []; t = t0
-    while t < t1 - 1e-6: times.append(t); t += step
-    hold = lambda ks: K(*ks, e=['hold'] * (len(ks) - 1)) if len(ks) > 1 else ks[0][1]
-    def jumps(lo, hi, chance):
-        ks = [(t, (rnd.choice((-1, 1)) * rnd.randint(lo, hi)) if rnd.random() < chance else 0) for t in times]
-        return ks
-    x, y = L['pos']
-    asc, desc = f.getmetrics(); top, bot = -asc - 20, desc + 20
-    w = it['ww'] + 200
-    out = []
-    for col, sign in zip(g['rgb_colors'], (-1, 1)):
-        ks = [(t, [x + sign * rnd.randint(*g['rgb']) * (1 if rnd.random() < 0.8 else 0), y]) for t in times] + [(t1, [x, y])]
-        out.append(dict(L, name=it['w'] + ' rgb', color=rgb(col), fx=[], in_t=t0, out_t=t1, opacity=g['rgb_opacity'],
-                        animators=[A for A in L['animators'] if A['name'] == 'typewriter'], pos=hold(ks)))
-    cuts = sorted(rnd.uniform(top, bot) for _ in range(g['bands'] - 1))
-    edges = [top - 60] + cuts + [bot + 60]
-    for i in range(len(edges) - 1):
-        ks = [(t, [x + dx, y]) for t, dx in jumps(g['shift'][0], g['shift'][1], g['shift_chance'])] + [(t1, [x, y])]
-        out.append(dict(L, name=it['w'] + ' glitch %d' % (i + 1), in_t=t0, out_t=t1, pos=hold(ks),
-                        fx=[f2 for f2 in L['fx']], mask={'box': [-100, round(edges[i], 1), w, round(edges[i + 1], 1)], 'feather': 0}))
-    return out
-
 # ---------- subtitle ----------
 
 def subtitle_layers(ev):
@@ -116,29 +87,25 @@ def subtitle_layers(ev):
                     'opacity': K((ev['t0'], 0), (ev['t0'] + 0.2, a), (ev['end'], a), (ev['end'] + ex['duration'], 0))})
     for it in items:
         f = it['f']; asc = f.getmetrics()[0]
-        weight = it['weight']; after = []
+        weight = it['weight']
         x, base_y, t0 = it['x'], it['y'] + asc, it['t']
         end, end2 = ev['end'], ev['end'] + ex['duration']
         L = {'type': 'text', 'name': it['w'], 'text': it['w'], 'font': ps(weight), 'size': f.size, 'color': rgb(cs['color']),
              'justify': 'left', 'in_t': t0, 'out_t': end2, 'fx': []}
         if ev['enter'] == 'typewriter':
             tw = cs['enter']['typewriter']; n = len(it['w']); rate = tw['rate_chars_per_s']
+            L['pos'] = [x, base_y]
             # Letter i (from 1) appears at t0 + (i-1)/rate, then fades color_from -> color_to
             # over color_duration after color_delay, with the style's cubic-bezier (as render.py).
             ti = '(%s + (textIndex - 1) / %s)' % (round(t0, 4), rate)
-            kk = (bezier_expr(bez(tw['color_ease'])) +
-                  'var k = Math.min(1, Math.max(0, (time - %s - %s) / %s));\n' % (ti, tw['color_delay'], tw['color_duration']))
-            accent = {'name': 'accent', 'fill': rgb(tw['color_from']), 'expr': kk + 'mul(selectorValue, 1 - bz(k));'}
-            L['animators'] = [{'name': 'typewriter', 'opacity': 0, 'expr': 'mul(selectorValue, time < %s ? 1 : 0);' % ti}, accent]
-            g = tw.get('glitch')
-            if g:
-                g0, g1 = it['t'], min(it['t'] + len(it['w']) / rate + tw['color_delay'], ev['end'])
-                L['pos'] = [x, base_y]
-                if rd.get('shadow'): L['fx'].append(drop_shadow(rd['shadow']))
-                after = glitch_layers(L, it, g, f, g0, g1)
-                L['in_t'] = g1          # sharp word takes over when the glitch ends
-                L['fx'] = [fx for fx in L['fx'] if fx['match'] != 'ADBE Drop Shadow']
-            L['pos'] = [x, base_y]
+            L['animators'] = [
+                {'name': 'typewriter', 'opacity': 0,
+                 'expr': 'mul(selectorValue, time < %s ? 1 : 0);' % ti},
+                {'name': 'accent', 'fill': rgb(tw['color_from']),
+                 'expr': bezier_expr(bez(tw['color_ease'])) +
+                         'var k = Math.min(1, Math.max(0, (time - %s - %s) / %s));\nmul(selectorValue, 1 - bz(k));'
+                         % (ti, tw['color_delay'], tw['color_duration'])},
+            ]
             if R.C(tw['color_to'])[:3] != R.C(cs['color'])[:3]:
                 WARN.append("Typewriter color_to matn rangidan farq qiladi: AE'da matn rangi işlatildi.")
             L['fx'].append(gblur(K((end, 0), (end2, blur_ae(ex['blur'])))))
@@ -153,7 +120,6 @@ def subtitle_layers(ev):
         if rd.get('shadow'):
             L['fx'].append(drop_shadow(rd['shadow']))
         out.append(L)
-        out.extend(after)
     return out
 
 
