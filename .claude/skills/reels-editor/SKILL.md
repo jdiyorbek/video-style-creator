@@ -14,7 +14,7 @@ Umumiy tuzilma: repo ildizidagi `README.md`.
 ## Yagona tizim
 Hamma narsa aniq qiymatlar bilan faylda yoziladi, dastur faqat şu fayllardan işlaydi:
 - `style.json`: stilning **qonuni** (HEX rang, px ölçam, soniya, cubic-bezier easing). `STYLE.md` odam uçun tuşuntiriş. Zid kelsa `style.json` yutadi.
-- `projects/<video>/timeline.json`: bitta videoning **montaj rejasi** (bölaklar, kadrlar, matn, raqam, beyj, ötişlar).
+- `sinovlar/<video>/timeline.json`: bitta videoning **montaj rejasi** (bölaklar, kadrlar, matn, raqam, beyj, ötişlar).
 - `exporters/`: timeline + stil → tayyor natija. Har dastur uçun alohida, natija bir xil:
   - `python/render.py` → mp4;
   - `after_effects/build_jsx.py` → AE skripti (`.jsx`);
@@ -37,7 +37,7 @@ reels-editor/
     python/preview.py       # tanlangan soniyalardan kontakt varaq
     after_effects/          # build_jsx.py + runtime.jsx + README.md
 ```
-Videolar rejasi repo ildizida: `projects/<video>/timeline.json`, `transcript.json`, `ae/`.
+Videolar rejasi repo ildizida: `sinovlar/<video>/timeline.json`, `transcript.json`, `ae/`.
 
 ## Qoidalar ustuvorligi
 1. Foydalanuvçining hozirgi gapi.
@@ -134,8 +134,8 @@ Instagram interfeysi kadrning çetlarini yopadi. Manbalarda raqamlar har xil, ş
 ### 2.5. Ssenariy
 Hook, Body va CTA ga böl. Har kalit ibora uçun H-jadvaldan vaziyatni top va qaysi komponent çiqişini belgila.
 
-### 2.6. Montaj rejasi (`projects/<video>/timeline.json`)
-Format: `schema/timeline.schema.json`. Namuna: `projects/reels5/timeline.json`.
+### 2.6. Montaj rejasi (`sinovlar/<video>/timeline.json`)
+Format: `schema/timeline.schema.json`. Namuna: `sinovlar/reels5/timeline.json`.
 - `sources`, `clips`: manba fayllar va qoldiriladigan bölaklar;
 - `shots`: har kesişdagi kadr (crop, zoom, umumiy kadr), öqiliş (`readability`: soya, scrim) va yopilmaydigan obyektlar (`protect`);
 - `events`: subtitle, number, badge, pill, söz vaqtiga boğlangan;

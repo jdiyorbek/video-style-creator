@@ -4,7 +4,7 @@
 
 ## Yasaş (Claude yoki terminal)
 ```bash
-python3 build_jsx.py ../../../../../projects/<nom>/timeline.json ../../../../../projects/<nom>/ae/<nom>.jsx \
+python3 build_jsx.py ../../../../../sinovlar/<nom>/timeline.json ../../../../../sinovlar/<nom>/ae/<nom>.jsx \
     --source main="D:/Video/Reels 5.mp4"
 ```
 - `--source <nom>=<yöl>`: manba videoning **foydalanuvçi kompyuteridagi** yöli. Bu bermasa, timeline'dagi yöl yoziladi.

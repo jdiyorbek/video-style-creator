@@ -16,12 +16,12 @@ Video montaj tizimi: Reels va reklama videolarini stillar asosida montaj qiliş.
  xom video + stil nomi ─────────────────────────▶│                               │
                                                  └───────────────┬───────────────┘
                                                                  ▼
-                                               projects/<video>/timeline.json  (montaj rejasi)
+                                               sinovlar/<video>/timeline.json  (montaj rejasi)
                                                                  │
                                        ┌─────────────────────────┼─────────────────────────┐
                                        ▼                         ▼                         ▼
                               python/render.py         after_effects/build_jsx.py     (keyin: Premiere)
-                              output/<video>.mp4       projects/<video>/ae/*.jsx
+                              output/<video>.mp4       sinovlar/<video>/ae/*.jsx
 ```
 
 ### Yagona tizim: hammasi aniq faylda
@@ -29,7 +29,7 @@ Video montaj tizimi: Reels va reklama videolarini stillar asosida montaj qiliş.
 |---|---|---|
 | `styles/<nom>/style.json` | stilning **qonuni**: HEX ranglar, px ölçamlar, soniyalar, cubic-bezier easing | Style Creator |
 | `styles/<nom>/STYLE.md` | odam uçun tuşuntiriş (standart kodlari). Zid kelsa `style.json` yutadi | Style Creator |
-| `projects/<video>/timeline.json` | bitta videoning montaj rejasi: bölaklar, kadrlar, matn, raqam, beyj, ötişlar | Reels Editor |
+| `sinovlar/<video>/timeline.json` | bitta videoning montaj rejasi: bölaklar, kadrlar, matn, raqam, beyj, ötişlar | Reels Editor |
 | `exporters/*` | timeline + stil → mp4, After Effects `.jsx` ... Natija har dasturda bir xil | kod |
 
 Formatlar `reels-editor/schema/` da (JSON Schema). Dastur stil qiymatini heç qaçon özi "taxmin qilmaydi": hammasi `style.json` dan.
@@ -61,7 +61,7 @@ README.md                          # şu fayl: tizim tuzilmasi
       stylelib.py                  # umumiy: yuklaş, tekşiriş, brend, easing
       python/                      # render.py (mp4), preview.py (kontakt varaq)
       after_effects/               # build_jsx.py → .jsx skript (README.md içida)
-projects/
+sinovlar/                          # sinov videolarining montaj rejalari
   <video>/timeline.json            # har video montaj rejasi (+ transcript.json, ae/)
 arxiv/                             # işlatilmaydigan eski narsalar (skill sifatida yuklanmaydi)
   mars/                            # birinçi stil, eski formatda

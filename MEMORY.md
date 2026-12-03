@@ -15,13 +15,13 @@ Oxirgi yangilaniş: 2026-12-03
 - [ ] Mars stilini foydalanuvçi yuboradigan video bilan sinab, xatolardan stil va qoidalarni tuzatiş
 - [ ] Mars stilini quloq bilan tekşiriş: SFX bor-yöqligi va şrift nomi (Gilroy deb taxmin qilingan)
 - [ ] Vektor AI videosidagi matnlarni tekşiriş: ismlar, "Vektor AI" yozilişi, ba'zi iboralar ASR'dan taxminiy
-- [ ] After Effects skriptini (projects/reels5/ae/reels5.jsx) foydalanuvçi AE'sida sinaş. AE versiyasi va OS (Windows/Mac) hali aytilmagan
+- [ ] After Effects skriptini (sinovlar/reels5/ae/reels5.jsx) foydalanuvçi AE'sida sinaş. AE versiyasi va OS (Windows/Mac) hali aytilmagan
 - [ ] Informatsion Reels va reklama bitta stilning 2 varianti bölsinmi yoki alohida stil: qaror qiliş
 
 ## Tizim
 - Tuzilma README.md da. Style Creator standart.md böyiça stil yasab, reels-editor/styles/<nom>/ ga soladi (style.json + STYLE.md). Reels Editor umumiy montaj qoidalari + stil böyiça montaj qiladi.
-- Yagona tizim: style.json (qonun) + projects/<video>/timeline.json (montaj rejasi) → exporters/: python/render.py (mp4), after_effects/build_jsx.py (.jsx). Hamma qiymat fayldan, kodda qattiq yozilgan stil yöq.
-- Montaj rejalari: projects/reels5, projects/vektor. Manba video yöllari bu kompyuterniki, boşqa joyda `--source` bilan almaştiriladi.
+- Yagona tizim: style.json (qonun) + sinovlar/<video>/timeline.json (montaj rejasi) → exporters/: python/render.py (mp4), after_effects/build_jsx.py (.jsx). Hamma qiymat fayldan, kodda qattiq yozilgan stil yöq.
+- Montaj rejalari: sinovlar/reels5, sinovlar/vektor. Manba video yöllari bu kompyuterniki, boşqa joyda `--source` bilan almaştiriladi.
 - Stillar: **mars** (qoralama, standart böyiça qayta yozildi, sinov kutilmoqda). Eski tahlil: arxiv/mars/SKILL.md.
 
 ## Muhim qarorlar

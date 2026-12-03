@@ -15,7 +15,7 @@ Bu repo foydalanuvçining umumiy xotirasi. U ikki xil kompyuterda Claude Code bi
 ## Skill'lar
 - Skill'lar .claude/skills/ papkasida turadi, har biri alohida papkada, içida SKILL.md.
 - Ikki skill bor: style-creator (stil yasaydi) va reels-editor (montaj qiladi). Stillar skill emas, ular reels-editor/styles/<nom>/ da turadi: style.json (aniq qiymatlar, qonun) + STYLE.md (tuşuntiriş).
-- Har video montaj rejasi projects/<video>/timeline.json da. Render va After Effects skripti reels-editor/exporters/ dagi kod bilan şu fayllardan yasaladi.
+- Har video montaj rejasi sinovlar/<video>/timeline.json da. Render va After Effects skripti reels-editor/exporters/ dagi kod bilan şu fayllardan yasaladi.
 
 ## Til
 - Foydalanuvçi bilan özbekça, yangi lotin alifbosida (ö, ğ, ş, ç) gaplaş.
