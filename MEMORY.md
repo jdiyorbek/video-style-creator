@@ -12,6 +12,7 @@ Oxirgi yangilaniş: 2026-12-03
 - video-style-creator: video uslub skill'larini yasaş uçun repo. Skill'lar .claude/skills/ da.
 
 ## Qiliş kerak
+- [ ] Mars stilini foydalanuvçi yuboradigan video bilan sinab, xatolardan stil va qoidalarni tuzatiş
 - [ ] Mars stilini quloq bilan tekşiriş: SFX bor-yöqligi va şrift nomi (Gilroy deb taxmin qilingan)
 - [ ] Vektor AI videosidagi matnlarni tekşiriş: ismlar, "Vektor AI" yozilişi, ba'zi iboralar ASR'dan taxminiy
 - [ ] Informatsion Reels va reklama bitta stilning 2 varianti bölsinmi yoki alohida stil: qaror qiliş
@@ -19,9 +20,10 @@ Oxirgi yangilaniş: 2026-12-03
 ## Tizim
 - Tuzilma README.md da. Style Creator standart.md böyiça stil yasab, reels-editor/styles/<nom>/STYLE.md ga soladi. Reels Editor umumiy montaj qoidalari + stil böyiça montaj qiladi.
 - Render dvigateli: .claude/skills/reels-editor/engine/mars_render.py (şrift yöli va Mars ranglari hali qattiq yozilgan).
-- Stillar: hozirça yöq. Mars arxivda (arxiv/mars/, eski format).
+- Stillar: **mars** (qoralama, standart böyiça qayta yozildi, sinov kutilmoqda). Eski tahlil: arxiv/mars/SKILL.md.
 
 ## Muhim qarorlar
+- 2026-12-03: Yangi umumiy montaj qoidalari (buzilmaydi): subtitr öqib ulgurişga yetarli turadi (öqiş vaqti, gap tugagaç yana 1–2 s); asosiy obyekt (yuz, mahsulot) heç qaçon yopilmaydi, yozuv uning tepasi, pasti yoki yonida.
 - 2026-12-03: Tuzilma: Style Creator stil yasaydi va Reels Editor içiga soladi (10–100 stil böliş mumkin). Har stil bir xil standartga javob beradi (A–K, har element uçun 9 animatsiya parametri). Umumiy montaj qoidalari (xavfsiz zona, kesiş) Reels Editor'da.
 - 2026-12-03: Qoida: öngdan qança böş joy (margin/padding) qolsa, çapdan ham şunça qoladi. Reels Editor'ning 1.3-bölimida (buzilmaydi). Yangi qoidalar aytilsa, skill'ga qöşib boriladi.
 - 2026-12-03: Mars arxivga (arxiv/) olindi. Stil yasaydigan skill nomi: Style Creator.

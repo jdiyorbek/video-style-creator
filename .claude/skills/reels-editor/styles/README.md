@@ -13,6 +13,6 @@ Stil qöşilganda yoki özgarganda şu röyxat yangilanadi.
 
 | Nom | Kayfiyat | Video turi | Holat | Qöşilgan |
 |---|---|---|---|---|
-| — | hozirça stil yöq | | | |
+| [mars](mars/STYLE.md) | tez, texnologik, energik | organik + reklama | qoralama, sinov kutilmoqda | 2026-12-03 |
 
-Arxivdagi eski stil: `arxiv/mars/`. U eski formatda yozilgan, standartga moslab bu papkaga köçiriş mumkin.
+Mars'ning eski formatdagi töliq tahlili: `arxiv/mars/SKILL.md`.

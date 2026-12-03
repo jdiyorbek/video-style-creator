@@ -22,6 +22,7 @@ Kodlar (A1, C5 ...) stil fayli `STYLE.md` da ham xuddi şunday işlatiladi.
 | Ekranda bir vaqtda | 1 matn bloki |
 | Kontrast | matn ≥ 4.5:1, katta matn ≥ 3:1 |
 | Brend | logo, brend nomi va brend rangi stilga kirmaydi, faqat slot |
+| Reels Editor qoidalari | xavfsiz zona, simmetrik çetlar, öqişga ulguriş (öqiş vaqti + 1–2 s), asosiy obyektni yopmaslik. Stil bularni buzolmaydi, faqat qanday bajarilişini aytadi |
 
 Namunada limit buzilgan bölsa (masalan, 4 ta şrift), Style Creator foydalanuvçiga aytadi va qaysi variant qolişini söraydi.
 
@@ -65,6 +66,7 @@ Bir neçta element birga çiqsa: **stagger** (orasidagi keçikiş, s) va tartibi
 - **B5. Tezlik darajalari:** tez / örta / sekin, s va kadr.
 - **B6. Asosiy easing:** stilning "imzo" harakati.
 - **B7. Matnni footage ustida öqilişi:** soyasiz / soya (radius, kuçi) / plaşka / fonni qoraytiriş. Qaysi holatda qaysi biri.
+- **B8. Asosiy obyektga nisbatan joylaşuv:** matn gapiruvçining qaysi joyida turadi (köks, yuz tepasi...), mahsulot bölsa yozuv uning tepasidami, pastidami yoki yonidami, mahsulotga çiziq yoki strelka bilan ulanadimi.
 
 ## C. Komponentlar
 

@@ -3,7 +3,9 @@ name: mars
 description: "Mars" video uslubi. Gapiruvçi (talking head) informatsion va reklama Reels uçun mölçallangan. Belgilari: plaşkasiz oq matn, töq sariq-qizil ta'kid, harfma-harf "yozilib" çiqadigan matn, 0 dan sanaladigan counter raqamlar, uçib keladigan beyjlar, oq va piksel çaqnaş ötişlari. Mars uslubida montaj qilişda, matn yoki animatsiya qiymati kerak bölganda işlat.
 ---
 
-# Mars uslubi
+# Mars uslubi (ESKI FORMAT, ARXIV)
+
+> Yangi versiya: `.claude/skills/reels-editor/styles/mars/STYLE.md`. Reference kadrlar öşa papkaga köçirildi.
 
 **Manba:** Mars IT maktabi tanlov e'loni Reels'i (35.7 s, 720×1280, 25 fps). Kadrlar `reference/` papkasida.
 **Ölçov:** vaqtlar kadrda (25 fps) va soniyada berilgan. Ölçamlar 1080×1920 uçun qayta hisoblangan.

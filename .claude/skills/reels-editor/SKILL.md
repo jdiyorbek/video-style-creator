@@ -25,7 +25,7 @@ reels-editor/
 
 ## Qoidalar ustuvorligi
 1. Foydalanuvçining hozirgi gapi.
-2. Umumiy montaj qoidalarining "buzilmaydi" deb belgilanganlari (xavfsiz zona, simmetrik çetlar, bitta matn bloki).
+2. Umumiy montaj qoidalarining "buzilmaydi" deb belgilanganlari (xavfsiz zona, simmetrik çetlar, bitta matn bloki, öqişga ulguriş, asosiy obyektni yopmaslik).
 3. Stil (`STYLE.md`).
 4. Umumiy montaj qoidalarining qolgani (boşlanğiç qiymatlar).
 
@@ -53,19 +53,31 @@ Instagram interfeysi kadrning çetlarini yopadi. Manbalarda raqamlar har xil, ş
 ### 1.4. Matn
 - Ekranda bir vaqtda **bitta matn bloki** (buzilmaydi).
 - Blok 1–2 qator, qatorda 1–4 söz. Hook matni köpi bilan 6–7 söz.
-- Öqiş: taxminan 15–20 belgi/s yoki 3 söz/s. Qisqa qator ham kamida 1–1.5 s turadi. Vaqt matn töliq çiqib bölgan paytdan sanaladi.
+- **Öqişga ulguriş (buzilmaydi):** matn odam öqib ulguradigan darajada turadi.
+  - Matn töliq çiqib bölgan paytdan boşlab kamida **öqiş vaqti** turadi: belgilar soni ÷ 15 (taxminan 3 söz/s), lekin kamida 1.5 s.
+  - Gapiruvçi oxirgi sözni aytib bölgandan keyin ham matn yana **1–2 s** turadi. Gap tugadi deb matn darhol yöqolmaydi.
+  - Yangi blok kelsa, eskisi ketadi (bir vaqtda bitta blok). Lekin eskisi öqiş vaqtini ötamagan bölsa, yangi blok bir oz keçiktiriladi yoki eski blok qisqartirilmasdan qoladi.
+  - Gap juda tez bölsa, ekranga kamroq söz çiqariladi (faqat kalit ibora), lekin matn tez yöqolmaydi.
 - Faqat kalit iboralar çiqadi, har söz emas.
 - Element söz aytilgan kadrda yoki 2–3 kadr oldinroq çiqadi.
 - Matn yuzni, oğizni va mikrofonni yopmaydi.
 - Matn har kadrda öqilişi kerak. Öqilmasa, stilning B7 yeçimi işlatiladi.
 
-### 1.5. Kesiş va ritm
+### 1.5. Asosiy obyektni yopmaslik (buzilmaydi)
+- Har kadrda **asosiy obyekt** aniqlanadi: gapiruvçining yuzi va qölları, reklama qilinayotgan mahsulot (masalan, naushnik, telefon, kiyim), ekrandagi muhim narsa.
+- Matn, raqam, narx, ikonka, beyj va strelka asosiy obyekt ustiga **heç qaçon** tuşmaydi. Ular obyektning **tepasiga, pastiga yoki yoniga** qöyiladi.
+- Mahsulot haqidagi yozuv (narx, nomi, xususiyati) mahsulotga yaqin turadi, lekin uni yopmaydi. Kerak bölsa, ingiçka çiziq yoki strelka bilan mahsulotga ulanadi.
+- Obyekt kadrda siljisa, matn ham unga qarab joyini özgartiradi yoki obyekt böş joy qoldirgan tomonga qöyiladi.
+- Joy topilmasa (obyekt kadrni töliq egallagan), kadr kiçraytiriladi yoki zoom-out qilinadi, matn obyekt ustiga qöyilmaydi.
+- Xavfsiz zona va simmetrik çetlar qoidasi bu yerda ham işlaydi.
+
+### 1.6. Kesiş va ritm
 - "Ee", takror, uzun pauza va xato boşlangan gaplar kesiladi. Gapning ma'nosi özgarmaydi.
 - Taxminan har 2–4 s da ekranda nimadir özgaradi: kesiş, punch-in zoom, matn yoki grafika. ⚠ Tajriba qoidasi.
 - Oddiy kesiş ötişsiz (jump cut). Ötiş faqat ma'no özgarganda (stilning D-bölimi).
 - Bir neçta odam bölsa, kadr gapirayotgan odamga qaratiladi.
 
-### 1.6. Tuzilma: Hook / Body / CTA
+### 1.7. Tuzilma: Hook / Body / CTA
 - **Hook (0 – ~3 s):**
   - Meta 3 soniyalik körişni sanaydi, şuning uçun Hook 3 s içida tugaydi.
   - 0-kadrdanoq matn va harakat bor, böş yoki sekin boşlanadigan kadr yöq. Birinçi kadr muqova sifatida ham işlaydi.
@@ -77,7 +89,7 @@ Instagram interfeysi kadrning çetlarini yopadi. Manbalarda raqamlar har xil, ş
   - Reklamada: "pastdagi tugmani bosing". Strelka xavfsiz zonada turib, pastga qarab harakatlanadi.
   - Oxirgi kadr matn töliq öqilgandan keyin yana 1.5–2 s turadi.
 
-### 1.7. Ovoz
+### 1.8. Ovoz
 - Nutq asosiy. Musiqa nutq ostida taxminan −18…−24 dB.
 - SFX stilning F2 jadvali böyiça. Stilda SFX bölmasa, qöşilmaydi.
 
@@ -98,8 +110,10 @@ Instagram interfeysi kadrning çetlarini yopadi. Manbalarda raqamlar har xil, ş
 - Whisper large-v3, `beam_size=5`, `condition_on_previous_text=False`, `initial_prompt` siz. Söz-söz vaqt olinadi.
 - Özbekça ASR xato qiladi: matnni ma'noga qarab qölda tikla. Aniq bölmagan ismlar va brend nomlari ekranga çiqmaydi, oxirida röyxati foydalanuvçiga aytiladi.
 
-### 2.4. Kim gapiryapti
-Har odamning yuz joyini top. Gapirayotganini oğiz atrofidagi kadrlar farqidan aniqla, vaqt oraliqlarini yoz.
+### 2.4. Kim gapiryapti va asosiy obyekt qayerda
+- Har odamning yuz joyini top. Gapirayotganini oğiz atrofidagi kadrlar farqidan aniqla, vaqt oraliqlarini yoz.
+- Har kesişda asosiy obyekt (yuz, qöllar, mahsulot) qaysi sohada turganini aniqla (bounding box, px@1080). Kontakt varaqdan körib, kerak bölsa yuz yoki obyekt aniqlaş modeli bilan.
+- Har matn va grafika elementi uçun joyni şu böş sohalardan tanla (1.5).
 
 ### 2.5. Ssenariy
 Hook, Body va CTA ga böl. Har kalit ibora uçun H-jadvaldan vaziyatni top va qaysi komponent çiqişini belgila.
@@ -117,7 +131,8 @@ Hook, Body va CTA ga böl. Har kalit ibora uçun H-jadvaldan vaziyatni top va qa
 
 ### 2.8. Tekşiruv
 Har 2–3 soniyadan kadr olib kontakt varaq qil. Tekşir:
-- matn öqiladimi, yuzni yopmaydimi;
+- matn öqiladimi, öqib ulgurişga yetarli turadimi;
+- yuz, qöl yoki mahsulotni yopmaydimi;
 - xavfsiz zonada va çetlar simmetrikmi;
 - imlo töğrimi;
 - ovoz va matn sinxronmi;

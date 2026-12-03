@@ -35,6 +35,7 @@
 - **B5. Tezlik:** tez = ; örta = ; sekin = .
 - **B6. Asosiy easing:**
 - **B7. Öqiliş yeçimi:**
+- **B8. Asosiy obyektga nisbatan joylaşuv:**
 
 ## C. Komponentlar
 
