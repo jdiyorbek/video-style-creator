@@ -146,10 +146,11 @@ def pill_img(label, size=78):
 # ---------- layout ----------
 
 L1, L2 = 108, 66
+L2W = 'Medium'
 def layout_lines(l1, l2, cy):
     """returns list of (word, font, x, y_baseline_top, line)"""
     out = []
-    lines = [(l1, font(L1, 'Bold'), 1), (l2, font(L2, 'Medium'), 2)]
+    lines = [(l1, font(L1, 'Bold'), 1), (l2, font(L2, L2W), 2)]
     asc1 = font(L1, 'Bold').getbbox('Hd')[1]
     ys = {1: cy - 110, 2: cy + 28}
     for words, f, ln in lines:
@@ -171,6 +172,8 @@ def draw_lines(layer, ev, t, shadow):
     out_p = clamp01((t - end) / 0.2) if t > end else 0
     out_alpha, out_blur = 1 - out_p, 10 * out_p
     items = ev.setdefault('_lay', layout_lines(ev['l1'], ev['l2'], ev.get('cy', 1340)))
+    vis = clamp01((t - ev['t0']) / 0.2) * (1 - out_p)
+    scrim(layer, ev.get('cy', 1340) - 40, 300 if ev['l2'] else 200, CUR.get('scrim', 0) * vis)
     for it in items:
         dt = t - it['t']
         if dt < 0: continue
@@ -197,6 +200,20 @@ def draw_lines(layer, ev, t, shadow):
         pos = (int(x + off[0]), int(y + off[1]))
         if shadow: paste(layer, shadow_of(im, 18, shadow), (pos[0], pos[1] + 4))
         paste(layer, im, pos)
+
+CUR = {}
+_scrims = {}
+def scrim(layer, cy, h, alpha):
+    """Soft dark band behind text on light backgrounds (B7 'fonni qoraytiriş')."""
+    if alpha <= 0.01: return
+    k = (int(cy), int(h))
+    if k not in _scrims:
+        m = Image.new('L', (W, H), 0)
+        ImageDraw.Draw(m).rounded_rectangle((90, cy - h / 2, W - 90, cy + h / 2), int(h / 2), fill=255)
+        _scrims[k] = m.filter(ImageFilter.GaussianBlur(70))
+    a = np.array(_scrims[k], float) * alpha
+    band = Image.fromarray(np.dstack([np.zeros((H, W, 3), np.uint8), a.astype(np.uint8)]))
+    layer.alpha_composite(band)
 
 def paste(layer, im, pos):
     x, y = pos
@@ -236,6 +253,7 @@ def draw_counter(layer, ev, t, shadow):
         im, _o = motion_blur(im, 70 * speed, 0) if speed > 0.05 else (im, (0, 0))
         im = fx(im, 1 - out_p, 10 * out_p)
     cy = ev.get('cy', 1290)
+    scrim(layer, cy + 40, 380, CUR.get('scrim', 0) * clamp01((t - t0) / 0.2) * (1 - out_p))
     pos = (int(W / 2 - im.width / 2), int(cy - im.height / 2))
     if shadow: paste(layer, shadow_of(im, 26, shadow), (pos[0], pos[1] + 6))
     paste(layer, im, pos)
@@ -249,7 +267,7 @@ def draw_counter(layer, ev, t, shadow):
             dt = t - it['t']
             if dt < 0: continue
             pp = clamp01(dt / 0.23); e = ease_out(pp)
-            wim, off2 = text_img(it['w'], font(68, 'Bold'))
+            wim, off2 = text_img(it['w'], it['f'])
             wim = fx(wim, min(1, pp * 1.6) * (1 - sp) * (1 - out_p), (1 - e) * 14 + 10 * sp)
             x = it['x'] + (1 - e) * it['ww'] * 0.25
             if shadow: paste(layer, shadow_of(wim, 18, shadow), (int(x + off2[0]), int(it['y'] + off2[1] + 4)))
@@ -354,6 +372,7 @@ def main(cfg_path, out_path):
     global FPS
     cfg = json.load(open(cfg_path))
     FPS = cfg.get('fps', FPS)
+    global L2W; L2W = cfg.get('l2_weight', L2W)
     sw, sh = probe_size(cfg['src'])
     src = cfg['src']; ranges = cfg['ranges']  # source [s0,s1] list, concatenated
     shots = cfg['shots']; events = cfg['events']; trans = cfg['transitions']
@@ -378,7 +397,7 @@ def main(cfg_path, out_path):
             shot = [s for s in shots if s['t0'] <= t + 1e-6][-1]
             frame = crop_frame(srcf, shot)
             layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-            shadow = shot.get('shadow', 0)
+            shadow = shot.get('shadow', 0); CUR.clear(); CUR.update(shot)
             for ev in events:
                 DRAW[ev['type']](layer, ev, t, shadow)
             base = Image.fromarray(frame).convert('RGBA'); base.alpha_composite(layer)
