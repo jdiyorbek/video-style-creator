@@ -7,7 +7,7 @@
 python3 build_jsx.py ../../../../../sinovlar/<nom>/timeline.json ../../../../../sinovlar/<nom>/ae/<nom>.jsx \
     --source main="D:/Video/Reels 5.mp4"
 ```
-- `--source <nom>=<yöl>`: manba videoning **foydalanuvçi kompyuteridagi** yöli. Bu bermasa, timeline'dagi yöl yoziladi.
+- `--source <nom>=<yöl>`: manba videoning **foydalanuvçi kompyuteridagi** yöli (ixtiyoriy). Yöl topilmasa, skript AE'da videoni tanlaş oynasini oçadi.
 - Windows yöllarida `/` işlatiladi (`D:/Video/x.mp4`).
 - Skript yolğiz fayl: içida ma'lumot (`var D = {...}`) va `runtime.jsx` bor.
 

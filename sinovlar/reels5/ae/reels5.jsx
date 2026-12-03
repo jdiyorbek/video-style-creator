@@ -10079,7 +10079,12 @@ function build(comp, layers, ctx) {
     var items = {};
     for (var name in D.sources) {
         var f = new File(D.sources[name]);
-        if (!f.exists) { alert("Manba topilmadi: " + D.sources[name] + "\nD.sources dagi yölni tuzating."); return; }
+        if (!f.exists) {
+            // Path is from another computer: ask the user to pick the file.
+            var base = String(D.sources[name]).replace(/^.*[\/\\]/, "");
+            f = File.openDialog("Manba videoni tanlang: " + base);
+            if (!f) { alert("Manba video tanlanmadi: " + base); app.endUndoGroup(); return; }
+        }
         items[name] = proj.importFile(new ImportOptions(f));
         items[name].parentFolder = folder;
     }
