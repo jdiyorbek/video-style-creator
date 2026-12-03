@@ -51,7 +51,7 @@ Qoidalar:
 
 ## 7-qadam. Tekşiruv
 - Har 2–3 soniyadan kadr olib kontakt varaq qil: matn, raqam, beyj, ötişlar, CTA.
-- Tekşir: matn öqiladimi (kontrast), yuzni yopmaydimi, xavfsiz zonadami, çetlar simmetrikmi, imlo tög'rimi, ovoz va matn sinxronmi.
+- Tekşir: matn öqiladimi (kontrast), yuzni yopmaydimi, xavfsiz zonadami, çetlar simmetrikmi, imlo töğrimi, ovoz va matn sinxronmi.
 - Xato bölsa, config'ni tuzatib qayta render qil.
 
 ## 8-qadam. Topşiriş
