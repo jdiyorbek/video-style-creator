@@ -143,8 +143,9 @@ def number_layers(ev):
     nf = R.font(cn['size'], cn['weight'])
     _, ink_top, _, ink_bot = nf.getbbox(R.fmt_num(counts[-1]['to']) + suffix, anchor='ls')  # px from baseline
     fxl = [{'match': 'ADBE Slider Control', 'name': 'Count', 'p': {'1': K(*keys, e=eases)}},
-           {'match': 'ADBE Ramp', 'p': {'1': [0, ink_top], '2': rgb(cn['gradient'][0]),
-                                        '3': [0, ink_bot], '4': rgb(cn['gradient'][1])}},
+           # text layer: effect points are on a comp-sized surface centred on the layer origin (+W/2, +H/2)
+           {'match': 'ADBE Ramp', 'p': {'1': [R.W / 2, R.H / 2 + ink_top], '2': rgb(cn['gradient'][0]),
+                                        '3': [R.W / 2, R.H / 2 + ink_bot], '4': rgb(cn['gradient'][1])}},
            {'match': 'ADBE Set Matte3', 'p': {'layer_self': 1}},
            gblur(K((first['t'], blur_ae(en['blur'])), (first['t'] + first['dur'], 0), (end, 0), (end2, blur_ae(ex['blur'])))),
            drop_shadow(max(rd.get('shadow', 0), cn['glow_shadow']['strength']))]
@@ -186,6 +187,18 @@ def ink_anchor(txt, f, justify='center'):
 def text_w(txt, f):
     return f.getlength(txt)
 
+def grad_rect(name, size, radius, fill_ref, grad, pos, Wc, Hc, inset):
+    """Fill gradient as render.rounded (render.grad_colors: lighter top -> darker bottom).
+    A stroke-less rect (inset by the stroke) with Ramp + Set Matte on itself, above the flat rect.
+    Shape layer: effect points are on a comp-sized surface centred on the layer origin."""
+    top, bot = R.grad_colors(R.C(fill_ref), grad)
+    col = lambda v: [round(x / 255, 4) for x in v]
+    w, h = size[0] - 2 * inset, size[1] - 2 * inset
+    return {'type': 'rect', 'name': name + ' gradient', 'size': [w, h], 'radius': max(0, radius - inset), 'color': col(top),
+            'pos': pos, 'fx': [{'match': 'ADBE Ramp', 'p': {'1': [Wc / 2, Hc / 2 - h / 2], '2': col(top),
+                                                             '3': [Wc / 2, Hc / 2 + h / 2], '4': col(bot)}},
+                               {'match': 'ADBE Set Matte3', 'p': {'layer_self': 1}}]}
+
 def badge_precomp(ev):
     cb = R.comp('badge'); tl, lb = cb['tile'], cb['label']
     fill = rgb(cb['fill']); bc = R.C(cb['border']['color'])
@@ -202,7 +215,9 @@ def badge_precomp(ev):
     lx = ox + tw - lb['overlap']
     layers = [
         {'type': 'rect', 'name': 'pill', 'size': [pw, lb['height']], 'radius': lb['radius'], 'color': fill, 'stroke': stroke, 'pos': [lx + pw / 2, py]},
+        grad_rect('pill', [pw, lb['height']], lb['radius'], cb['fill'], cb['gradient_strength'], [lx + pw / 2, py], Wc, Hc, cb['border']['width'] / 2),
         {'type': 'rect', 'name': 'tile', 'size': [tw, tl['size']], 'radius': tl['radius'], 'color': fill, 'stroke': stroke, 'pos': [ox + tw / 2, py]},
+        grad_rect('tile', [tw, tl['size']], tl['radius'], cb['fill'], cb['gradient_strength'], [ox + tw / 2, py], Wc, Hc, cb['border']['width'] / 2),
         {'type': 'text', 'name': 'num', 'text': num, 'font': ps(tl['num_weight']), 'size': nsize, 'color': rgb('text'), 'justify': 'center',
          'anchor': ink_anchor(num, nf), 'pos': [ox + tw / 2, py]},
         {'type': 'text', 'name': 'label', 'text': label, 'font': ps(lb['weight']), 'size': lb['size'], 'color': rgb('text'), 'justify': 'left',
@@ -221,6 +236,7 @@ def pill_precomp(ev):
     Wc, Hc = int(pw + 40), int(ph + 40)
     layers = [
         {'type': 'rect', 'name': 'pill', 'size': [pw, ph], 'radius': cp['radius'], 'color': fill, 'stroke': stroke, 'pos': [Wc / 2, Hc / 2]},
+        grad_rect('pill', [pw, ph], cp['radius'], cp['fill'], cp['gradient_strength'], [Wc / 2, Hc / 2], Wc, Hc, cp['border']['width'] / 2),
         {'type': 'text', 'name': 'label', 'text': label, 'font': ps(tx['weight']), 'size': tx['size'], 'color': rgb('text'), 'justify': 'center',
          'anchor': ink_anchor(label, f), 'pos': [Wc / 2, Hc / 2]},
     ]

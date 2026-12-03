@@ -126,12 +126,18 @@ def text_shadow(layer, im, pos):
     s = CUR.get('shadow', 0)
     if s: paste(layer, shadow_of(im, ST['readability']['shadow']['radius'], s), (pos[0], pos[1] + ST['readability']['shadow']['offset_y']))
 
+def grad_colors(fill, grad):
+    f = np.array(fill[:3], float)
+    return list(f + (255 - f) * grad / 2), list(f * (1 - grad / 2))
+
 def rounded(size, radius, fill, border, grad):
     w, h = size
     m = Image.new('L', (w, h), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), radius, fill=255)
     col = np.zeros((h, w, 3), float) + np.array(fill[:3], float)
-    if grad:
-        col = col * ((1 + grad / 2) - grad * np.linspace(0, 1, h)[:, None, None])
+    if grad:   # top: fill mixed grad/2 toward white, bottom: fill darkened by grad/2 (a red channel at 255 cannot go brighter)
+        top, bot = grad_colors(fill, grad)
+        k = np.linspace(0, 1, h)[:, None, None]
+        col = np.broadcast_to(np.array(top, float) * (1 - k) + np.array(bot, float) * k, (h, w, 3))
     im = Image.fromarray(np.dstack([np.clip(col, 0, 255), np.array(m)]).astype(np.uint8))
     if border and border['width']:
         ImageDraw.Draw(im).rounded_rectangle((1, 1, w - 2, h - 2), radius, outline=C(border['color']), width=border['width'])

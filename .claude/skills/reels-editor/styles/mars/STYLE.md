@@ -93,7 +93,7 @@ Körinişi: Bold ≈200 px, B1 gradient + qirra + soya, markazda. Format: mingli
 - **Qayta sanaş** (masalan 500 → 6,000): eski izoh fade bilan ketadi, raqam 0.5–0.6 s sanaydi (scale özgarmaydi, motion blur bilan), keyin yangi izoh.
 
 ### C6. Beyj [ölçangan]
-Körinişi: çapda kvadrat raqam bloki (168×168, radius 34, ExtraBold 118, oq), öngda pill (balandligi 116, radius 26, SemiBold Italic 64), ikkalasi `#F04014`, oq ramka va soya. Kenglik ≈65%.
+Körinişi: çapda kvadrat raqam bloki (168×168, radius 34, ExtraBold 118, oq), öngda pill (balandligi 116, radius 26, SemiBold Italic 64), ikkalasi `#F04014` asosida yengil vertikal gradient (tepasi biroz oçroq, pasti biroz töqroq, `gradient_strength` 0.22; bir xil tekis rang emas) [foydalanuvçi, 2026-12-03], oq ramka va soya. Kenglik ≈65%.
 
 | Kiriş | Masofa | Davomiyligi | Velocity | Töxtaşi | Effekt | Turğan holat | Ketiş | Ovoz |
 |---|---|---|---|---|---|---|---|---|

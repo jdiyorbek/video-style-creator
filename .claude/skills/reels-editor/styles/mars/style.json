@@ -108,7 +108,7 @@
     "badge": {
       "standard": "C6",
       "fill": "primary",
-      "gradient_strength": 0.12,
+      "gradient_strength": 0.22,
       "border": { "color": "border", "width": 3 },
       "tile": { "size": 168, "radius": 34, "num_size": 118, "num_size_long": 92, "num_weight": "ExtraBold" },
       "label": { "size": 64, "weight": "SemiBold", "italic_shear": 0.2, "height": 116, "radius": 26, "pad_left": 70, "pad_right": 40, "overlap": 40 },
@@ -132,7 +132,7 @@
     "pill": {
       "standard": "C7",
       "fill": "primary",
-      "gradient_strength": 0.12,
+      "gradient_strength": 0.22,
       "border": { "color": "border", "width": 3 },
       "text": { "size": 78, "weight": "Bold" },
       "height_mul": 1.5,

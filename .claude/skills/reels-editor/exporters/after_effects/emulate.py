@@ -167,7 +167,11 @@ def fx_apply(img, fx, t, ctx):
         a = blur(a, soft / 2.0) * op
         return over(premul(np.ones((H, W, 3), np.float32) * np.float32(col), a), img)
     if m == 'ADBE Ramp':
-        p1, c1, p2, c2 = apply_M(ctx['M'], g(1)), np.float32(g(2)), apply_M(ctx['M'], g(3)), np.float32(g(4))
+        # AE: on text and shape layers effect points live on a comp-sized surface whose centre is the
+        # layer origin (0, 0), so surface point p is layer point p - (compW/2, compH/2).
+        so = ctx.get('surface', (0, 0))
+        q1 = [g(1)[0] - so[0], g(1)[1] - so[1]]; q3 = [g(3)[0] - so[0], g(3)[1] - so[1]]
+        p1, c1, p2, c2 = apply_M(ctx['M'], q1), np.float32(g(2)), apply_M(ctx['M'], q3), np.float32(g(4))
         d = np.float32([p2[0] - p1[0], p2[1] - p1[1]]); L2 = max(float(d @ d), 1e-6)
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
         k = np.clip(((xx - p1[0]) * d[0] + (yy - p1[1]) * d[1]) / L2, 0, 1)[..., None]
@@ -412,7 +416,7 @@ class Comp:
             ys, xs = np.nonzero(src_alpha > 0.01)
             bounds = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1) if len(xs) else None
             for fx in s.get('fx', []):
-                img = fx_apply(img, fx, t, {'M': Mlayer, 'src_alpha': src_alpha, 'bounds': bounds})
+                img = fx_apply(img, fx, t, {'M': Mlayer, 'src_alpha': src_alpha, 'bounds': bounds, 'surface': (W / 2, H / 2)})
         return img * op
 
 
