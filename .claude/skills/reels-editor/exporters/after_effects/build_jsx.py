@@ -299,8 +299,8 @@ def footage_layers(src_sizes):
     out.append({'type': 'adjust', 'name': 'grade', 'in_t': 0, 'out_t': total,
                 'fx': [{'match': 'ADBE Brightness & Contrast 2', 'p': {'1': round(g['brightness'] * 100, 2), '2': round((g['contrast'] - 1) * 100, 2)}},
                        {'match': 'ADBE Vibrance', 'p': {'2': round((g['saturation'] - 1) * 100, 2)}},
-                       {'match': 'ADBE Unsharp Mask2', 'p': {'1': round(g['sharpen'] * 100), '2': 2}}]})
-    WARN.append('Rang korreksiyasi (grade) taxminiy: Brightness & Contrast + Vibrance + Unsharp Mask.')
+                       {'match': 'ADBE Sharpen', 'p': {'1': round(g['sharpen'] * 20)}}]})
+    WARN.append('Rang korreksiyasi (grade) taxminiy: Brightness & Contrast + Vibrance + Sharpen.')
     return out, total
 
 

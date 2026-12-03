@@ -28,7 +28,7 @@ python3 build_jsx.py ../../../../../sinovlar/<nom>/timeline.json ../../../../../
 - Ötişlar: oq solid / adjustment layer, HOLD keyframe'lar, Mosaic, Linear Wipe.
 
 ## Taxminiy joylar (Python render'dan farqi)
-- Rang korreksiyasi: Brightness & Contrast + Vibrance + Unsharp Mask (aynan emas).
+- Rang korreksiyasi: Brightness & Contrast + Vibrance + Sharpen (aynan emas).
 - Raqamning oç qirrasi (rim) yöq.
 - Typewriter rangi harf böyiça keskin almaşadi (Python'da silliq).
 - Blur kuçi ≈ ×2 koeffitsiyent bilan ötkazilgan.

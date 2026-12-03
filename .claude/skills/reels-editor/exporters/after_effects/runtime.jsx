@@ -2,6 +2,8 @@
 // ExtendScript (ES3): no let/const, no arrow functions, no JSON object.
 // Effect parameters are addressed by index (language-independent), effects by match name.
 
+var RUN_WARN = [];
+
 function clamp(x, a, b) { return x < a ? a : (x > b ? b : x); }
 function isArr(v) { return v instanceof Array; }
 function dist(a, b) {
@@ -60,8 +62,14 @@ function applyEffects(layer, list) {
         if (list[i].name) fx.name = list[i].name;
         var p = list[i].p || {};
         for (var key in p) {
-            if (key === "layer_self") { fx.property(parseInt(p[key], 10)).setValue(layer.index); continue; }
-            setProp(fx.property(parseInt(key, 10)), p[key]);
+            var pr = fx.property(parseInt(key, 10));
+            try {
+                if (key === "layer_self") pr.setValue(layer.index);
+                else setProp(pr, p[key]);
+            } catch (err) {
+                // Effect parameters differ between AE versions: skip this one, keep building.
+                RUN_WARN.push(layer.name + " / " + fx.name + " / " + (pr ? pr.name : "#" + key) + ": " + err.message);
+            }
         }
     }
 }
@@ -147,14 +155,19 @@ function build(comp, layers, ctx) {
             build(pc, s.layers, ctx);
             l = comp.layers.add(pc);
         }
+        if (!l) continue;
         if (s.name) l.name = s.name;
         if (s.in_t !== undefined) l.inPoint = s.in_t;
         if (s.out_t !== undefined) l.outPoint = s.out_t;
-        if (s.mask) maskRect(l, s.mask);
-        applyTransform(l, s);
-        applyEffects(l, s.fx);
-        if (s.motion_blur) l.motionBlur = true;
-        if (s.expr_opacity) tr(l, "ADBE Opacity").expression = s.expr_opacity;
+        try {
+            if (s.mask) maskRect(l, s.mask);
+            applyTransform(l, s);
+            applyEffects(l, s.fx);
+            if (s.motion_blur) l.motionBlur = true;
+            if (s.expr_opacity) tr(l, "ADBE Opacity").expression = s.expr_opacity;
+        } catch (err) {
+            RUN_WARN.push(l.name + ": " + err.message + " (line " + err.line + ")");
+        }
     }
 }
 
@@ -180,5 +193,6 @@ function build(comp, layers, ctx) {
     build(comp, D.layers, { items: items, folder: folder });
     comp.openInViewer();
     app.endUndoGroup();
-    if (D.warnings.length) alert("Eslatma:\n- " + D.warnings.join("\n- "));
+    var w = D.warnings.concat(RUN_WARN);
+    if (w.length) alert("Eslatma:\n- " + w.join("\n- "));
 })();
