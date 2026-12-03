@@ -35,6 +35,7 @@ reels-editor/
     stylelib.py             # stil/timeline yuklaş, tekşiriş, brend slot'lari, easing
     python/render.py        # mp4 render (ffmpeg + PIL)
     python/preview.py       # tanlangan soniyalardan kontakt varaq
+    python/detect.py        # yuz va qöllarni topadi -> objects.json
     after_effects/          # build_jsx.py + runtime.jsx + README.md
 ```
 Videolar rejasi repo ildizida: `sinovlar/<video>/timeline.json`, `transcript.json`, `ae/`.
@@ -128,8 +129,9 @@ Instagram interfeysi kadrning çetlarini yopadi. Manbalarda raqamlar har xil, ş
 
 ### 2.4. Kim gapiryapti va asosiy obyekt qayerda
 - Har odamning yuz joyini top. Gapirayotganini oğiz atrofidagi kadrlar farqidan aniqla, vaqt oraliqlarini yoz.
-- Har kesişda asosiy obyekt (yuz, qöllar, mahsulot) qaysi sohada turganini aniqla (bounding box, px@1080). Kontakt varaqdan körib, kerak bölsa yuz yoki obyekt aniqlaş modeli bilan.
-- Har matn va grafika elementi uçun joyni şu böş sohalardan tanla (1.5).
+- Yuz va qöllarni model topadi: `python3 python/detect.py <timeline.json>` (MediaPipe, sekundiga 5 kadr, crop qilingan kadrda). Natija `objects.json`, timeline'da `"objects": "objects.json"`. Mahsulot kabi boşqa obyektlarni `shots[].protect` ga qölda yoz.
+- Crop'ni özgartirsang, `detect.py` ni qayta yurgiz (qutilar crop qilingan kadrda ölçanadi).
+- Umumiy kadrda yozuvga böş joy qolmasa (qöllar butun pastni egallaydi), odamni pastroq crop qil (`fy`), şunda boşining tepasida joy oçiladi.
 
 ### 2.5. Ssenariy
 Hook, Body va CTA ga böl. Har kalit ibora uçun H-jadvaldan vaziyatni top va qaysi komponent çiqişini belgila.
@@ -151,6 +153,11 @@ Hammasi `exporters/` dan işga tuşadi:
 - mp4: `python3 python/render.py <timeline.json> <out.mp4>`
 - After Effects: `python3 after_effects/build_jsx.py <timeline.json> <out.jsx> --source main=<foydalanuvçi kompyuteridagi yöl>` (batafsil: `after_effects/README.md`).
 - Timeline va stil yuklanganda JSON Schema bilan tekşiriladi (`jsonschema` örnatilgan bölsa).
+- **Qoidalar kodda majburiy** (`render.py`: `enforce_rules`, `place_by_shot`). Ikkala eksportçi ham yuklaşda şularni qöllaydi va `[qoida]` qatorlarini çiqaradi:
+  - 1.2 + 1.3: qator xavfsiz zonaga sığmasa, şrifti kiçraytiriladi (markazda, çap = öng); element xavfsiz zonadan çiqsa, içkariga suriladi;
+  - 1.5: har kadr (shot) uçun bitta zona tanlanadi: `stil` (stildagi joy), `past` yoki `tepa`. Qaysi birida yuz va qöllar eng kam yopilsa, kadrdagi barça yozuvlar şu yerda turadi (sakramaydi). Yuzni yopiş qöldan 10 barobar yomon hisoblanadi;
+  - 1.4: subtitr oxirgi sözdan keyin kamida 1 s turadi, agar keyingi yozuv boşlanmasa;
+  - `XATO` qatori: qoida buzilib qoldi (masalan, kadrda böş zona yöq). Uni crop yoki timeline bilan tuzat, foydalanuvçiga ayt.
 - Yangi stil yoki yangi komponent kerak bölsa: avval `style.json` va sxemaga qöş, keyin har eksportçiga. Bir eksportçida bor, boşqasida yöq narsa qilinmaydi.
 
 ### 2.8. Tekşiruv

@@ -79,7 +79,7 @@ def subtitle_layers(ev):
                     'opacity': K((ev['t0'], 0), (ev['t0'] + 0.2, a), (ev['end'], a), (ev['end'] + ex['duration'], 0))})
     for it in items:
         f = it['f']; asc = f.getmetrics()[0]
-        weight = cs['line1']['weight'] if f.size == cs['line1']['size'] else cs['line2']['weight']
+        weight = it['weight']
         x, base_y, t0 = it['x'], it['y'] + asc, it['t']
         end, end2 = ev['end'], ev['end'] + ex['duration']
         L = {'type': 'text', 'name': it['w'], 'text': it['w'], 'font': ps(weight), 'size': f.size, 'color': rgb(cs['color']),
@@ -328,6 +328,7 @@ def footage_layers(src_sizes):
 
 def main(timeline_path, out_path, overrides):
     R.setup(timeline_path)
+    WARN.extend('Qoida: ' + r for r in R.RULES if r.startswith(('XATO', 'ESLATMA')))
     sources = {k: SL.source_path(R.TL, k) for k in R.TL['sources']}
     sizes = {k: R.probe_size(p) if os.path.exists(p) else (R.W, R.H) for k, p in sources.items()}
     sources.update(overrides)

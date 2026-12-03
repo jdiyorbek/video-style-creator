@@ -5,7 +5,7 @@
 Every visual value comes from the style (style.json); every time and position
 comes from the timeline (timeline.json). Nothing style-specific is hard-coded here.
 """
-import math, os, subprocess, sys
+import json, math, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -122,17 +122,32 @@ def shear(im, k):
 
 # ---------- components ----------
 
+def safe_box():
+    """Reels Editor 1.2 + 1.3: area inside the safe zones, same margin left and right."""
+    sf = ST['layout']['safe']
+    return sf['side'], sf['top'], W - sf['side'], H - sf['bottom']
+
+def line_font(words, spec):
+    """Line font at the style size, shrunk (never grown) so the line fits between the side safe zones."""
+    f = font(spec['size'], spec['weight'])
+    x0, _, x1, _ = safe_box()
+    txt = ' '.join(w for w, _ in words)
+    l, _, r, _ = f.getbbox(txt)
+    if r - l > x1 - x0:
+        f = font(int(spec['size'] * (x1 - x0) / (r - l)), spec['weight'])
+    return f
+
 def layout_lines(l1, l2, cy):
     cs = comp('subtitle'); out = []
     for words, spec, ln in ((l1, cs['line1'], 1), (l2, cs['line2'], 2)):
         if not words: continue
-        f = font(spec['size'], spec['weight'])
         words = [(SL.glyphs(ST, w), t) for w, t in words]
+        f = line_font(words, spec)
         sp = f.getlength(' ')
         widths = [f.getlength(w) for w, _ in words]
         x = W / 2 - (sum(widths) + sp * (len(words) - 1)) / 2
         for (w, t), ww in zip(words, widths):
-            out.append(dict(w=w, t=t, f=f, x=x, y=cy + spec['dy'], ww=ww))
+            out.append(dict(w=w, t=t, f=f, weight=spec['weight'], line=ln, x=x, y=cy + spec['dy'], ww=ww))
             x += ww + sp
     return out
 
@@ -387,11 +402,150 @@ def probe_size(path):
                         '-of', 'csv=p=0', path], capture_output=True, text=True).stdout.strip().split(',')
     return int(o[0]), int(o[1])
 
-def setup(timeline_path):
+# ---------- Reels Editor rules, enforced in code (SKILL.md 1.2, 1.3, 1.4, 1.5) ----------
+
+def _alpha_box(im, x, y, thr=128):
+    b = im.getchannel('A').point(lambda v: 255 if v >= thr else 0).getbbox()
+    return (x + b[0], y + b[1], x + b[2], y + b[3]) if b else None
+
+def _union(boxes):
+    boxes = [b for b in boxes if b]
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)) if boxes else None
+
+def _words_box(items):
+    out = []
+    for it in items:
+        l, t, r, b = it['f'].getbbox(it['w'])
+        out.append((it['x'] + l, it['y'] + t, it['x'] + r, it['y'] + b))
+    return _union(out)
+
+def event_box(ev):
+    """Ink box of an event in its resting state, canvas px."""
+    if ev['type'] == 'subtitle':
+        return _words_box(layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy']))
+    if ev['type'] == 'number':
+        cn = comp('number')
+        im = number_img(fmt_num(max(c['to'] for c in ev['counts'])) + SL.glyphs(ST, ev.get('suffix', '')))
+        boxes = [_alpha_box(im, W / 2 - im.width / 2, ev['cy'] - im.height / 2)]
+        for cap in ev.get('captions', []):
+            boxes.append(_words_box(layout_lines([], cap['words'], ev['cy'] + cn['caption']['dy'] - comp('subtitle')['line2']['dy'])))
+        return _union(boxes)
+    im = badge_img(ev['num'], ev['label']) if ev['type'] == 'badge' else pill_img(ev['label'])
+    cx = ev.get('cx', W / 2)
+    return _alpha_box(im, cx - im.width / 2, ev['cy'] - im.height / 2)
+
+RULES = []   # what enforce_rules changed or found, printed by every exporter
+READ_HOLD = 1.0   # SKILL.md 1.4: subtitle stays at least this long after its last word starts
+
+def TL_duration():
+    return sum(c['out'] - c['in'] for c in TL['clips'])
+
+OBJ_GAP = 16          # px kept between text and a protected object
+FACE_WEIGHT = 10      # covering a face is worse than covering a hand
+
+def objects_during(t0, t1):
+    """Protected boxes per moment: objects.json samples (detect.py) + static shot.protect."""
+    out = []
+    cuts = [sh['t'] for sh in TL['shots']]
+    for smp in OBJECTS:
+        # frames right at a cut are under the transition and the sample can belong to either shot
+        if any(abs(smp['t'] - c) < 0.15 for c in cuts): continue
+        if t0 - 0.1 <= smp['t'] <= t1:
+            out.append(smp['objects'] + shot_at(smp['t']).get('protect', []))
+    if not out:
+        out = [shot_at(t0).get('protect', [])]
+    return out
+
+def overlap_cost(ev, b, dy):
+    """(weighted cost, share of moments hit, object names) for the element box b moved by dy."""
+    moments = objects_during(ev['t0'], ev['end'] + comp('subtitle')['exit']['duration'])
+    cost, hits, names = 0, 0, set()
+    for objs in moments:
+        hit = 0
+        for o in objs:
+            p = o['box']
+            if b[0] < p[2] + OBJ_GAP and p[0] - OBJ_GAP < b[2] and b[1] + dy < p[3] + OBJ_GAP and p[1] - OBJ_GAP < b[3] + dy:
+                hit = max(hit, FACE_WEIGHT if o.get('name') == 'yuz' else 1); names.add(o.get('name', 'obyekt'))
+        cost += hit; hits += hit > 0
+    return cost, (100 * hits) // max(1, len(moments)), ', '.join(sorted(names))
+
+ZONES = ('stil', 'past', 'tepa')   # every element of one shot sits in the same zone (no jumping)
+
+def zone_dy(zone, b, y0, y1):
+    if zone == 'past': return y1 - b[3]
+    if zone == 'tepa': return y0 - b[1]
+    return max(y0 - b[1], min(y1 - b[3], 0))      # style position, clamped into the safe zone
+
+def enforce_rules():
+    """Safe zones and symmetric margins cannot be broken: lines are shrunk to fit (layout_lines),
+    elements are moved inside the safe area. Reading time and covered objects are reported."""
+    RULES.clear()
+    x0, y0, x1, y1 = safe_box()
+    evs = sorted(TL['events'], key=lambda e: e['t0'])
+    for i, ev in enumerate(evs):
+        name = '%s %.2fs' % (ev['type'], ev['t0'])
+        b = event_box(ev)
+        if not b: continue
+        if ev['type'] in ('badge', 'pill') and 'cx' in ev:      # symmetric: centred unless the style says otherwise
+            if b[0] < x0: ev['cx'] += x0 - b[0]
+            elif b[2] > x1: ev['cx'] -= b[2] - x1
+            b = event_box(ev)
+        if b[2] - b[0] > x1 - x0 + 1:
+            RULES.append('XATO %s: kengligi %d px, xavfsiz zona %d px' % (name, b[2] - b[0], x1 - x0))
+        if b[3] - b[1] > y1 - y0:
+            RULES.append('XATO %s: balandligi xavfsiz zonaga sığmaydi' % name)
+        ev['_box'] = b
+        if ev['type'] == 'subtitle':
+            for it in layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy']):
+                spec = comp('subtitle')['line%d' % it['line']]
+                if it['f'].size < spec['size']:
+                    RULES.append('%s: "%s" qatori sığişi uçun şrift %d -> %d px' % (name, it['w'], spec['size'], it['f'].size)); break
+            # 1.4: hold READ_HOLD s after the last word, but never overlap the next text (one block at a time)
+            last = max(t for w, t in ev.get('line1', []) + ev.get('line2', []))
+            nxt = evs[i + 1]['t0'] - comp('subtitle')['exit']['duration'] if i + 1 < len(evs) else TL_duration()
+            want = last + READ_HOLD
+            if ev['end'] < want and nxt > ev['end'] + 0.01:
+                new = round(min(want, nxt), 3)
+                RULES.append('%s: öqiş uçun oxiri %.2f -> %.2f s' % (name, ev['end'], new)); ev['end'] = new
+            if ev['end'] - last < READ_HOLD - 0.01:
+                RULES.append('ESLATMA %s: oxirgi söz %.2f s turadi, keyingi yozuv boşlanadi (qoida %.1f s)' % (name, ev['end'] - last, READ_HOLD))
+
+
+OBJECTS = []
+
+def place_by_shot():
+    """1.2 + 1.5: per shot choose the zone where its elements cover faces/hands least."""
+    x0, y0, x1, y1 = safe_box()
+    groups = {}
+    for ev in TL['events']:
+        if '_box' in ev: groups.setdefault(id(shot_at(ev['t0'])), []).append(ev)
+    for evs in groups.values():
+        def total(z): return sum(overlap_cost(ev, ev['_box'], zone_dy(z, ev['_box'], y0, y1))[0] for ev in evs)
+        zone = min(ZONES, key=lambda z: (total(z), ZONES.index(z)))
+        for ev in evs:
+            b = ev.pop('_box'); dy = zone_dy(zone, b, y0, y1)
+            name = '%s %.2fs' % (ev['type'], ev['t0'])
+            if abs(dy) >= 1:
+                ev['cy'] += dy
+                RULES.append('%s: zona "%s", %+d px (cy %d)' % (name, zone, dy, ev['cy']))
+            c, pct, names = overlap_cost(ev, b, dy)
+            if pct:
+                RULES.append('XATO %s: %s ni %d%% vaqt yopadi (bu kadrda böş zona yöq: kadrni boşqaça crop qiliş kerak)' % (name, names, pct))
+
+def setup(timeline_path, rules=True):
     global ST, TL, W, H, FPS
     ST, TL = SL.load(timeline_path)
     W, H, FPS = TL['canvas']['width'], TL['canvas']['height'], TL['canvas']['fps']
-    _fonts.clear(); _scrims.clear()
+    _fonts.clear(); _scrims.clear(); OBJECTS.clear()
+    op = TL.get('objects')
+    if op:
+        op = op if os.path.isabs(op) else os.path.join(TL['_dir'], op)
+        if os.path.exists(op): OBJECTS.extend(json.load(open(op, encoding='utf-8'))['samples'])
+        else: print('[qoida] objects fayli yöq:', op, '(detect.py bilan yasang)')
+    if rules:
+        enforce_rules()
+        place_by_shot()
+        for r in RULES: print('[qoida]', r)
 
 def decode_filter(src_name):
     vf = grade_filter()

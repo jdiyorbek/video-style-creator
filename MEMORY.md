@@ -25,6 +25,7 @@ Oxirgi yangilaniş: 2026-12-03
 - Stillar: **mars** (qoralama, standart böyiça qayta yozildi, sinov kutilmoqda). Eski tahlil: arxiv/mars/SKILL.md.
 
 ## Muhim qarorlar
+- 2026-12-03: Reels Editor qoidalari (xavfsiz zona, simmetriya, öqiş vaqti, yuz/qölni yopmaslik) endi kodda majburiy, faqat matnda emas. Yuz va qöllarni detect.py (MediaPipe) topadi. Sabab: Reels 5 da 20 yozuvdan 11 tasi xavfsiz zonani buzgan edi.
 - 2026-12-03: Hammasi yagona tizimga birlaşdi: stil ham, montaj ham aniq JSON faylda, har dastur (Python, After Effects, keyin Premiere) uçun eksportçi şu fayldan bir xil natija yasaydi. AE skripti haqiqiy AE'da hali sinalmagan.
 - 2026-12-03: Sinov videolari 1080p, 5 Mbps qilib yuboriladi (katta fayl yuklab oliş qiyin).
 - 2026-12-03: Yangi umumiy montaj qoidalari (buzilmaydi): subtitr öqib ulgurişga yetarli turadi (öqiş vaqti, gap tugagaç yana 1–2 s); asosiy obyekt (yuz, mahsulot) heç qaçon yopilmaydi, yozuv uning tepasi, pasti yoki yonida.
