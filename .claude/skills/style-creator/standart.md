@@ -46,6 +46,8 @@ Har komponent (C-bandlar) uçun quyidagi 9 parametr yoziladi. Variantlar röyxat
 
 Bir neçta element birga çiqsa: **stagger** (orasidagi keçikiş, s) va tartibi yoziladi.
 
+**Blur, soya, glow çeti (buzilmaydi):** blur, motion blur, soya yoki glow heç qaçon to'rtburçak bölib kesilmaydi. Söz yoki element "qandaydir qutiga solingandek" körinmasligi kerak: yumşoq çet hamma tomonga erkin tarqaladi va fonda asta yöqoladi. Bu har stilda, har komponentda (subtitr, raqam, beyj, plaşka, logo) kirişda ham, ketişda ham amal qiladi. Effekt kuçi (blur radius, soya radius) style.json da aniq raqam bilan yoziladi, şunda Reels Editor kodi unga yetarli böş joy qoldiradi va tekşiradi.
+
 ---
 
 ## A. Umumiy
@@ -147,6 +149,9 @@ Reels Editor gapda nima uçrasa, şu jadvaldan qaraydi. Har qatorni töldir.
 ## J. Qilma
 
 Kamida 5 band: bu stilda nima hech qaçon qilinmaydi.
+
+Har stilda doim bor (standart özi talab qiladi):
+- Blur, soya yoki glow çeti to'rtburçak bölib kesilmaydi, element qutiga solingandek körinmaydi.
 
 ## K. Aniq bölmaganlar
 

@@ -89,6 +89,7 @@ MEMORY.md ga bir qator, commit va push. Foydalanuvçiga stilning 3–4 asosiy be
 
 ## Sifat tekşiruvi
 - [ ] Standartning A–K bandlari töliq (böş band yöq).
+- [ ] Sinov renderda blur, soya va glow çeti kesilmagan: kiriş va ketiş paytidagi kadrlarni kattalaştirib kör, to'rtburçak çegara körinmasin.
 - [ ] Limitlar buzilmagan.
 - [ ] Har harakatlanuvçi komponentda 9 parametr bor.
 - [ ] H-jadvalning har qatori töldirilgan.

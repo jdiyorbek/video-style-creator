@@ -93,6 +93,7 @@ Instagram interfeysi kadrning çetlarini yopadi. Manbalarda raqamlar har xil, ş
 - Element söz aytilgan kadrda yoki 2–3 kadr oldinroq çiqadi.
 - Matn yuzni, oğizni va mikrofonni yopmaydi.
 - Matn har kadrda öqilişi kerak. Öqilmasa, stilning B7 yeçimi işlatiladi.
+- **Blur va soya çeti kesilmaydi (buzilmaydi):** söz kirişda yoki çiqişda blur bölganda, soya yoki glow bölganda, uning yumşoq çeti heç qaçon to'rtburçak bölib kesilmaydi, söz qutiga solingandek körinmaydi. Kod buni tekşiradi (`check_edges`): har element eng kuçli blur bilan çizilib, rasm çeti şaffofligi ölçanadi.
 
 ### 1.5. Asosiy obyektni yopmaslik (buzilmaydi)
 - Har kadrda **asosiy obyekt** aniqlanadi: gapiruvçining yuzi va qölları, reklama qilinayotgan mahsulot (masalan, naushnik, telefon, kiyim), ekrandagi muhim narsa.
@@ -179,6 +180,7 @@ Hammasi `exporters/` dan işga tuşadi:
 ### 2.8. Tekşiruv
 Har 2–3 soniyadan kadr olib kontakt varaq qil. Tekşir:
 - matn öqiladimi, öqib ulgurişga yetarli turadimi;
+- blur, soya va glow çeti kesilmaganmi (kiriş va ketiş kadrlarini kattalaştirib kör);
 - yuz, qöl yoki mahsulotni yopmaydimi;
 - xavfsiz zonada va çetlar simmetrikmi;
 - imlo töğrimi;

@@ -36,14 +36,35 @@ def font(size, weight):
 
 # ---------- primitives ----------
 
-def text_img(txt, f, color=None, pad=30):
+def edge():
+    """Transparent margin around every element image. A blur or shadow spreads ~3x its radius;
+    the margin must hold all of it, otherwise the soft edge is cut into a visible box."""
+    if 'edge' not in _fonts:
+        cs, cn, cb, cp = comp('subtitle'), comp('number'), comp('badge'), comp('pill')
+        r = max(cs['enter']['blur_words']['blur'] + cs['exit']['blur'], cs['exit']['blur'], cn['enter']['blur'] + cn['exit']['blur'],
+                ST['readability']['shadow']['radius'], cn['glow_shadow']['radius'], cb['shadow']['radius'], cp['shadow']['radius'])
+        _fonts['edge'] = int(math.ceil(3 * r)) + 4
+    return _fonts['edge']
+
+def soft_shadow(canvas, im, radius, strength, pos):
+    """Shadow of im composited at pos, computed on a grown copy so it is never cut."""
+    m = int(math.ceil(3 * radius)) + 2
+    g = Image.new('RGBA', (im.width + 2 * m, im.height + 2 * m), (0, 0, 0, 0)); g.alpha_composite(im, (m, m))
+    sh = shadow_of(g, radius, strength)
+    big = Image.new('RGBA', canvas.size, (0, 0, 0, 0))
+    big.paste(sh, (pos[0] - m, pos[1] - m))
+    canvas.alpha_composite(big)
+
+def text_img(txt, f, color=None, pad=None):
     color = color or C('text')
+    pad = edge() if pad is None else pad
     l, t, r, b = f.getbbox(txt)
     im = Image.new('RGBA', (r - l + 2 * pad, b - t + 2 * pad), (0, 0, 0, 0))
     ImageDraw.Draw(im).text((pad - l, pad - t), txt, font=f, fill=color)
     return im, (l - pad, t - pad)
 
-def chars_img(txt, f, colors, pad=30):
+def chars_img(txt, f, colors, pad=None):
+    pad = edge() if pad is None else pad
     l, t, r, b = f.getbbox(txt)
     im = Image.new('RGBA', (r - l + 2 * pad, b - t + 2 * pad), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -191,7 +212,7 @@ def draw_subtitle(layer, ev, t):
 def number_img(txt):
     cn = comp('number')
     f = font(cn['size'], cn['weight'])
-    mask_im, off = text_img(txt, f, (255, 255, 255, 255), pad=24)
+    mask_im, off = text_img(txt, f, (255, 255, 255, 255))
     a = np.array(mask_im.getchannel('A'), float) / 255.0
     h, w = a.shape
     ys = np.nonzero(a.max(1) > 0.1)[0]
@@ -255,7 +276,7 @@ def badge_img(num, label):
     nim, _ = text_img(num, font(tl['num_size'] if len(num) < 3 else tl['num_size_long'], tl['num_weight']), pad=0)
     tw = max(tl['size'], nim.width + 56)
     tile = rounded((tw, tl['size']), tl['radius'], fill, cb['border'], cb['gradient_strength'])
-    tile.alpha_composite(shadow_of(nim, 6, 0.35), ((tw - nim.width) // 2, (tl['size'] - nim.height) // 2 + 3))
+    soft_shadow(tile, nim, 6, 0.35, ((tw - nim.width) // 2, (tl['size'] - nim.height) // 2 + 3))
     tile.alpha_composite(nim, ((tw - nim.width) // 2, (tl['size'] - nim.height) // 2))
     lim, _ = text_img(SL.glyphs(ST, label), font(lb['size'], lb['weight']), pad=0)
     lim = shear(lim, lb['italic_shear'])
@@ -263,10 +284,11 @@ def badge_img(num, label):
     pill = rounded((pw, lb['height']), lb['radius'], fill, cb['border'], cb['gradient_strength'])
     pill.alpha_composite(lim, (lb['pad_left'], (lb['height'] - lim.height) // 2 - 4))
     sh = cb['shadow']
-    out = Image.new('RGBA', (tw - lb['overlap'] + pw + 20, tl['size'] + 30), (0, 0, 0, 0))
+    m = edge()
+    out = Image.new('RGBA', (tw - lb['overlap'] + pw + 2 * m, tl['size'] + 2 * m), (0, 0, 0, 0))
     body = Image.new('RGBA', out.size, (0, 0, 0, 0))
-    body.alpha_composite(pill, (tw - lb['overlap'], (tl['size'] - lb['height']) // 2))
-    body.alpha_composite(tile, (0, 0))
+    body.alpha_composite(pill, (m + tw - lb['overlap'], m + (tl['size'] - lb['height']) // 2))
+    body.alpha_composite(tile, (m, m))
     out.alpha_composite(shadow_of(body, sh['radius'], sh['strength']), (0, sh['offset_y'])); out.alpha_composite(body)
     return out
 
@@ -275,11 +297,12 @@ def pill_img(label):
     lim, _ = text_img(SL.glyphs(ST, label), font(tx['size'], tx['weight']), pad=0)
     ph = int(tx['size'] * cp['height_mul']); pw = lim.width + 2 * cp['pad_x']
     p = rounded((pw, ph), cp['radius'], C(cp['fill']), cp['border'], cp['gradient_strength'])
-    p.alpha_composite(shadow_of(lim, 4, 0.3), ((pw - lim.width) // 2, (ph - lim.height) // 2 + 2))
+    soft_shadow(p, lim, 4, 0.3, ((pw - lim.width) // 2, (ph - lim.height) // 2 + 2))
     p.alpha_composite(lim, ((pw - lim.width) // 2, (ph - lim.height) // 2 - 2))
     sh = cp['shadow']
-    out = Image.new('RGBA', (pw + 30, ph + 30), (0, 0, 0, 0))
-    out.alpha_composite(shadow_of(p, sh['radius'], sh['strength']), (15, 15 + sh['offset_y'])); out.alpha_composite(p, (15, 15))
+    m = edge()
+    out = Image.new('RGBA', (pw + 2 * m, ph + 2 * m), (0, 0, 0, 0))
+    out.alpha_composite(shadow_of(p, sh['radius'], sh['strength']), (m, m + sh['offset_y'])); out.alpha_composite(p, (m, m))
     return out
 
 def draw_flyer(layer, ev, t):
@@ -476,10 +499,29 @@ def zone_dy(zone, b, y0, y1):
     if zone == 'tepa': return y0 - b[1]
     return max(y0 - b[1], min(y1 - b[3], 0))      # style position, clamped into the safe zone
 
+def check_edges():
+    """Style Creator J / Reels Editor 1.4: no blur, shadow or glow may be cut into a box.
+    Renders each element at its strongest blur and checks that the image border stays transparent."""
+    cs, cn = comp('subtitle'), comp('number')
+    f1 = font(cs['line1']['size'], cs['line1']['weight'])
+    worst = cs['enter']['blur_words']['blur'] + cs['exit']['blur']
+    tests = {
+        'subtitr blur': fx(text_img('Bank', f1)[0], 1, worst),
+        'subtitr soyasi': shadow_of(text_img('Bank', f1)[0], ST['readability']['shadow']['radius'], 1),
+        'raqam blur': fx(number_img('200'), 1, cn['enter']['blur'] + cn['exit']['blur']),
+        'beyj': badge_img('1', 'Bank'), 'plaşka': pill_img('Bank'),
+    }
+    for name, im in tests.items():
+        a = np.array(im.getchannel('A'))
+        border = max(a[0].max(), a[-1].max(), a[:, 0].max(), a[:, -1].max())
+        if border > 3:
+            RULES.append('XATO %s: blur/soya rasm çetida kesiladi (to\'rtburçak körinadi), çet alfa %d' % (name, border))
+
 def enforce_rules():
     """Safe zones and symmetric margins cannot be broken: lines are shrunk to fit (layout_lines),
     elements are moved inside the safe area. Reading time and covered objects are reported."""
     RULES.clear()
+    check_edges()
     x0, y0, x1, y1 = safe_box()
     evs = sorted(TL['events'], key=lambda e: e['t0'])
     for i, ev in enumerate(evs):

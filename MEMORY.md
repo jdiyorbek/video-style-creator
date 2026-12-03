@@ -25,6 +25,7 @@ Oxirgi yangilaniş: 2026-12-03
 - Stillar: **mars** (qoralama, standart böyiça qayta yozildi, sinov kutilmoqda). Eski tahlil: arxiv/mars/SKILL.md.
 
 ## Muhim qarorlar
+- 2026-12-03: Yangi qoida (buzilmaydi): blur, soya, glow çeti heç qaçon to'rtburçak bölib kesilmaydi (söz qutiga solingandek körinmaydi). Style Creator standartida va Reels Editor 1.4 da, kodda check_edges tekşiradi. Sabab: Reels 5 da "Bank" sözining blur'i qutidek kesilgan edi.
 - 2026-12-03: Yangi qoida (buzilmaydi): har videoda montajdan oldin tekşiruv qilinadi: qoidalarni qayta öqiş, xavfsiz zona, asosiy obyekt, yozuv joyi, öqiş vaqti. Reels Editor SKILL.md, 0-bölim.
 - 2026-12-03: Reels Editor qoidalari (xavfsiz zona, simmetriya, öqiş vaqti, yuz/qölni yopmaslik) endi kodda majburiy, faqat matnda emas. Yuz va qöllarni detect.py (MediaPipe) topadi. Sabab: Reels 5 da 20 yozuvdan 11 tasi xavfsiz zonani buzgan edi.
 - 2026-12-03: Hammasi yagona tizimga birlaşdi: stil ham, montaj ham aniq JSON faylda, har dastur (Python, After Effects, keyin Premiere) uçun eksportçi şu fayldan bir xil natija yasaydi. AE skripti haqiqiy AE'da hali sinalmagan.
