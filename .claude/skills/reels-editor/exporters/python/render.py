@@ -421,12 +421,34 @@ def apply_transition(frame, tr, t):
             if i < s['post_pixel_frames']: f = pix(f)
             f = f * (1 - k * a) + tint * k * a
             f = f + (255 - f) * (a ** 2) * s['post_white']
+    elif tr['type'] == 'diag':
+        e_lead, e_tail = diag_edges(TR['diag'], d)
+        p = diag_proj()
+        m = ((p < e_lead) & (p >= e_tail))[..., None]          # sharp edges, no blur
+        f = np.where(m, np.array(C(TR['diag']['color'])[:3], float), f)
     return np.clip(f, 0, 255).astype(np.uint8)
+
+def diag_edges(s, d):
+    """Diagonal cut (user, 2026-12-03): a solid band comes in from the bottom-right corner at 45 degrees,
+    covers the frame at the cut, and leaves through the top-left, uncovering the new shot. Returns the
+    leading and trailing edge as 0..1 along the bottom-right -> top-left diagonal, for frame offset d."""
+    pre, hold, post = s['pre_frames'], s['hold_frames'], s['post_frames']
+    if d < -pre: return 0.0, 0.0
+    if d < 0: return ((d + pre + 1) / (pre + 1)) ** s['ease_in_power'], 0.0
+    if d < hold: return 1.01, 0.0
+    if d < hold + post:
+        k = (d - hold + 1) / (post + 1)
+        return 1.01, 1 - (1 - k) ** s['ease_out_power']
+    return 1.01, 1.01
+
+def diag_proj():
+    yy, xx = np.mgrid[0:H, 0:W].astype(float)
+    return ((W - 1 - xx) + (H - 1 - yy)) / (W + H - 2)
 
 def transition_window(tr, t):
     TR = ST['transitions']; s = TR[tr['type']]
     d = (t - tr['t']) * TR['ref_fps']
-    post = len(s.get('post', s.get('post_white', [])))
+    post = s['post_frames'] if 'post_frames' in s else len(s.get('post', s.get('post_white', [])))
     return -s['pre_frames'] <= d < s['hold_frames'] + post
 
 # ---------- footage ----------

@@ -153,6 +153,15 @@
       "post_white": [0.55, 0.25, 0.08],
       "post_leak": 0.5
     },
+    "diag": {
+      "standard": "D diagonal kesib ötiş [foydalanuvçi qarori, 2026-12-03]",
+      "color": "primary",
+      "pre_frames": 6,
+      "hold_frames": 1,
+      "post_frames": 6,
+      "ease_in_power": 2.2,
+      "ease_out_power": 2.2
+    },
     "pixel": {
       "standard": "D piksel çaqnaş",
       "block": 54,

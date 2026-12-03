@@ -302,6 +302,17 @@ def transition_layers(tr):
         out.append({'type': 'solid', 'name': 'pixel tint', 'color': [1, 1, 1], 'in_t': tint[0][0], 'out_t': endk + 0.01, 'opacity': hold(tint),
                     'fx': [{'match': 'ADBE Ramp', 'p': {'1': [R.W / 2, 0], '2': rgb('pixel_tint_top'), '3': [R.W / 2, R.H], '4': rgb('pixel_tint_bottom')}}]})
         out.append({'type': 'solid', 'name': 'pixel white', 'color': white, 'in_t': wht[0][0], 'out_t': endk + 0.01, 'opacity': hold(wht)})
+    elif tr['type'] == 'diag':
+        # Two Linear Wipes on one solid, feather 0 (sharp): 135 deg hides the part ahead of the leading edge
+        # (from the top-left), 315 deg hides the part behind the trailing edge (from the bottom-right).
+        lead, tail = [], []
+        for d in range(-s['pre_frames'] - 1, s['hold_frames'] + s['post_frames'] + 1):
+            e1, e2 = R.diag_edges(s, d)
+            lead.append((ft(d), round(100 * (1 - min(e1, 1)), 3))); tail.append((ft(d), round(100 * min(e2, 1), 3)))
+        hold = lambda arr: K(*arr, e=['hold'] * (len(arr) - 1))
+        out.append({'type': 'solid', 'name': 'diagonal cut', 'color': rgb(s['color']), 'in_t': lead[1][0], 'out_t': lead[-1][0],
+                    'fx': [{'match': 'ADBE Linear Wipe', 'p': {'1': hold(lead), '2': 135, '3': 0}},
+                           {'match': 'ADBE Linear Wipe', 'p': {'1': hold(tail), '2': 315, '3': 0}}]})
     else:
         WARN.append(f"Ötiş turi AE eksportçisida yöq: {tr['type']}")
     return out
