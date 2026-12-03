@@ -1,0 +1,851 @@
+[
+ {
+  "s": 0.0,
+  "e": 4.48,
+  "text": " Bizi bankki xisab kitabimiz tapishirovamizi bank nimar aqamilagi qaraydi?",
+  "words": [
+   [
+    " Bizi",
+    0.0,
+    0.24
+   ],
+   [
+    " bankki",
+    0.24,
+    0.94
+   ],
+   [
+    " xisab",
+    0.94,
+    1.3
+   ],
+   [
+    " kitabimiz",
+    1.3,
+    1.72
+   ],
+   [
+    " tapishirovamizi",
+    1.72,
+    2.44
+   ],
+   [
+    " bank",
+    2.44,
+    2.9
+   ],
+   [
+    " nimar",
+    2.9,
+    3.48
+   ],
+   [
+    " aqamilagi",
+    3.48,
+    3.98
+   ],
+   [
+    " qaraydi?",
+    3.98,
+    4.48
+   ]
+  ]
+ },
+ {
+  "s": 4.62,
+  "e": 7.58,
+  "text": " Cidayim yaxsh sabal, hazır masarilam biznis longiya tavshi rekyallar kop,",
+  "words": [
+   [
+    " Cidayim",
+    4.62,
+    5.0
+   ],
+   [
+    " yaxsh",
+    5.0,
+    5.14
+   ],
+   [
+    " sabal,",
+    5.14,
+    5.42
+   ],
+   [
+    " hazır",
+    5.46,
+    5.7
+   ],
+   [
+    " masarilam",
+    5.7,
+    6.08
+   ],
+   [
+    " biznis",
+    6.08,
+    6.34
+   ],
+   [
+    " longiya",
+    6.34,
+    6.76
+   ],
+   [
+    " tavshi",
+    6.76,
+    6.98
+   ],
+   [
+    " rekyallar",
+    6.98,
+    7.42
+   ],
+   [
+    " kop,",
+    7.42,
+    7.58
+   ]
+  ]
+ },
+ {
+  "s": 7.7,
+  "e": 11.8,
+  "text": " bulardi xisab atlarin tayla, taksilarin tayla, shuprasista tayla veramiz.",
+  "words": [
+   [
+    " bulardi",
+    7.7,
+    7.96
+   ],
+   [
+    " xisab",
+    7.96,
+    8.74
+   ],
+   [
+    " atlarin",
+    8.74,
+    9.08
+   ],
+   [
+    " tayla,",
+    9.08,
+    9.4
+   ],
+   [
+    " taksilarin",
+    9.52,
+    10.02
+   ],
+   [
+    " tayla,",
+    10.02,
+    10.4
+   ],
+   [
+    " shuprasista",
+    10.42,
+    11.02
+   ],
+   [
+    " tayla",
+    11.02,
+    11.4
+   ],
+   [
+    " veramiz.",
+    11.4,
+    11.8
+   ]
+  ]
+ },
+ {
+  "s": 11.9,
+  "e": 14.2,
+  "text": " Lekin en kub etibar beriladiyan nansilar.",
+  "words": [
+   [
+    " Lekin",
+    11.9,
+    12.4
+   ],
+   [
+    " en",
+    12.4,
+    12.52
+   ],
+   [
+    " kub",
+    12.52,
+    12.9
+   ],
+   [
+    " etibar",
+    12.9,
+    13.44
+   ],
+   [
+    " beriladiyan",
+    13.44,
+    13.86
+   ],
+   [
+    " nansilar.",
+    13.86,
+    14.2
+   ]
+  ]
+ },
+ {
+  "s": 14.36,
+  "e": 17.42,
+  "text": " Birinchidan, kub xalatlarda chukyan pulda xashla varishadi.",
+  "words": [
+   [
+    " Birinchidan,",
+    14.36,
+    14.82
+   ],
+   [
+    " kub",
+    14.94,
+    15.24
+   ],
+   [
+    " xalatlarda",
+    15.24,
+    15.7
+   ],
+   [
+    " chukyan",
+    15.7,
+    16.48
+   ],
+   [
+    " pulda",
+    16.48,
+    16.74
+   ],
+   [
+    " xashla",
+    16.74,
+    17.02
+   ],
+   [
+    " varishadi.",
+    17.02,
+    17.42
+   ]
+  ]
+ },
+ {
+  "s": 17.54,
+  "e": 19.9,
+  "text": " Bankda doymir, aprazilyonun su mu turishkiriya.",
+  "words": [
+   [
+    " Bankda",
+    17.54,
+    18.0
+   ],
+   [
+    " doymir,",
+    18.0,
+    18.62
+   ],
+   [
+    " aprazilyonun",
+    18.64,
+    19.1
+   ],
+   [
+    " su",
+    19.1,
+    19.22
+   ],
+   [
+    " mu",
+    19.22,
+    19.36
+   ],
+   [
+    " turishkiriya.",
+    19.36,
+    19.9
+   ]
+  ]
+ },
+ {
+  "s": 19.9,
+  "e": 24.14,
+  "text": " Chunki bilasilar, sezonilarda bir pul chuyadi, bir chushmidi, xarkhal vaziyatlar bolishimukin.",
+  "words": [
+   [
+    " Chunki",
+    19.9,
+    20.22
+   ],
+   [
+    " bilasilar,",
+    20.22,
+    20.64
+   ],
+   [
+    " sezonilarda",
+    20.66,
+    21.38
+   ],
+   [
+    " bir",
+    21.38,
+    21.54
+   ],
+   [
+    " pul",
+    21.54,
+    21.7
+   ],
+   [
+    " chuyadi,",
+    21.7,
+    22.06
+   ],
+   [
+    " bir",
+    22.08,
+    22.22
+   ],
+   [
+    " chushmidi,",
+    22.22,
+    22.58
+   ],
+   [
+    " xarkhal",
+    22.72,
+    23.06
+   ],
+   [
+    " vaziyatlar",
+    23.06,
+    23.54
+   ],
+   [
+    " bolishimukin.",
+    23.54,
+    24.14
+   ]
+  ]
+ },
+ {
+  "s": 24.14,
+  "e": 29.1,
+  "text": " Va u shanisla korsat veri shiglar kerek, har ayda aqrida yakshi gina bankda pul qaliyak yaligina.",
+  "words": [
+   [
+    " Va",
+    24.14,
+    24.4
+   ],
+   [
+    " u",
+    24.4,
+    24.68
+   ],
+   [
+    " shanisla",
+    24.68,
+    25.16
+   ],
+   [
+    " korsat",
+    25.16,
+    25.52
+   ],
+   [
+    " veri",
+    25.52,
+    25.74
+   ],
+   [
+    " shiglar",
+    25.74,
+    25.94
+   ],
+   [
+    " kerek,",
+    25.94,
+    26.24
+   ],
+   [
+    " har",
+    26.28,
+    26.44
+   ],
+   [
+    " ayda",
+    26.44,
+    26.82
+   ],
+   [
+    " aqrida",
+    26.82,
+    27.22
+   ],
+   [
+    " yakshi",
+    27.22,
+    27.62
+   ],
+   [
+    " gina",
+    27.62,
+    27.86
+   ],
+   [
+    " bankda",
+    27.86,
+    28.2
+   ],
+   [
+    " pul",
+    28.2,
+    28.36
+   ],
+   [
+    " qaliyak",
+    28.36,
+    28.68
+   ],
+   [
+    " yaligina.",
+    28.68,
+    29.1
+   ]
+  ]
+ },
+ {
+  "s": 29.14,
+  "e": 31.68,
+  "text": " Islarda income yilar, yani qanchi fayda qaliyat.",
+  "words": [
+   [
+    " Islarda",
+    29.14,
+    29.5
+   ],
+   [
+    " income",
+    29.5,
+    29.94
+   ],
+   [
+    " yilar,",
+    29.94,
+    30.3
+   ],
+   [
+    " yani",
+    30.36,
+    30.64
+   ],
+   [
+    " qanchi",
+    30.64,
+    31.04
+   ],
+   [
+    " fayda",
+    31.04,
+    31.32
+   ],
+   [
+    " qaliyat.",
+    31.32,
+    31.68
+   ]
+  ]
+ },
+ {
+  "s": 31.74,
+  "e": 37.1,
+  "text": " Bu yil masalam soft fayda 200 milan chixtaylar, kingi ila gerdi 150 milan chixtaylar, uje red flag.",
+  "words": [
+   [
+    " Bu",
+    31.74,
+    31.88
+   ],
+   [
+    " yil",
+    31.88,
+    32.06
+   ],
+   [
+    " masalam",
+    32.06,
+    32.38
+   ],
+   [
+    " soft",
+    32.38,
+    32.9
+   ],
+   [
+    " fayda",
+    32.9,
+    33.22
+   ],
+   [
+    " 200",
+    33.22,
+    33.86
+   ],
+   [
+    " milan",
+    33.86,
+    34.26
+   ],
+   [
+    " chixtaylar,",
+    34.26,
+    34.6
+   ],
+   [
+    " kingi",
+    34.76,
+    35.08
+   ],
+   [
+    " ila",
+    35.08,
+    35.2
+   ],
+   [
+    " gerdi",
+    35.2,
+    35.42
+   ],
+   [
+    " 150",
+    35.42,
+    35.68
+   ],
+   [
+    " milan",
+    35.68,
+    36.06
+   ],
+   [
+    " chixtaylar,",
+    36.06,
+    36.48
+   ],
+   [
+    " uje",
+    36.54,
+    36.7
+   ],
+   [
+    " red",
+    36.7,
+    36.9
+   ],
+   [
+    " flag.",
+    36.9,
+    37.1
+   ]
+  ]
+ },
+ {
+  "s": 37.28,
+  "e": 39.16,
+  "text": " Namagi bu öz shtonligi qushi yabdi.",
+  "words": [
+   [
+    " Namagi",
+    37.28,
+    37.5
+   ],
+   [
+    " bu",
+    37.5,
+    37.72
+   ],
+   [
+    " öz",
+    37.72,
+    38.14
+   ],
+   [
+    " shtonligi",
+    38.14,
+    38.62
+   ],
+   [
+    " qushi",
+    38.62,
+    38.9
+   ],
+   [
+    " yabdi.",
+    38.9,
+    39.16
+   ]
+  ]
+ },
+ {
+  "s": 39.28,
+  "e": 41.9,
+  "text": " Yani ilaji barchi korsat shiglay kiri har yili öz yabdi.",
+  "words": [
+   [
+    " Yani",
+    39.28,
+    39.64
+   ],
+   [
+    " ilaji",
+    39.64,
+    39.94
+   ],
+   [
+    " barchi",
+    39.94,
+    40.18
+   ],
+   [
+    " korsat",
+    40.18,
+    40.48
+   ],
+   [
+    " shiglay",
+    40.48,
+    40.74
+   ],
+   [
+    " kiri",
+    40.74,
+    40.92
+   ],
+   [
+    " har",
+    40.92,
+    41.12
+   ],
+   [
+    " yili",
+    41.12,
+    41.38
+   ],
+   [
+    " öz",
+    41.38,
+    41.54
+   ],
+   [
+    " yabdi.",
+    41.54,
+    41.9
+   ]
+  ]
+ },
+ {
+  "s": 42.22,
+  "e": 43.98,
+  "text": " Uchunchinarisa bu credit score.",
+  "words": [
+   [
+    " Uchunchinarisa",
+    42.22,
+    42.78
+   ],
+   [
+    " bu",
+    42.78,
+    43.22
+   ],
+   [
+    " credit",
+    43.22,
+    43.68
+   ],
+   [
+    " score.",
+    43.68,
+    43.98
+   ]
+  ]
+ },
+ {
+  "s": 44.18,
+  "e": 48.24,
+  "text": " Qanchali credit score iz yaxshi busa, uchunchali yaxshi faiz bilan alish imkaniyiz baladi.",
+  "words": [
+   [
+    " Qanchali",
+    44.18,
+    44.5
+   ],
+   [
+    " credit",
+    44.5,
+    44.66
+   ],
+   [
+    " score",
+    44.66,
+    45.1
+   ],
+   [
+    " iz",
+    45.1,
+    45.2
+   ],
+   [
+    " yaxshi",
+    45.2,
+    45.56
+   ],
+   [
+    " busa,",
+    45.56,
+    45.92
+   ],
+   [
+    " uchunchali",
+    45.92,
+    46.52
+   ],
+   [
+    " yaxshi",
+    46.52,
+    46.86
+   ],
+   [
+    " faiz",
+    46.86,
+    47.1
+   ],
+   [
+    " bilan",
+    47.1,
+    47.28
+   ],
+   [
+    " alish",
+    47.28,
+    47.5
+   ],
+   [
+    " imkaniyiz",
+    47.5,
+    47.94
+   ],
+   [
+    " baladi.",
+    47.94,
+    48.24
+   ]
+  ]
+ },
+ {
+  "s": 48.36,
+  "e": 49.7,
+  "text": " Va ondan tashkari taxlariz.",
+  "words": [
+   [
+    " Va",
+    48.36,
+    48.6
+   ],
+   [
+    " ondan",
+    48.6,
+    48.8
+   ],
+   [
+    " tashkari",
+    48.8,
+    49.1
+   ],
+   [
+    " taxlariz.",
+    49.1,
+    49.7
+   ]
+  ]
+ },
+ {
+  "s": 49.7,
+  "e": 51.48,
+  "text": " taksilariz kanchali toru qilin gyan,",
+  "words": [
+   [
+    " taksilariz",
+    49.7,
+    50.34
+   ],
+   [
+    " kanchali",
+    50.34,
+    50.64
+   ],
+   [
+    " toru",
+    50.64,
+    50.92
+   ],
+   [
+    " qilin",
+    50.92,
+    51.24
+   ],
+   [
+    " gyan,",
+    51.24,
+    51.48
+   ]
+  ]
+ },
+ {
+  "s": 51.5,
+  "e": 53.7,
+  "text": " rakamlar kanchali toru yerlargi koyil gyan.",
+  "words": [
+   [
+    " rakamlar",
+    51.5,
+    52.04
+   ],
+   [
+    " kanchali",
+    52.04,
+    52.48
+   ],
+   [
+    " toru",
+    52.48,
+    52.78
+   ],
+   [
+    " yerlargi",
+    52.78,
+    53.12
+   ],
+   [
+    " koyil",
+    53.12,
+    53.46
+   ],
+   [
+    " gyan.",
+    53.46,
+    53.7
+   ]
+  ]
+ }
+]

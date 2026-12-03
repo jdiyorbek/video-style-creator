@@ -1,0 +1,1447 @@
+{
+ "text": " Manasim Sabdol, bu shol yukon, biza vektoroyay ekrasi simasini qurum oqtamzi, vektoroyay ishkarirasinin revajilantishnagi platformi. Hazur shun nitilik davridagi kaririboychi momolar yuzugi kilgan. Buladan biribu soxatallay, soxatallay gandansong isi, unga mos bozorgi qalipturun nimalar olganish girek diginin biluvali. Akin ishki joylashish, ishki tayorlanish, ishki kirbolgandansong isi, biti joyda qalib kitmasligi uchon road map girek goladi. Unna kampanyana geyese, uzgi mos ishchini topish kirek, va uzun ishchidani rovajzilantir ishkirek. Biz amxaga buzni yetimxini yaxaldi, midyozani iki qisimdi boylik B2C va B2B segmentari. Birin shimadi B2C-siz, siz xodim misiz, bitur uchi yogi talibi uzimisi mos edaptan boshlap, uz karirainizda rovaj antirasiz. Endi B2B-diyese, kampanyalar uzgi mos xodimi topaddi, testkladdi, va rovaj antiraddi. Va o xordi ishkirekmi? Vektoroyay. O, urganish kirakma, vek toraya. Hodam kirakma, vek toraya. Osish kirakma, vek toraya. Bis, boshadi!",
+ "segments": [
+  {
+   "id": 0,
+   "seek": 0,
+   "start": 0.0,
+   "end": 7.72,
+   "text": " Manasim Sabdol, bu shol yukon, biza vektoroyay ekrasi simasini qurum oqtamzi, vektoroyay ishkarirasinin revajilantishnagi platformi.",
+   "tokens": [
+    50365,
+    2458,
+    296,
+    332,
+    13915,
+    67,
+    401,
+    11,
+    758,
+    402,
+    401,
+    288,
+    2034,
+    266,
+    11,
+    7390,
+    64,
+    1241,
+    28359,
+    939,
+    320,
+    13359,
+    3906,
+    72,
+    1034,
+    296,
+    3812,
+    421,
+    6247,
+    277,
+    80,
+    37323,
+    3992,
+    11,
+    1241,
+    28359,
+    939,
+    320,
+    307,
+    71,
+    12303,
+    23342,
+    15916,
+    3698,
+    1805,
+    388,
+    394,
+    742,
+    77,
+    20291,
+    3663,
+    72,
+    13,
+    50755
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.5388864135742187,
+   "compression_ratio": 1.75,
+   "no_speech_prob": 0.2016640305519104,
+   "words": [
+    {
+     "word": " Manasim",
+     "start": 0.0,
+     "end": 0.68,
+     "probability": 0.5199448664983114
+    },
+    {
+     "word": " Sabdol,",
+     "start": 0.68,
+     "end": 1.08,
+     "probability": 0.5627837081750234
+    },
+    {
+     "word": " bu",
+     "start": 1.16,
+     "end": 1.3,
+     "probability": 0.7918012738227844
+    },
+    {
+     "word": " shol",
+     "start": 1.3,
+     "end": 1.52,
+     "probability": 0.48425059020519257
+    },
+    {
+     "word": " yukon,",
+     "start": 1.52,
+     "end": 1.76,
+     "probability": 0.5074901680151621
+    },
+    {
+     "word": " biza",
+     "start": 1.8,
+     "end": 2.04,
+     "probability": 0.5664010345935822
+    },
+    {
+     "word": " vektoroyay",
+     "start": 2.04,
+     "end": 2.74,
+     "probability": 0.41182222962379456
+    },
+    {
+     "word": " ekrasi",
+     "start": 2.74,
+     "end": 3.28,
+     "probability": 0.5854652921358744
+    },
+    {
+     "word": " simasini",
+     "start": 3.28,
+     "end": 3.58,
+     "probability": 0.5676009257634481
+    },
+    {
+     "word": " qurum",
+     "start": 3.58,
+     "end": 3.88,
+     "probability": 0.48510371148586273
+    },
+    {
+     "word": " oqtamzi,",
+     "start": 3.88,
+     "end": 4.22,
+     "probability": 0.7577635198831558
+    },
+    {
+     "word": " vektoroyay",
+     "start": 4.3,
+     "end": 5.1,
+     "probability": 0.9900748282670975
+    },
+    {
+     "word": " ishkarirasinin",
+     "start": 5.1,
+     "end": 6.06,
+     "probability": 0.5889670312404632
+    },
+    {
+     "word": " revajilantishnagi",
+     "start": 6.06,
+     "end": 6.96,
+     "probability": 0.4649154118129185
+    },
+    {
+     "word": " platformi.",
+     "start": 6.96,
+     "end": 7.72,
+     "probability": 0.8871838450431824
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "seek": 0,
+   "start": 7.78,
+   "end": 11.14,
+   "text": " Hazur shun nitilik davridagi kaririboychi momolar yuzugi kilgan.",
+   "tokens": [
+    50764,
+    15852,
+    374,
+    402,
+    409,
+    10900,
+    41470,
+    11753,
+    8558,
+    20291,
+    7917,
+    347,
+    897,
+    939,
+    8036,
+    1225,
+    15276,
+    288,
+    3334,
+    24780,
+    5128,
+    1275,
+    13,
+    50927
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.5388864135742187,
+   "compression_ratio": 1.75,
+   "no_speech_prob": 0.2016640305519104,
+   "words": [
+    {
+     "word": " Hazur",
+     "start": 7.78,
+     "end": 8.38,
+     "probability": 0.33840958774089813
+    },
+    {
+     "word": " shun",
+     "start": 8.38,
+     "end": 8.54,
+     "probability": 0.49837644398212433
+    },
+    {
+     "word": " nitilik",
+     "start": 8.54,
+     "end": 8.84,
+     "probability": 0.5391198024153709
+    },
+    {
+     "word": " davridagi",
+     "start": 8.84,
+     "end": 9.34,
+     "probability": 0.7282787263393402
+    },
+    {
+     "word": " kaririboychi",
+     "start": 9.34,
+     "end": 10.06,
+     "probability": 0.6259281218051911
+    },
+    {
+     "word": " momolar",
+     "start": 10.06,
+     "end": 10.46,
+     "probability": 0.3786308020353317
+    },
+    {
+     "word": " yuzugi",
+     "start": 10.46,
+     "end": 10.8,
+     "probability": 0.6183326045672098
+    },
+    {
+     "word": " kilgan.",
+     "start": 10.8,
+     "end": 11.14,
+     "probability": 0.7334646880626678
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "seek": 0,
+   "start": 11.22,
+   "end": 17.22,
+   "text": " Buladan biribu soxatallay, soxatallay gandansong isi, unga mos bozorgi qalipturun nimalar olganish girek diginin biluvali.",
+   "tokens": [
+    50931,
+    19825,
+    11338,
+    1904,
+    897,
+    84,
+    370,
+    87,
+    267,
+    336,
+    320,
+    11,
+    370,
+    87,
+    267,
+    336,
+    320,
+    290,
+    474,
+    599,
+    556,
+    307,
+    72,
+    11,
+    517,
+    3680,
+    13659,
+    748,
+    89,
+    4646,
+    72,
+    9505,
+    304,
+    647,
+    24906,
+    409,
+    297,
+    10650,
+    289,
+    2545,
+    1275,
+    742,
+    290,
+    621,
+    74,
+    2528,
+    15916,
+    8588,
+    84,
+    3337,
+    72,
+    13,
+    51231
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.5388864135742187,
+   "compression_ratio": 1.75,
+   "no_speech_prob": 0.2016640305519104,
+   "words": [
+    {
+     "word": " Buladan",
+     "start": 11.22,
+     "end": 11.48,
+     "probability": 0.7003235518932343
+    },
+    {
+     "word": " biribu",
+     "start": 11.48,
+     "end": 11.9,
+     "probability": 0.41129177312056225
+    },
+    {
+     "word": " soxatallay,",
+     "start": 11.9,
+     "end": 12.56,
+     "probability": 0.5602772533893585
+    },
+    {
+     "word": " soxatallay",
+     "start": 12.58,
+     "end": 13.16,
+     "probability": 0.9242058634757996
+    },
+    {
+     "word": " gandansong",
+     "start": 13.16,
+     "end": 13.58,
+     "probability": 0.470821775496006
+    },
+    {
+     "word": " isi,",
+     "start": 13.58,
+     "end": 13.9,
+     "probability": 0.4308506101369858
+    },
+    {
+     "word": " unga",
+     "start": 13.9,
+     "end": 14.34,
+     "probability": 0.5935510396957397
+    },
+    {
+     "word": " mos",
+     "start": 14.34,
+     "end": 14.6,
+     "probability": 0.40785321593284607
+    },
+    {
+     "word": " bozorgi",
+     "start": 14.6,
+     "end": 15.04,
+     "probability": 0.6791774779558182
+    },
+    {
+     "word": " qalipturun",
+     "start": 15.04,
+     "end": 15.44,
+     "probability": 0.4283395230770111
+    },
+    {
+     "word": " nimalar",
+     "start": 15.44,
+     "end": 15.84,
+     "probability": 0.48960167169570923
+    },
+    {
+     "word": " olganish",
+     "start": 15.84,
+     "end": 16.24,
+     "probability": 0.6661686599254608
+    },
+    {
+     "word": " girek",
+     "start": 16.24,
+     "end": 16.52,
+     "probability": 0.314562792579333
+    },
+    {
+     "word": " diginin",
+     "start": 16.52,
+     "end": 16.76,
+     "probability": 0.7368277907371521
+    },
+    {
+     "word": " biluvali.",
+     "start": 16.76,
+     "end": 17.22,
+     "probability": 0.4534223675727844
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "seek": 0,
+   "start": 17.42,
+   "end": 24.18,
+   "text": " Akin ishki joylashish, ishki tayorlanish, ishki kirbolgandansong isi, biti joyda qalib kitmasligi uchon road map girek goladi.",
+   "tokens": [
+    51248,
+    316,
+    5843,
+    307,
+    71,
+    2984,
+    361,
+    939,
+    75,
+    1299,
+    742,
+    11,
+    307,
+    71,
+    2984,
+    39224,
+    284,
+    8658,
+    742,
+    11,
+    307,
+    71,
+    2984,
+    33497,
+    17460,
+    70,
+    474,
+    599,
+    556,
+    307,
+    72,
+    11,
+    857,
+    72,
+    361,
+    939,
+    2675,
+    9505,
+    304,
+    897,
+    8260,
+    3799,
+    5073,
+    72,
+    344,
+    339,
+    266,
+    3060,
+    4471,
+    290,
+    621,
+    74,
+    9988,
+    5688,
+    13,
+    51579
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.5388864135742187,
+   "compression_ratio": 1.75,
+   "no_speech_prob": 0.2016640305519104,
+   "words": [
+    {
+     "word": " Akin",
+     "start": 17.42,
+     "end": 18.06,
+     "probability": 0.5296967402100563
+    },
+    {
+     "word": " ishki",
+     "start": 18.06,
+     "end": 18.38,
+     "probability": 0.7471270561218262
+    },
+    {
+     "word": " joylashish,",
+     "start": 18.38,
+     "end": 18.9,
+     "probability": 0.5364744544029236
+    },
+    {
+     "word": " ishki",
+     "start": 19.06,
+     "end": 19.72,
+     "probability": 0.9498072862625122
+    },
+    {
+     "word": " tayorlanish,",
+     "start": 19.72,
+     "end": 20.36,
+     "probability": 0.7548553347587585
+    },
+    {
+     "word": " ishki",
+     "start": 20.48,
+     "end": 20.72,
+     "probability": 0.9907582600911459
+    },
+    {
+     "word": " kirbolgandansong",
+     "start": 20.72,
+     "end": 21.48,
+     "probability": 0.78893514474233
+    },
+    {
+     "word": " isi,",
+     "start": 21.48,
+     "end": 21.78,
+     "probability": 0.9944584667682648
+    },
+    {
+     "word": " biti",
+     "start": 21.82,
+     "end": 22.16,
+     "probability": 0.7640989720821381
+    },
+    {
+     "word": " joyda",
+     "start": 22.16,
+     "end": 22.4,
+     "probability": 0.601445327202479
+    },
+    {
+     "word": " qalib",
+     "start": 22.4,
+     "end": 22.64,
+     "probability": 0.8412448366483053
+    },
+    {
+     "word": " kitmasligi",
+     "start": 22.64,
+     "end": 23.08,
+     "probability": 0.6075390130281448
+    },
+    {
+     "word": " uchon",
+     "start": 23.08,
+     "end": 23.3,
+     "probability": 0.5994257628917694
+    },
+    {
+     "word": " road",
+     "start": 23.3,
+     "end": 23.46,
+     "probability": 0.4467158913612366
+    },
+    {
+     "word": " map",
+     "start": 23.46,
+     "end": 23.62,
+     "probability": 0.8760672807693481
+    },
+    {
+     "word": " girek",
+     "start": 23.62,
+     "end": 23.92,
+     "probability": 0.9084022641181946
+    },
+    {
+     "word": " goladi.",
+     "start": 23.92,
+     "end": 24.18,
+     "probability": 0.5266236513853073
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "seek": 2418,
+   "start": 24.18,
+   "end": 29.64,
+   "text": " Unna kampanyana geyese, uzgi mos ishchini topish kirek, va uzun ishchidani rovajzilantir ishkirek.",
+   "tokens": [
+    50365,
+    1156,
+    629,
+    45369,
+    1325,
+    2095,
+    1519,
+    88,
+    1130,
+    11,
+    16851,
+    7834,
+    13659,
+    307,
+    71,
+    339,
+    3812,
+    1192,
+    742,
+    350,
+    621,
+    74,
+    11,
+    2773,
+    16851,
+    409,
+    307,
+    71,
+    339,
+    327,
+    3782,
+    744,
+    85,
+    1805,
+    8790,
+    394,
+    347,
+    307,
+    71,
+    74,
+    621,
+    74,
+    13,
+    50615
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.5930671881680465,
+   "compression_ratio": 1.6425855513307985,
+   "no_speech_prob": 0.6565264463424683,
+   "words": [
+    {
+     "word": " Unna",
+     "start": 24.18,
+     "end": 25.04,
+     "probability": 0.10065753757953644
+    },
+    {
+     "word": " kampanyana",
+     "start": 25.04,
+     "end": 25.66,
+     "probability": 0.5639708936214447
+    },
+    {
+     "word": " geyese,",
+     "start": 25.66,
+     "end": 26.04,
+     "probability": 0.5753224243720373
+    },
+    {
+     "word": " uzgi",
+     "start": 26.14,
+     "end": 26.56,
+     "probability": 0.5820335149765015
+    },
+    {
+     "word": " mos",
+     "start": 26.56,
+     "end": 26.72,
+     "probability": 0.4693217873573303
+    },
+    {
+     "word": " ishchini",
+     "start": 26.72,
+     "end": 27.18,
+     "probability": 0.5295983478426933
+    },
+    {
+     "word": " topish",
+     "start": 27.18,
+     "end": 27.48,
+     "probability": 0.6791538596153259
+    },
+    {
+     "word": " kirek,",
+     "start": 27.48,
+     "end": 27.78,
+     "probability": 0.5031187931696574
+    },
+    {
+     "word": " va",
+     "start": 27.78,
+     "end": 27.92,
+     "probability": 0.7622233033180237
+    },
+    {
+     "word": " uzun",
+     "start": 27.92,
+     "end": 28.24,
+     "probability": 0.7828579843044281
+    },
+    {
+     "word": " ishchidani",
+     "start": 28.24,
+     "end": 28.62,
+     "probability": 0.6839725732803345
+    },
+    {
+     "word": " rovajzilantir",
+     "start": 28.62,
+     "end": 29.2,
+     "probability": 0.4924560561776161
+    },
+    {
+     "word": " ishkirek.",
+     "start": 29.2,
+     "end": 29.64,
+     "probability": 0.7769071400165558
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "seek": 2418,
+   "start": 29.64,
+   "end": 34.18,
+   "text": " Biz amxaga buzni yetimxini yaxaldi, midyozani iki qisimdi boylik B2C va B2B segmentari.",
+   "tokens": [
+    50615,
+    16619,
+    669,
+    87,
+    9286,
+    758,
+    89,
+    3722,
+    1939,
+    332,
+    87,
+    3812,
+    2478,
+    87,
+    3976,
+    72,
+    11,
+    2062,
+    8308,
+    89,
+    3782,
+    20739,
+    9505,
+    271,
+    332,
+    4504,
+    748,
+    5088,
+    1035,
+    363,
+    17,
+    34,
+    2773,
+    363,
+    17,
+    33,
+    9469,
+    3504,
+    13,
+    50865
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.5930671881680465,
+   "compression_ratio": 1.6425855513307985,
+   "no_speech_prob": 0.6565264463424683,
+   "words": [
+    {
+     "word": " Biz",
+     "start": 29.64,
+     "end": 29.9,
+     "probability": 0.008644510060548782
+    },
+    {
+     "word": " amxaga",
+     "start": 29.9,
+     "end": 30.38,
+     "probability": 0.2877525935570399
+    },
+    {
+     "word": " buzni",
+     "start": 30.38,
+     "end": 30.64,
+     "probability": 0.34050173809130985
+    },
+    {
+     "word": " yetimxini",
+     "start": 30.64,
+     "end": 31.06,
+     "probability": 0.5277577228844166
+    },
+    {
+     "word": " yaxaldi,",
+     "start": 31.06,
+     "end": 31.44,
+     "probability": 0.5180015340447426
+    },
+    {
+     "word": " midyozani",
+     "start": 31.44,
+     "end": 31.9,
+     "probability": 0.32006532326340675
+    },
+    {
+     "word": " iki",
+     "start": 31.9,
+     "end": 32.16,
+     "probability": 0.33264216780662537
+    },
+    {
+     "word": " qisimdi",
+     "start": 32.16,
+     "end": 32.56,
+     "probability": 0.6503121852874756
+    },
+    {
+     "word": " boylik",
+     "start": 32.56,
+     "end": 32.88,
+     "probability": 0.6077814996242523
+    },
+    {
+     "word": " B2C",
+     "start": 32.88,
+     "end": 33.34,
+     "probability": 0.8029271066188812
+    },
+    {
+     "word": " va",
+     "start": 33.34,
+     "end": 33.48,
+     "probability": 0.8632498383522034
+    },
+    {
+     "word": " B2B",
+     "start": 33.48,
+     "end": 33.96,
+     "probability": 0.9891143441200256
+    },
+    {
+     "word": " segmentari.",
+     "start": 33.96,
+     "end": 34.3,
+     "probability": 0.6254411041736603
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "seek": 2418,
+   "start": 34.84,
+   "end": 40.64,
+   "text": " Birin shimadi B2C-siz, siz xodim misiz, bitur uchi yogi talibi uzimisi mos edaptan boshlap,",
+   "tokens": [
+    50865,
+    7145,
+    259,
+    402,
+    332,
+    5688,
+    363,
+    17,
+    34,
+    12,
+    82,
+    590,
+    11,
+    13723,
+    2031,
+    378,
+    332,
+    3346,
+    590,
+    11,
+    857,
+    374,
+    344,
+    8036,
+    16570,
+    72,
+    4023,
+    25515,
+    16851,
+    332,
+    8021,
+    13659,
+    1257,
+    2796,
+    282,
+    272,
+    3019,
+    75,
+    569,
+    11,
+    51165
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.5930671881680465,
+   "compression_ratio": 1.6425855513307985,
+   "no_speech_prob": 0.6565264463424683,
+   "words": [
+    {
+     "word": " Birin",
+     "start": 34.84,
+     "end": 35.04,
+     "probability": 0.43262504786252975
+    },
+    {
+     "word": " shimadi",
+     "start": 35.04,
+     "end": 35.32,
+     "probability": 0.42489757140477497
+    },
+    {
+     "word": " B2C",
+     "start": 35.32,
+     "end": 35.94,
+     "probability": 0.8821026285489401
+    },
+    {
+     "word": "-siz,",
+     "start": 35.94,
+     "end": 36.06,
+     "probability": 0.7516957918802897
+    },
+    {
+     "word": " siz",
+     "start": 36.06,
+     "end": 36.56,
+     "probability": 0.7477362155914307
+    },
+    {
+     "word": " xodim",
+     "start": 36.56,
+     "end": 36.88,
+     "probability": 0.54353466629982
+    },
+    {
+     "word": " misiz,",
+     "start": 36.88,
+     "end": 37.24,
+     "probability": 0.6971455812454224
+    },
+    {
+     "word": " bitur",
+     "start": 37.28,
+     "end": 37.62,
+     "probability": 0.5027794539928436
+    },
+    {
+     "word": " uchi",
+     "start": 37.62,
+     "end": 37.82,
+     "probability": 0.39261094480752945
+    },
+    {
+     "word": " yogi",
+     "start": 37.82,
+     "end": 38.1,
+     "probability": 0.6812079548835754
+    },
+    {
+     "word": " talibi",
+     "start": 38.1,
+     "end": 38.38,
+     "probability": 0.7107749581336975
+    },
+    {
+     "word": " uzimisi",
+     "start": 38.38,
+     "end": 39.02,
+     "probability": 0.5278608500957489
+    },
+    {
+     "word": " mos",
+     "start": 39.02,
+     "end": 39.24,
+     "probability": 0.6255452632904053
+    },
+    {
+     "word": " edaptan",
+     "start": 39.24,
+     "end": 39.84,
+     "probability": 0.7246730029582977
+    },
+    {
+     "word": " boshlap,",
+     "start": 39.84,
+     "end": 40.64,
+     "probability": 0.5203214623034
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "seek": 2418,
+   "start": 40.7,
+   "end": 42.76,
+   "text": " uz karirainizda rovaj antirasiz.",
+   "tokens": [
+    51165,
+    16851,
+    7917,
+    347,
+    491,
+    590,
+    2675,
+    744,
+    85,
+    1805,
+    2511,
+    23342,
+    590,
+    13,
+    51265
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.5930671881680465,
+   "compression_ratio": 1.6425855513307985,
+   "no_speech_prob": 0.6565264463424683,
+   "words": [
+    {
+     "word": " uz",
+     "start": 40.7,
+     "end": 40.9,
+     "probability": 0.7577398419380188
+    },
+    {
+     "word": " karirainizda",
+     "start": 40.9,
+     "end": 41.86,
+     "probability": 0.6487010300159455
+    },
+    {
+     "word": " rovaj",
+     "start": 41.86,
+     "end": 42.32,
+     "probability": 0.8553000489870707
+    },
+    {
+     "word": " antirasiz.",
+     "start": 42.32,
+     "end": 42.76,
+     "probability": 0.6421363651752472
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "seek": 2418,
+   "start": 42.9,
+   "end": 48.02,
+   "text": " Endi B2B-diyese, kampanyalar uzgi mos xodimi topaddi, testkladdi, va rovaj antiraddi.",
+   "tokens": [
+    51265,
+    6967,
+    72,
+    363,
+    17,
+    33,
+    12,
+    4504,
+    88,
+    1130,
+    11,
+    45369,
+    1325,
+    12031,
+    16851,
+    7834,
+    13659,
+    2031,
+    378,
+    10121,
+    1192,
+    345,
+    4504,
+    11,
+    1500,
+    7837,
+    345,
+    4504,
+    11,
+    2773,
+    744,
+    85,
+    1805,
+    2511,
+    347,
+    345,
+    4504,
+    13,
+    51565
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.5930671881680465,
+   "compression_ratio": 1.6425855513307985,
+   "no_speech_prob": 0.6565264463424683,
+   "words": [
+    {
+     "word": " Endi",
+     "start": 42.9,
+     "end": 43.4,
+     "probability": 0.7123385071754456
+    },
+    {
+     "word": " B2B",
+     "start": 43.4,
+     "end": 43.9,
+     "probability": 0.983789324760437
+    },
+    {
+     "word": "-diyese,",
+     "start": 43.9,
+     "end": 44.14,
+     "probability": 0.3438092954456806
+    },
+    {
+     "word": " kampanyalar",
+     "start": 44.28,
+     "end": 45.08,
+     "probability": 0.9301119049390157
+    },
+    {
+     "word": " uzgi",
+     "start": 45.08,
+     "end": 45.48,
+     "probability": 0.9790746867656708
+    },
+    {
+     "word": " mos",
+     "start": 45.48,
+     "end": 45.64,
+     "probability": 0.993137776851654
+    },
+    {
+     "word": " xodimi",
+     "start": 45.64,
+     "end": 45.94,
+     "probability": 0.9343389272689819
+    },
+    {
+     "word": " topaddi,",
+     "start": 45.94,
+     "end": 46.36,
+     "probability": 0.6046949923038483
+    },
+    {
+     "word": " testkladdi,",
+     "start": 46.42,
+     "end": 47.18,
+     "probability": 0.6857315748929977
+    },
+    {
+     "word": " va",
+     "start": 47.18,
+     "end": 47.32,
+     "probability": 0.7919754385948181
+    },
+    {
+     "word": " rovaj",
+     "start": 47.32,
+     "end": 47.66,
+     "probability": 0.9974249402681986
+    },
+    {
+     "word": " antiraddi.",
+     "start": 47.66,
+     "end": 48.02,
+     "probability": 0.9596066325902939
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "seek": 2418,
+   "start": 48.08,
+   "end": 51.04,
+   "text": " Va o xordi ishkirekmi? Vektoroyay.",
+   "tokens": [
+    51565,
+    16822,
+    277,
+    2031,
+    765,
+    72,
+    307,
+    71,
+    74,
+    621,
+    74,
+    3057,
+    30,
+    691,
+    8192,
+    284,
+    939,
+    320,
+    13,
+    51715
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.5930671881680465,
+   "compression_ratio": 1.6425855513307985,
+   "no_speech_prob": 0.6565264463424683,
+   "words": [
+    {
+     "word": " Va",
+     "start": 48.08,
+     "end": 48.54,
+     "probability": 0.6815928816795349
+    },
+    {
+     "word": " o",
+     "start": 48.54,
+     "end": 48.88,
+     "probability": 0.6854655742645264
+    },
+    {
+     "word": " xordi",
+     "start": 48.88,
+     "end": 49.22,
+     "probability": 0.5411869337161382
+    },
+    {
+     "word": " ishkirekmi?",
+     "start": 49.22,
+     "end": 50.04,
+     "probability": 0.7595894684394201
+    },
+    {
+     "word": " Vektoroyay.",
+     "start": 50.36,
+     "end": 51.04,
+     "probability": 0.6762257516384125
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "seek": 5104,
+   "start": 51.04,
+   "end": 53.22,
+   "text": " O, urganish kirakma, vek toraya.",
+   "tokens": [
+    50365,
+    422,
+    11,
+    4038,
+    1275,
+    742,
+    33497,
+    514,
+    1696,
+    11,
+    1241,
+    74,
+    281,
+    3458,
+    64,
+    13,
+    50465
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.6362082869918259,
+   "compression_ratio": 1.5384615384615385,
+   "no_speech_prob": 0.6120424270629883,
+   "words": [
+    {
+     "word": " O,",
+     "start": 51.04,
+     "end": 51.66,
+     "probability": 0.07232784479856491
+    },
+    {
+     "word": " urganish",
+     "start": 51.76,
+     "end": 52.22,
+     "probability": 0.3666128491361936
+    },
+    {
+     "word": " kirakma,",
+     "start": 52.22,
+     "end": 52.56,
+     "probability": 0.3803584078947703
+    },
+    {
+     "word": " vek",
+     "start": 52.64,
+     "end": 52.8,
+     "probability": 0.18951503932476044
+    },
+    {
+     "word": " toraya.",
+     "start": 52.8,
+     "end": 53.22,
+     "probability": 0.3808316191037496
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "seek": 5104,
+   "start": 53.24,
+   "end": 54.62,
+   "text": " Hodam kirakma, vek toraya.",
+   "tokens": [
+    50465,
+    45151,
+    335,
+    33497,
+    514,
+    1696,
+    11,
+    1241,
+    74,
+    281,
+    3458,
+    64,
+    13,
+    50565
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.6362082869918259,
+   "compression_ratio": 1.5384615384615385,
+   "no_speech_prob": 0.6120424270629883,
+   "words": [
+    {
+     "word": " Hodam",
+     "start": 53.24,
+     "end": 53.64,
+     "probability": 0.36846524104475975
+    },
+    {
+     "word": " kirakma,",
+     "start": 53.64,
+     "end": 53.94,
+     "probability": 0.9480772217114767
+    },
+    {
+     "word": " vek",
+     "start": 54.02,
+     "end": 54.28,
+     "probability": 0.9968582689762115
+    },
+    {
+     "word": " toraya.",
+     "start": 54.28,
+     "end": 54.62,
+     "probability": 0.9943529764811198
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "seek": 5104,
+   "start": 54.72,
+   "end": 56.2,
+   "text": " Osish kirakma, vek toraya.",
+   "tokens": [
+    50565,
+    8875,
+    742,
+    33497,
+    514,
+    1696,
+    11,
+    1241,
+    74,
+    281,
+    3458,
+    64,
+    13,
+    50665
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.6362082869918259,
+   "compression_ratio": 1.5384615384615385,
+   "no_speech_prob": 0.6120424270629883,
+   "words": [
+    {
+     "word": " Osish",
+     "start": 54.72,
+     "end": 55.14,
+     "probability": 0.3637174069881439
+    },
+    {
+     "word": " kirakma,",
+     "start": 55.14,
+     "end": 55.58,
+     "probability": 0.9714460968971252
+    },
+    {
+     "word": " vek",
+     "start": 55.62,
+     "end": 55.88,
+     "probability": 0.9987994134426117
+    },
+    {
+     "word": " toraya.",
+     "start": 55.88,
+     "end": 56.2,
+     "probability": 0.9984350403149923
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "seek": 5104,
+   "start": 56.34,
+   "end": 57.32,
+   "text": " Bis, boshadi!",
+   "tokens": [
+    50665,
+    25271,
+    11,
+    272,
+    3019,
+    5688,
+    0,
+    50765
+   ],
+   "temperature": 0.0,
+   "avg_logprob": -0.6362082869918259,
+   "compression_ratio": 1.5384615384615385,
+   "no_speech_prob": 0.6120424270629883,
+   "words": [
+    {
+     "word": " Bis,",
+     "start": 56.34,
+     "end": 56.52,
+     "probability": 0.24277222156524658
+    },
+    {
+     "word": " boshadi!",
+     "start": 56.66,
+     "end": 57.32,
+     "probability": 0.6843109329541525
+    }
+   ]
+  }
+ ],
+ "language": "uz"
+}

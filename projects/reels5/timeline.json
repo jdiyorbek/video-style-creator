@@ -1,0 +1,690 @@
+{
+ "format": "video-timeline/1",
+ "title": "Reels 5: bank hisobotga nimalarga qaraydi",
+ "style": "mars",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 25
+ },
+ "sources": {
+  "main": {
+   "path": "/mnt/user-data/uploads/c713c42e-39e5-48d3-afc5-4c3f765b524d/Reels 5.mp4",
+   "hflip": false
+  }
+ },
+ "clips": [
+  {
+   "source": "main",
+   "in": 0.0,
+   "out": 53.84
+  }
+ ],
+ "audio": {
+  "source": "main",
+  "in": 0.0
+ },
+ "shots": [
+  {
+   "t": 0.0,
+   "label": "M"
+  },
+  {
+   "t": 4.76,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 12.04,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 16.16,
+   "label": "W",
+   "crop": {
+    "mode": "crop",
+    "zoom": 1.15,
+    "cx": 640,
+    "fy": 918
+   },
+   "readability": {
+    "shadow": 0.45
+   }
+  },
+  {
+   "t": 19.96,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 24.36,
+   "label": "W",
+   "crop": {
+    "mode": "crop",
+    "zoom": 1.15,
+    "cx": 640,
+    "fy": 918
+   },
+   "readability": {
+    "shadow": 0.45
+   }
+  },
+  {
+   "t": 29.2,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 31.76,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 32.68,
+   "label": "W",
+   "crop": {
+    "mode": "crop",
+    "zoom": 1.15,
+    "cx": 640,
+    "fy": 918
+   },
+   "readability": {
+    "shadow": 0.45
+   }
+  },
+  {
+   "t": 37.24,
+   "label": "W",
+   "crop": {
+    "mode": "crop",
+    "zoom": 1.3,
+    "cx": 640,
+    "fy": 921
+   },
+   "readability": {
+    "shadow": 0.45
+   }
+  },
+  {
+   "t": 42.08,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 44.2,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 48.52,
+   "label": "W",
+   "crop": {
+    "mode": "crop",
+    "zoom": 1.15,
+    "cx": 640,
+    "fy": 918
+   },
+   "readability": {
+    "shadow": 0.45
+   }
+  }
+ ],
+ "events": [
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 0.0,
+   "end": 2.3,
+   "cy": 1250,
+   "line1": [
+    [
+     "Hisobotni",
+     0.0
+    ]
+   ],
+   "line2": [
+    [
+     "topshirsak,",
+     0.9
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 2.4,
+   "end": 4.7,
+   "cy": 1250,
+   "line1": [
+    [
+     "Bank",
+     2.44
+    ],
+    [
+     "nimalarga",
+     2.9
+    ]
+   ],
+   "line2": [
+    [
+     "qaraydi?",
+     3.98
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 4.9,
+   "end": 7.55,
+   "cy": 1150,
+   "line1": [
+    [
+     "Juda",
+     4.9
+    ],
+    [
+     "yaxshi",
+     5.05
+    ]
+   ],
+   "line2": [
+    [
+     "savol",
+     5.3
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 7.7,
+   "end": 11.95,
+   "cy": 1150,
+   "line1": [
+    [
+     "Hisobot",
+     7.96
+    ],
+    [
+     "va",
+     8.74
+    ],
+    [
+     "soliqlarni",
+     9.52
+    ]
+   ],
+   "line2": [
+    [
+     "tayyorlab",
+     10.42
+    ],
+    [
+     "beramiz",
+     11.4
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 12.1,
+   "end": 14.3,
+   "cy": 1150,
+   "line1": [
+    [
+     "Eng",
+     12.1
+    ],
+    [
+     "ko‘p",
+     12.4
+    ],
+    [
+     "e’tibor",
+     12.9
+    ]
+   ],
+   "line2": [
+    [
+     "beriladigan",
+     13.44
+    ],
+    [
+     "narsalar",
+     13.86
+    ]
+   ]
+  },
+  {
+   "type": "badge",
+   "t0": 14.4,
+   "end": 16.05,
+   "cy": 1150,
+   "label": "Hisobdagi pul",
+   "from": "right",
+   "num": "1"
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 16.3,
+   "end": 19.9,
+   "cy": 1490,
+   "line1": [
+    [
+     "Bankda",
+     16.3
+    ]
+   ],
+   "line2": [
+    [
+     "doimiy",
+     18.0
+    ],
+    [
+     "pul",
+     18.64
+    ],
+    [
+     "turishi",
+     19.1
+    ],
+    [
+     "kerak",
+     19.36
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 20.05,
+   "end": 22.6,
+   "cy": 1150,
+   "line1": [
+    [
+     "Mavsumga",
+     20.05
+    ],
+    [
+     "qarab",
+     20.66
+    ]
+   ],
+   "line2": [
+    [
+     "pul",
+     21.38
+    ],
+    [
+     "goh",
+     21.54
+    ],
+    [
+     "tushadi,",
+     21.7
+    ],
+    [
+     "goh",
+     22.08
+    ],
+    [
+     "yo‘q",
+     22.22
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 22.7,
+   "end": 24.3,
+   "cy": 1150,
+   "line1": [
+    [
+     "Har",
+     22.72
+    ],
+    [
+     "xil",
+     22.9
+    ]
+   ],
+   "line2": [
+    [
+     "vaziyatlar",
+     23.06
+    ],
+    [
+     "bo‘ladi",
+     23.54
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 24.5,
+   "end": 26.2,
+   "cy": 1490,
+   "line1": [
+    [
+     "Buni",
+     24.5
+    ],
+    [
+     "ko‘rsatish",
+     24.68
+    ]
+   ],
+   "line2": [
+    [
+     "kerak",
+     25.94
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 26.28,
+   "end": 29.15,
+   "cy": 1490,
+   "line1": [
+    [
+     "Har",
+     26.28
+    ],
+    [
+     "oy",
+     26.44
+    ],
+    [
+     "oxirida",
+     26.82
+    ]
+   ],
+   "line2": [
+    [
+     "bankda",
+     27.86
+    ],
+    [
+     "pul",
+     28.2
+    ],
+    [
+     "qolishi",
+     28.36
+    ],
+    [
+     "kerak",
+     28.68
+    ]
+   ]
+  },
+  {
+   "type": "badge",
+   "t0": 29.4,
+   "end": 32.55,
+   "cy": 1150,
+   "label": "Sof foyda",
+   "from": "right",
+   "num": "2"
+  },
+  {
+   "type": "number",
+   "t0": 33.1,
+   "end": 36.45,
+   "cy": 1420,
+   "suffix": " mln",
+   "counts": [
+    {
+     "t": 33.1,
+     "from": 0,
+     "to": 200,
+     "dur": 0.48
+    },
+    {
+     "t": 35.4,
+     "from": 200,
+     "to": 150,
+     "dur": 0.6
+    }
+   ],
+   "captions": [
+    {
+     "t0": 33.7,
+     "end": 35.25,
+     "words": [
+      [
+       "bu",
+       33.7
+      ],
+      [
+       "yil",
+       33.85
+      ]
+     ]
+    },
+    {
+     "t0": 35.55,
+     "end": 36.45,
+     "words": [
+      [
+       "keyingi",
+       35.55
+      ],
+      [
+       "yil",
+       35.75
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "pill",
+   "t0": 36.55,
+   "end": 38.6,
+   "cy": 1470,
+   "label": "Red flag",
+   "from": "bottom"
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 39.2,
+   "end": 42.0,
+   "cy": 1490,
+   "line1": [
+    [
+     "Har",
+     39.28
+    ],
+    [
+     "yili",
+     39.45
+    ]
+   ],
+   "line2": [
+    [
+     "o‘sish",
+     40.18
+    ],
+    [
+     "ko‘rinishi",
+     40.48
+    ],
+    [
+     "kerak",
+     41.12
+    ]
+   ]
+  },
+  {
+   "type": "badge",
+   "t0": 42.25,
+   "end": 44.12,
+   "cy": 1150,
+   "label": "Credit score",
+   "from": "right",
+   "num": "3"
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 44.3,
+   "end": 46.4,
+   "cy": 1150,
+   "line1": [
+    [
+     "Credit",
+     44.3
+    ],
+    [
+     "score",
+     44.55
+    ],
+    [
+     "yaxshi",
+     45.2
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 46.5,
+   "end": 48.4,
+   "cy": 1150,
+   "line1": [
+    [
+     "Foiz",
+     46.86
+    ]
+   ],
+   "line2": [
+    [
+     "shunchalik",
+     47.1
+    ],
+    [
+     "yaxshi",
+     47.5
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 48.7,
+   "end": 51.4,
+   "cy": 1490,
+   "line1": [
+    [
+     "Soliqlar",
+     48.7
+    ]
+   ],
+   "line2": [
+    [
+     "to‘g‘ri",
+     50.64
+    ],
+    [
+     "hisoblanganmi",
+     50.92
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 51.5,
+   "end": 53.84,
+   "cy": 1490,
+   "line1": [
+    [
+     "Raqamlar",
+     51.5
+    ]
+   ],
+   "line2": [
+    [
+     "to‘g‘ri",
+     52.48
+    ],
+    [
+     "joydami",
+     52.78
+    ]
+   ]
+  }
+ ],
+ "transitions": [
+  {
+   "t": 4.76,
+   "type": "pixel"
+  },
+  {
+   "t": 16.16,
+   "type": "flash"
+  },
+  {
+   "t": 29.2,
+   "type": "flash"
+  },
+  {
+   "t": 32.68,
+   "type": "pixel"
+  },
+  {
+   "t": 42.08,
+   "type": "flash"
+  },
+  {
+   "t": 48.52,
+   "type": "flash"
+  }
+ ],
+ "notes": [
+  "Intervyu, manba allaqaçon kesilgan va vertikal.",
+  "Kremrang kostyum: yaqin kadrlarda scrim 0.38 + soya 0.5, 2-qator SemiBold (Mars B7 dan çetlaniş).",
+  "Umumiy kadrlar 1.15x yaqinlaştirilgan, matn stol ustida (B8).",
+  "ASR noaniq: \"Mavsumga qarab pul goh tuşadi, goh yöq\", \"Hisobdagi pul\"."
+ ],
+ "style_overrides": {
+  "components": {
+   "subtitle": {
+    "line2": {
+     "weight": "SemiBold"
+    }
+   }
+  }
+ }
+}

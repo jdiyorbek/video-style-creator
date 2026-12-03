@@ -1,0 +1,739 @@
+{
+ "format": "video-timeline/1",
+ "title": "Vektor AI",
+ "style": "mars",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "sources": {
+  "main": {
+   "path": "/mnt/user-data/uploads/47ceb972-bfd9-49b3-afc0-20b3c13d00a5/Kesilmagan.mp4",
+   "hflip": true
+  }
+ },
+ "clips": [
+  {
+   "source": "main",
+   "in": 0.0,
+   "out": 57.45
+  }
+ ],
+ "audio": {
+  "source": "main",
+  "in": 0.0
+ },
+ "shots": [
+  {
+   "t": 0.0,
+   "crop": {
+    "mode": "crop",
+    "zoom": 1.0,
+    "cx": 1440,
+    "fy": 480
+   },
+   "readability": {
+    "shadow": 0.55
+   }
+  },
+  {
+   "t": 7.75,
+   "crop": {
+    "mode": "crop",
+    "zoom": 1.0,
+    "cx": 520,
+    "fy": 430
+   }
+  },
+  {
+   "t": 17.4,
+   "crop": {
+    "mode": "crop",
+    "zoom": 1.18,
+    "cx": 520,
+    "fy": 430
+   }
+  },
+  {
+   "t": 24.15,
+   "crop": {
+    "mode": "crop",
+    "zoom": 1.0,
+    "cx": 520,
+    "fy": 430
+   }
+  },
+  {
+   "t": 29.62,
+   "crop": {
+    "mode": "crop",
+    "zoom": 1.18,
+    "cx": 1440,
+    "fy": 480
+   },
+   "readability": {
+    "shadow": 0.55
+   }
+  },
+  {
+   "t": 34.82,
+   "crop": {
+    "mode": "crop",
+    "zoom": 1.0,
+    "cx": 1440,
+    "fy": 480
+   },
+   "readability": {
+    "shadow": 0.55
+   }
+  },
+  {
+   "t": 42.88,
+   "crop": {
+    "mode": "crop",
+    "zoom": 1.18,
+    "cx": 1440,
+    "fy": 480
+   },
+   "readability": {
+    "shadow": 0.55
+   }
+  },
+  {
+   "t": 48.06,
+   "crop": {
+    "mode": "crop",
+    "zoom": 1.0,
+    "cx": 1440,
+    "fy": 480
+   },
+   "readability": {
+    "shadow": 0.55
+   }
+  },
+  {
+   "t": 51.02,
+   "crop": {
+    "mode": "crop",
+    "zoom": 1.18,
+    "cx": 520,
+    "fy": 430
+   }
+  },
+  {
+   "t": 53.22,
+   "crop": {
+    "mode": "crop",
+    "zoom": 1.18,
+    "cx": 1440,
+    "fy": 480
+   },
+   "readability": {
+    "shadow": 0.55
+   }
+  },
+  {
+   "t": 54.7,
+   "crop": {
+    "mode": "crop",
+    "zoom": 1.18,
+    "cx": 520,
+    "fy": 430
+   }
+  },
+  {
+   "t": 56.32,
+   "crop": {
+    "mode": "wide_blur",
+    "fgy": 900
+   }
+  }
+ ],
+ "events": [
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 1.8,
+   "end": 4.2,
+   "cy": 1290,
+   "line1": [
+    [
+     "Biz",
+     1.8
+    ],
+    [
+     "Vektor",
+     2.04
+    ],
+    [
+     "AI",
+     2.4
+    ]
+   ],
+   "line2": [
+    [
+     "ekotizimini",
+     2.74
+    ],
+    [
+     "qurmoqdamiz",
+     3.58
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 4.3,
+   "end": 7.55,
+   "cy": 1290,
+   "line1": [
+    [
+     "Vektor",
+     4.3
+    ],
+    [
+     "AI",
+     4.6
+    ]
+   ],
+   "line2": [
+    [
+     "karyera",
+     5.1
+    ],
+    [
+     "rivojlantirish",
+     6.06
+    ],
+    [
+     "platformasi",
+     6.96
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 7.78,
+   "end": 11.1,
+   "cy": 1340,
+   "line1": [
+    [
+     "Hozir",
+     7.78
+    ],
+    [
+     "IT",
+     8.54
+    ],
+    [
+     "davrida",
+     8.84
+    ]
+   ],
+   "line2": [
+    [
+     "karyera",
+     9.34
+    ],
+    [
+     "muammolari",
+     10.06
+    ],
+    [
+     "ko‘p",
+     10.46
+    ]
+   ]
+  },
+  {
+   "type": "badge",
+   "t0": 11.48,
+   "end": 13.1,
+   "cy": 1320,
+   "label": "Soha tanlash",
+   "from": "right",
+   "num": "1"
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 14.34,
+   "end": 17.25,
+   "cy": 1340,
+   "line1": [
+    [
+     "Bozor",
+     14.6
+    ],
+    [
+     "talablarini",
+     15.04
+    ]
+   ],
+   "line2": [
+    [
+     "bilish",
+     16.24
+    ],
+    [
+     "kerak",
+     16.52
+    ]
+   ]
+  },
+  {
+   "type": "pill",
+   "t0": 18.06,
+   "end": 20.35,
+   "cy": 1290,
+   "label": "Ishga joylashish",
+   "from": "bottom"
+  },
+  {
+   "type": "pill",
+   "t0": 19.06,
+   "end": 20.35,
+   "cy": 1440,
+   "label": "Ishga tayyorlanish",
+   "from": "bottom"
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 21.82,
+   "end": 24.05,
+   "cy": 1340,
+   "line1": [
+    [
+     "Bir",
+     21.82
+    ],
+    [
+     "joyda",
+     22.16
+    ],
+    [
+     "qolmaslik",
+     22.4
+    ]
+   ],
+   "line2": [
+    [
+     "uchun",
+     23.08
+    ],
+    [
+     "road",
+     23.3
+    ],
+    [
+     "map",
+     23.46
+    ],
+    [
+     "kerak",
+     23.62
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 25.04,
+   "end": 27.7,
+   "cy": 1340,
+   "line1": [
+    [
+     "Kompaniyalarga",
+     25.04
+    ]
+   ],
+   "line2": [
+    [
+     "mos",
+     26.56
+    ],
+    [
+     "ishchini",
+     26.72
+    ],
+    [
+     "topish",
+     27.18
+    ],
+    [
+     "kerak",
+     27.48
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 27.78,
+   "end": 29.5,
+   "cy": 1340,
+   "line1": [
+    [
+     "Va",
+     27.78
+    ],
+    [
+     "rivojlantirish",
+     28.62
+    ]
+   ],
+   "line2": [
+    [
+     "kerak",
+     29.2
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 31.9,
+   "end": 32.8,
+   "cy": 1290,
+   "line1": [
+    [
+     "Ikki",
+     31.9
+    ],
+    [
+     "qism",
+     32.16
+    ]
+   ]
+  },
+  {
+   "type": "pill",
+   "t0": 32.88,
+   "end": 34.65,
+   "cy": 1270,
+   "label": "B2C",
+   "from": "bottom"
+  },
+  {
+   "type": "pill",
+   "t0": 33.48,
+   "end": 34.65,
+   "cy": 1410,
+   "label": "B2B",
+   "from": "bottom"
+  },
+  {
+   "type": "badge",
+   "t0": 35.2,
+   "end": 36.0,
+   "cy": 1270,
+   "label": "Siz uchun",
+   "from": "bottomleft",
+   "num": "B2C"
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 36.06,
+   "end": 38.3,
+   "cy": 1290,
+   "line1": [
+    [
+     "Xodim,",
+     36.56
+    ],
+    [
+     "bitiruvchi",
+     37.28
+    ]
+   ],
+   "line2": [
+    [
+     "yoki",
+     37.82
+    ],
+    [
+     "talaba",
+     38.1
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 38.38,
+   "end": 40.62,
+   "cy": 1290,
+   "line1": [
+    [
+     "O‘zingizga",
+     38.38
+    ],
+    [
+     "mos",
+     39.02
+    ]
+   ],
+   "line2": [
+    [
+     "qadamdan",
+     39.24
+    ],
+    [
+     "boshlab",
+     39.84
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 40.7,
+   "end": 42.8,
+   "cy": 1290,
+   "line1": [
+    [
+     "Karyerangizda",
+     40.9
+    ]
+   ],
+   "line2": [
+    [
+     "rivojlanasiz",
+     41.86
+    ]
+   ]
+  },
+  {
+   "type": "badge",
+   "t0": 43.4,
+   "end": 44.2,
+   "cy": 1270,
+   "label": "Kompaniyalar uchun",
+   "from": "right",
+   "num": "B2B"
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 44.28,
+   "end": 46.35,
+   "cy": 1290,
+   "line1": [
+    [
+     "Mos",
+     45.48
+    ],
+    [
+     "xodimni",
+     45.64
+    ]
+   ],
+   "line2": [
+    [
+     "topadi",
+     45.94
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 46.42,
+   "end": 47.98,
+   "cy": 1290,
+   "line1": [
+    [
+     "Test",
+     46.42
+    ],
+    [
+     "qiladi",
+     46.76
+    ]
+   ],
+   "line2": [
+    [
+     "va",
+     47.18
+    ],
+    [
+     "rivojlantiradi",
+     47.32
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 48.54,
+   "end": 50.25,
+   "cy": 1290,
+   "line1": [
+    [
+     "Ish",
+     49.22
+    ],
+    [
+     "kerakmi?",
+     49.55
+    ]
+   ]
+  },
+  {
+   "type": "pill",
+   "t0": 50.36,
+   "end": 50.95,
+   "cy": 1290,
+   "label": "Vektor AI",
+   "from": "right"
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 51.76,
+   "end": 52.55,
+   "cy": 1340,
+   "line1": [
+    [
+     "O‘rganish",
+     51.76
+    ],
+    [
+     "kerakmi?",
+     52.22
+    ]
+   ]
+  },
+  {
+   "type": "pill",
+   "t0": 52.64,
+   "end": 53.15,
+   "cy": 1340,
+   "label": "Vektor AI",
+   "from": "right"
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 53.24,
+   "end": 53.95,
+   "cy": 1290,
+   "line1": [
+    [
+     "Xodim",
+     53.24
+    ],
+    [
+     "kerakmi?",
+     53.64
+    ]
+   ]
+  },
+  {
+   "type": "pill",
+   "t0": 54.02,
+   "end": 54.65,
+   "cy": 1290,
+   "label": "Vektor AI",
+   "from": "right"
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 54.72,
+   "end": 55.55,
+   "cy": 1340,
+   "line1": [
+    [
+     "O‘sish",
+     54.72
+    ],
+    [
+     "kerakmi?",
+     55.14
+    ]
+   ]
+  },
+  {
+   "type": "pill",
+   "t0": 55.62,
+   "end": 56.25,
+   "cy": 1340,
+   "label": "Vektor AI",
+   "from": "right"
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 56.4,
+   "end": 57.4,
+   "cy": 1390,
+   "line1": [
+    [
+     "Biz",
+     56.4
+    ],
+    [
+     "boshladik!",
+     56.66
+    ]
+   ]
+  }
+ ],
+ "transitions": [
+  {
+   "t": 7.75,
+   "type": "pixel"
+  },
+  {
+   "t": 17.4,
+   "type": "flash"
+  },
+  {
+   "t": 24.15,
+   "type": "flash"
+  },
+  {
+   "t": 29.62,
+   "type": "pixel"
+  },
+  {
+   "t": 34.82,
+   "type": "flash"
+  },
+  {
+   "t": 42.88,
+   "type": "flash"
+  },
+  {
+   "t": 48.06,
+   "type": "pixel"
+  },
+  {
+   "t": 51.02,
+   "type": "flash"
+  },
+  {
+   "t": 53.22,
+   "type": "flash"
+  },
+  {
+   "t": 54.7,
+   "type": "flash"
+  },
+  {
+   "t": 56.32,
+   "type": "pixel"
+  }
+ ],
+ "notes": [
+  "Manba oynadagidek teskari, hflip.",
+  "Oq futbolkali kadrlarda soya 0.55 (Mars B7).",
+  "ASR noaniq: ismlar, \"Vektor AI\" yozilişi."
+ ]
+}

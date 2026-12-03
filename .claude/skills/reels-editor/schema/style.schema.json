@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "video-style/1",
+  "description": "Stil: dasturga boğliq bölmagan aniq qiymatlar. Ranglar HEX, ölçamlar px (canvas ölçamida), vaqt soniyada, easing cubic-bezier [x1,y1,x2,y2]. Odam uçun tuşuntiriş STYLE.md da; zid kelsa style.json yutadi.",
+  "type": "object",
+  "required": ["format", "id", "name", "version", "canvas", "colors", "fonts", "easing", "layout", "readability", "footage", "components", "transitions"],
+  "properties": {
+    "format": { "const": "video-style/1" },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string" },
+    "version": { "type": "string" },
+    "status": { "enum": ["draft", "tested", "approved"] },
+    "doc": { "type": "string" },
+    "canvas": {
+      "type": "object", "required": ["width", "height"],
+      "properties": { "width": { "type": "integer" }, "height": { "type": "integer" } }
+    },
+    "colors": {
+      "type": "object",
+      "required": ["text", "primary", "accent"],
+      "additionalProperties": { "type": "string", "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$" }
+    },
+    "brand_slots": { "type": "object" },
+    "fonts": {
+      "type": "object", "required": ["display"],
+      "properties": {
+        "display": {
+          "type": "object", "required": ["family", "file"],
+          "properties": { "family": { "type": "string" }, "fallback_family": { "type": "string" }, "file": { "type": "string" } }
+        },
+        "text": { "type": "object" },
+        "glyph_map": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "easing": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4
+      }
+    },
+    "layout": {
+      "type": "object", "required": ["safe"],
+      "properties": {
+        "safe": {
+          "type": "object", "required": ["top", "bottom", "side"],
+          "properties": { "top": { "type": "number" }, "bottom": { "type": "number" }, "side": { "type": "number", "description": "çap = öng (simmetrik)" } }
+        }
+      }
+    },
+    "readability": { "type": "object" },
+    "footage": { "type": "object" },
+    "components": {
+      "type": "object",
+      "required": ["subtitle", "number", "badge", "pill"],
+      "properties": {
+        "subtitle": { "type": "object", "required": ["line1", "line2", "enter", "exit"] },
+        "number": { "type": "object", "required": ["size", "weight", "gradient", "enter", "exit"] },
+        "badge": { "type": "object", "required": ["fill", "tile", "label", "enter", "exit"] },
+        "pill": { "type": "object", "required": ["fill", "text"] }
+      }
+    },
+    "transitions": {
+      "type": "object", "required": ["ref_fps"],
+      "properties": { "ref_fps": { "type": "number", "description": "Ötiş kadr egri çiziqlari şu fps da berilgan, boşqa fps ga vaqt böyiça ötkaziladi" } }
+    }
+  }
+}

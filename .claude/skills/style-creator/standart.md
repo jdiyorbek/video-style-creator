@@ -4,7 +4,7 @@ Har stil şu standartga javob beradi. Style Creator stil yasayotganda **har band
 
 Standart nima uçun kerak: Reels Editor istalgan stilni bir xil tartibda öqiydi. Stil 10 ta bölsa ham, 100 ta bölsa ham, hammasi bir xil bandlarga ega, şuning uçun Reels Editor "raqam çiqsa nima qilaman?" degan savolga har stilda javob topadi.
 
-Kodlar (A1, C5 ...) stil fayli `STYLE.md` da ham xuddi şunday işlatiladi.
+Kodlar (A1, C5 ...) stil fayli `STYLE.md` da ham xuddi şunday işlatiladi. Har qiymat `style.json` da raqam bilan ham yoziladi (komponentning `standard` maydoni kodni aytadi); dastur faqat `style.json` ni öqiydi.
 
 ---
 

@@ -1,0 +1,429 @@
+"""Python exporter: timeline.json + style.json -> finished mp4.
+
+    python3 render.py <timeline.json> <out.mp4>
+
+Every visual value comes from the style (style.json); every time and position
+comes from the timeline (timeline.json). Nothing style-specific is hard-coded here.
+"""
+import math, os, subprocess, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import stylelib as SL
+
+ST = TL = None
+W = H = FPS = None
+CUR = {}          # current shot (readability values)
+
+
+def clamp01(x): return max(0.0, min(1.0, x))
+def lerp(a, b, t): return a + (b - a) * t
+def lerpc(a, b, t): return tuple(int(round(lerp(a[i], b[i], t))) for i in range(len(a)))
+def E(name): return SL.ease(ST, name)
+def C(ref): return SL.color(ST, ref)
+def comp(name): return ST['components'][name]
+
+_fonts = {}
+def font(size, weight):
+    k = (size, weight)
+    if k not in _fonts:
+        f = ImageFont.truetype(SL.font_file(ST), size)
+        try: f.set_variation_by_name(weight)
+        except Exception: pass
+        _fonts[k] = f
+    return _fonts[k]
+
+# ---------- primitives ----------
+
+def text_img(txt, f, color=None, pad=30):
+    color = color or C('text')
+    l, t, r, b = f.getbbox(txt)
+    im = Image.new('RGBA', (r - l + 2 * pad, b - t + 2 * pad), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((pad - l, pad - t), txt, font=f, fill=color)
+    return im, (l - pad, t - pad)
+
+def chars_img(txt, f, colors, pad=30):
+    l, t, r, b = f.getbbox(txt)
+    im = Image.new('RGBA', (r - l + 2 * pad, b - t + 2 * pad), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for i, ch in enumerate(txt):
+        if colors[i] is None: continue
+        d.text((pad - l + f.getlength(txt[:i]), pad - t), ch, font=f, fill=colors[i])
+    return im, (l - pad, t - pad)
+
+def fx(im, alpha=1.0, blur=0.0):
+    if blur > 0.3: im = im.filter(ImageFilter.GaussianBlur(blur))
+    if alpha < 0.999:
+        a = np.array(im.getchannel('A'), float) * clamp01(alpha)
+        im = im.copy(); im.putalpha(Image.fromarray(a.astype(np.uint8)))
+    return im
+
+def shadow_of(im, radius, strength):
+    a = np.array(im.getchannel('A').filter(ImageFilter.GaussianBlur(radius)), float) * strength
+    sh = Image.new('RGBA', im.size, C('shadow')[:3] + (0,)); sh.putalpha(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)))
+    return sh
+
+def motion_blur(im, dx, dy, n=8):
+    if abs(dx) + abs(dy) < 2: return im, (0, 0)
+    pad = int(max(abs(dx), abs(dy))) + 2
+    acc = np.zeros((im.height + 2 * pad, im.width + 2 * pad, 4), float)
+    src = np.array(im, float)
+    pm = src[..., :3] * src[..., 3:4] / 255.0
+    for i in range(n):
+        ox = int(round(pad + dx * (i / (n - 1) - 1)))
+        oy = int(round(pad + dy * (i / (n - 1) - 1)))
+        acc[oy:oy + im.height, ox:ox + im.width, :3] += pm
+        acc[oy:oy + im.height, ox:ox + im.width, 3] += src[..., 3]
+    acc /= n
+    a = acc[..., 3:4]
+    rgb = np.where(a > 0, acc[..., :3] * 255.0 / np.maximum(a, 1e-6), 0)
+    return Image.fromarray(np.clip(np.concatenate([rgb, a], -1), 0, 255).astype(np.uint8)), (-pad, -pad)
+
+def paste(layer, im, pos):
+    x, y = pos
+    if x < 0: im = im.crop((-x, 0, im.width, im.height)); x = 0
+    if y < 0: im = im.crop((0, -y, im.width, im.height)); y = 0
+    if x >= layer.width or y >= layer.height: return
+    im = im.crop((0, 0, min(im.width, layer.width - x), min(im.height, layer.height - y)))
+    layer.alpha_composite(im, (x, y))
+
+_scrims = {}
+def scrim(layer, cy, h, alpha):
+    """B7 'fonni qoraytiriş': soft dark band behind text on light backgrounds."""
+    if alpha <= 0.01: return
+    sc = ST['readability']['scrim']
+    k = (int(cy), int(h))
+    if k not in _scrims:
+        m = Image.new('L', (W, H), 0)
+        ImageDraw.Draw(m).rounded_rectangle((sc['margin_x'], cy - h / 2, W - sc['margin_x'], cy + h / 2), int(h / 2), fill=255)
+        _scrims[k] = np.array(m.filter(ImageFilter.GaussianBlur(sc['blur'])), float)
+    a = _scrims[k] * alpha
+    layer.alpha_composite(Image.fromarray(np.dstack([np.zeros((H, W, 3), np.uint8), a.astype(np.uint8)])))
+
+def text_shadow(layer, im, pos):
+    s = CUR.get('shadow', 0)
+    if s: paste(layer, shadow_of(im, ST['readability']['shadow']['radius'], s), (pos[0], pos[1] + ST['readability']['shadow']['offset_y']))
+
+def rounded(size, radius, fill, border, grad):
+    w, h = size
+    m = Image.new('L', (w, h), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), radius, fill=255)
+    col = np.zeros((h, w, 3), float) + np.array(fill[:3], float)
+    if grad:
+        col = col * ((1 + grad / 2) - grad * np.linspace(0, 1, h)[:, None, None])
+    im = Image.fromarray(np.dstack([np.clip(col, 0, 255), np.array(m)]).astype(np.uint8))
+    if border and border['width']:
+        ImageDraw.Draw(im).rounded_rectangle((1, 1, w - 2, h - 2), radius, outline=C(border['color']), width=border['width'])
+    return im
+
+def shear(im, k):
+    w, h = im.size
+    return im.transform((w + int(abs(k) * h), h), Image.AFFINE, (1, k, -k * h if k > 0 else 0, 0, 1, 0), Image.BICUBIC)
+
+# ---------- components ----------
+
+def layout_lines(l1, l2, cy):
+    cs = comp('subtitle'); out = []
+    for words, spec, ln in ((l1, cs['line1'], 1), (l2, cs['line2'], 2)):
+        if not words: continue
+        f = font(spec['size'], spec['weight'])
+        words = [(SL.glyphs(ST, w), t) for w, t in words]
+        sp = f.getlength(' ')
+        widths = [f.getlength(w) for w, _ in words]
+        x = W / 2 - (sum(widths) + sp * (len(words) - 1)) / 2
+        for (w, t), ww in zip(words, widths):
+            out.append(dict(w=w, t=t, f=f, x=x, y=cy + spec['dy'], ww=ww))
+            x += ww + sp
+    return out
+
+def word_blur_in(it, t, alpha_mul, extra_blur):
+    b = comp('subtitle')['enter']['blur_words']
+    dt = t - it['t']
+    p = clamp01(dt / b['duration']); e = E(b['ease'])(p)
+    im, off = text_img(it['w'], it['f'])
+    im = fx(im, min(1, p * b['opacity_speed']) * alpha_mul, (1 - e) * b['blur'] + extra_blur)
+    return im, (int(it['x'] + (1 - e) * it['ww'] * b['offset_x_rel'] + off[0]), int(it['y'] + off[1]))
+
+def draw_subtitle(layer, ev, t):
+    cs = comp('subtitle'); ex = cs['exit']
+    end = ev['end']
+    if t < ev['t0'] - 0.01 or t > end + ex['duration'] + 0.05: return
+    out_p = clamp01((t - end) / ex['duration']) if t > end else 0
+    items = ev.setdefault('_lay', layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy']))
+    sc = ST['readability']['scrim']
+    vis = clamp01((t - ev['t0']) / 0.2) * (1 - out_p)
+    scrim(layer, ev['cy'] + sc['dy'], sc['height_two_lines'] if ev.get('line2') else sc['height_one_line'], CUR.get('scrim', 0) * vis)
+    for it in items:
+        dt = t - it['t']
+        if dt < 0: continue
+        if ev['enter'] == 'typewriter':
+            tw = cs['enter']['typewriter']; rate = tw['rate_chars_per_s']
+            n = len(it['w']); shown = min(n, int(dt * rate) + 1)
+            c0, c1 = C(tw['color_from']), C(tw['color_to'])
+            cols = []
+            for i in range(n):
+                if i >= shown: cols.append(None); continue
+                k = clamp01((t - it['t'] - i / rate - tw['color_delay']) / tw['color_duration'])
+                cols.append(lerpc(c0, c1, E(tw['color_ease'])(k)))
+            im, off = chars_img(it['w'], it['f'], cols)
+            im = fx(im, 1 - out_p, ex['blur'] * out_p)
+            pos = (int(it['x'] + off[0]), int(it['y'] + off[1]))
+        else:
+            im, pos = word_blur_in(it, t, 1 - out_p, ex['blur'] * out_p)
+        text_shadow(layer, im, pos)
+        paste(layer, im, pos)
+
+def number_img(txt):
+    cn = comp('number')
+    f = font(cn['size'], cn['weight'])
+    mask_im, off = text_img(txt, f, (255, 255, 255, 255), pad=24)
+    a = np.array(mask_im.getchannel('A'), float) / 255.0
+    h, w = a.shape
+    ys = np.nonzero(a.max(1) > 0.1)[0]
+    y0, y1 = (ys[0], ys[-1]) if len(ys) else (0, h - 1)
+    tt = np.clip((np.arange(h) - y0) / max(1, y1 - y0), 0, 1)[:, None, None]
+    top, bot = (np.array(C(c)[:3], float) for c in cn['gradient'])
+    rgb = np.broadcast_to(top * (1 - tt) + bot * tt, (h, w, 3)).copy()
+    rim = cn['rim']
+    er = np.array(mask_im.getchannel('A').filter(ImageFilter.MinFilter(rim['width'])), float) / 255.0
+    rm = np.clip(a - er, 0, 1)[..., None]
+    rgb = rgb * (1 - rim['strength'] * rm) + np.array(C(rim['color'])[:3], float) * rim['strength'] * rm
+    img = Image.fromarray(np.dstack([rgb, a * 255]).astype(np.uint8))
+    g = cn['glow_shadow']
+    base = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    base.alpha_composite(shadow_of(img, g['radius'], g['strength']), (0, g['offset_y'])); base.alpha_composite(img)
+    return base
+
+def fmt_num(v):
+    return f'{int(round(v)):,}'.replace(',', comp('number')['format']['thousands'])
+
+def draw_number(layer, ev, t):
+    cn = comp('number'); ex = cn['exit']; en = cn['enter']
+    t0, end = ev['t0'], ev['end']
+    if t < t0 or t > end + ex['duration'] + 0.05: return
+    out_p = clamp01((t - end) / ex['duration']) if t > end else 0
+    cur = None
+    for s in ev['counts']:
+        if t >= s['t']: cur = s
+    if cur is None: return
+    first = cur is ev['counts'][0]
+    p = clamp01((t - cur['t']) / cur['dur'])
+    val = lerp(cur['from'], cur['to'], E(en['count_ease'] if first else cn['recount']['count_ease'])(p))
+    im = number_img(fmt_num(val) + SL.glyphs(ST, ev.get('suffix', '')))
+    scale = lerp(en['scale_from'], 1.0, E(en['scale_ease'])(p)) if first else 1.0
+    if scale < 0.999:
+        im = im.resize((max(1, int(im.width * scale)), max(1, int(im.height * scale))), Image.BICUBIC)
+    speed = 1 - p
+    if first:
+        im = fx(im, min(1, p * en['opacity_speed']) * (1 - out_p), en['blur'] * speed + ex['blur'] * out_p)
+    else:
+        if speed > 0.05: im, _ = motion_blur(im, cn['recount']['motion_blur'] * speed, 0)
+        im = fx(im, 1 - out_p, ex['blur'] * out_p)
+    cy = ev['cy']; sc = ST['readability']['scrim']
+    scrim(layer, cy + sc['number_dy'], sc['number_height'], CUR.get('scrim', 0) * clamp01((t - t0) / 0.2) * (1 - out_p))
+    pos = (int(W / 2 - im.width / 2), int(cy - im.height / 2))
+    if CUR.get('shadow', 0): paste(layer, shadow_of(im, 26, CUR['shadow']), (pos[0], pos[1] + 6))
+    paste(layer, im, pos)
+    for cap in ev.get('captions', []):
+        if t < cap['t0'] or t > cap['end'] + ex['duration']: continue
+        sp = clamp01((t - cap['end']) / ex['duration']) if t > cap['end'] else 0
+        lay = cap.setdefault('_lay', layout_lines([], cap['words'], cy + cn['caption']['dy'] - comp('subtitle')['line2']['dy']))
+        for it in lay:
+            if t < it['t']: continue
+            wim, wpos = word_blur_in(it, t, (1 - sp) * (1 - out_p), ex['blur'] * sp)
+            text_shadow(layer, wim, wpos)
+            paste(layer, wim, wpos)
+
+def badge_img(num, label):
+    cb = comp('badge'); tl, lb = cb['tile'], cb['label']
+    fill = C(cb['fill'])
+    nim, _ = text_img(num, font(tl['num_size'] if len(num) < 3 else tl['num_size_long'], tl['num_weight']), pad=0)
+    tw = max(tl['size'], nim.width + 56)
+    tile = rounded((tw, tl['size']), tl['radius'], fill, cb['border'], cb['gradient_strength'])
+    tile.alpha_composite(shadow_of(nim, 6, 0.35), ((tw - nim.width) // 2, (tl['size'] - nim.height) // 2 + 3))
+    tile.alpha_composite(nim, ((tw - nim.width) // 2, (tl['size'] - nim.height) // 2))
+    lim, _ = text_img(SL.glyphs(ST, label), font(lb['size'], lb['weight']), pad=0)
+    lim = shear(lim, lb['italic_shear'])
+    pw = lim.width + lb['pad_left'] + lb['pad_right']
+    pill = rounded((pw, lb['height']), lb['radius'], fill, cb['border'], cb['gradient_strength'])
+    pill.alpha_composite(lim, (lb['pad_left'], (lb['height'] - lim.height) // 2 - 4))
+    sh = cb['shadow']
+    out = Image.new('RGBA', (tw - lb['overlap'] + pw + 20, tl['size'] + 30), (0, 0, 0, 0))
+    body = Image.new('RGBA', out.size, (0, 0, 0, 0))
+    body.alpha_composite(pill, (tw - lb['overlap'], (tl['size'] - lb['height']) // 2))
+    body.alpha_composite(tile, (0, 0))
+    out.alpha_composite(shadow_of(body, sh['radius'], sh['strength']), (0, sh['offset_y'])); out.alpha_composite(body)
+    return out
+
+def pill_img(label):
+    cp = comp('pill'); tx = cp['text']
+    lim, _ = text_img(SL.glyphs(ST, label), font(tx['size'], tx['weight']), pad=0)
+    ph = int(tx['size'] * cp['height_mul']); pw = lim.width + 2 * cp['pad_x']
+    p = rounded((pw, ph), cp['radius'], C(cp['fill']), cp['border'], cp['gradient_strength'])
+    p.alpha_composite(shadow_of(lim, 4, 0.3), ((pw - lim.width) // 2, (ph - lim.height) // 2 + 2))
+    p.alpha_composite(lim, ((pw - lim.width) // 2, (ph - lim.height) // 2 - 2))
+    sh = cp['shadow']
+    out = Image.new('RGBA', (pw + 30, ph + 30), (0, 0, 0, 0))
+    out.alpha_composite(shadow_of(p, sh['radius'], sh['strength']), (15, 15 + sh['offset_y'])); out.alpha_composite(p, (15, 15))
+    return out
+
+def draw_flyer(layer, ev, t):
+    cb = comp('badge'); en, ex = cb['enter'], cb['exit']
+    t0, end = ev['t0'], ev['end']
+    if t < t0 or t > end + ex['duration'] + 0.03: return
+    im = ev.setdefault('_img', badge_img(ev['num'], ev['label']) if ev['type'] == 'badge' else pill_img(ev['label']))
+    cx, cy = ev.get('cx', W / 2), ev['cy']
+    fr = en['from'][ev.get('from', 'right')]
+    e = E(en['ease'])(clamp01((t - t0) / en['duration']))
+    pe = E(en['ease'])(clamp01((t - t0 - 1 / FPS) / en['duration']))
+    dx, dy = fr['dx'] * (1 - e), fr['dy'] * (1 - e)
+    rot = 0
+    if fr['rot']:
+        q = clamp01((t - t0) / en['rotate_settle'])
+        rot = fr['rot'] * (1 - q) + en['overshoot_deg'] * math.sin(q * math.pi) * (q > 0.55)
+    img = im.rotate(-rot, resample=Image.BICUBIC, expand=True) if abs(rot) > 0.2 else im
+    if (t - t0) < en['duration']:
+        mb, moff = motion_blur(img, dx - fr['dx'] * (1 - pe), dy - fr['dy'] * (1 - pe), en['motion_blur_samples'])
+    else:
+        mb, moff = img, (0, 0)
+    out_p = clamp01((t - end) / ex['duration']) if t > end else 0
+    paste(layer, fx(mb, 1 - out_p), (int(cx - img.width / 2 + dx + moff[0]), int(cy - img.height / 2 + dy + moff[1])))
+
+DRAW = {'subtitle': draw_subtitle, 'number': draw_number, 'badge': draw_flyer, 'pill': draw_flyer}
+
+# ---------- transitions (frame curves defined at style ref_fps) ----------
+
+def warm_leak(alpha):
+    xs = np.linspace(0, 1, W)[None, :]; ys = np.linspace(0, 1, H)[:, None]
+    g = np.clip(xs * 0.9 + (1 - ys) * 0.3, 0, 1)
+    return g[..., None] * np.array(C('leak')[:3], float), g[..., None] * alpha
+
+def apply_transition(frame, tr, t):
+    TR = ST['transitions']; d = (t - tr['t']) * TR['ref_fps']
+    f = frame.astype(float); white = np.array(C('flash')[:3], float)
+    if tr['type'] == 'flash':
+        s = TR['flash']; post = s['post_white']
+        if -s['pre_frames'] <= d < 0:
+            a = (d + s['pre_frames'] + 1) / (s['pre_frames'] + 1)
+            f = f + (255 - f) * (a ** s['pre_power'])
+        elif 0 <= d < s['hold_frames']:
+            f[:] = white
+        elif s['hold_frames'] <= d < s['hold_frames'] + len(post):
+            a = post[int(d - s['hold_frames'])]
+            leak, la = warm_leak(s['post_leak'] * a / post[0])
+            f = f * (1 - la) + leak * la
+            f = f + (255 - f) * a
+    elif tr['type'] == 'pixel':
+        s = TR['pixel']; post = s['post']; b = s['block']; k = s['tint_strength']
+        def pix(img):
+            sm = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).resize((W // b, H // b), Image.BILINEAR)
+            return np.array(sm.resize((W, H), Image.NEAREST), float)
+        g = np.linspace(0, 1, H)[:, None, None]
+        tint = np.array(C('pixel_tint_top')[:3], float) * (1 - g) + np.array(C('pixel_tint_bottom')[:3], float) * g
+        if -s['pre_frames'] <= d < 0:
+            a = (d + s['pre_frames'] + 1) / (s['pre_frames'] + 1)
+            if d >= s['pre_pixel_from']: f = pix(f)
+            f = f * (1 - k * a) + tint * k * a
+            f = f + (255 - f) * (a ** 2) * s['pre_white']
+        elif 0 <= d < s['hold_frames']:
+            f[:] = white
+        elif s['hold_frames'] <= d < s['hold_frames'] + len(post):
+            i = int(d - s['hold_frames']); a = post[i]
+            if i < s['post_pixel_frames']: f = pix(f)
+            f = f * (1 - k * a) + tint * k * a
+            f = f + (255 - f) * (a ** 2) * s['post_white']
+    return np.clip(f, 0, 255).astype(np.uint8)
+
+def transition_window(tr, t):
+    TR = ST['transitions']; s = TR[tr['type']]
+    d = (t - tr['t']) * TR['ref_fps']
+    post = len(s.get('post', s.get('post_white', [])))
+    return -s['pre_frames'] <= d < s['hold_frames'] + post
+
+# ---------- footage ----------
+
+def crop_frame(src, shot):
+    sh, sw = src.shape[:2]
+    cr = shot.get('crop', {})
+    if cr.get('mode') == 'wide_blur':
+        wb = ST['footage']['wide_blur_bg']
+        im = Image.fromarray(src)
+        bg = im.crop((sw / 2 - sh * 9 / 32, 0, sw / 2 + sh * 9 / 32, sh)).resize((W // 4, H // 4)).filter(ImageFilter.GaussianBlur(wb['blur'])).resize((W, H), Image.BICUBIC)
+        bg = Image.fromarray((np.array(bg, float) * wb['dim']).astype(np.uint8))
+        fg = im.resize((W, int(W * sh / sw)), Image.BICUBIC)
+        bg.paste(fg, (0, int(cr.get('fgy', 900) - fg.height / 2)))
+        return np.array(bg)
+    z = cr.get('zoom', 1.0)
+    ch = sh / z; cw = ch * W / H
+    if cw > sw: cw = sw / z; ch = cw * H / W
+    cx = cr.get('cx', sw / 2); fy = cr.get('fy', 0.40 * ch)
+    top = min(max(fy - 0.40 * ch, 0), sh - ch)
+    left = min(max(cx - cw / 2, 0), sw - cw)
+    im = Image.fromarray(src).crop((int(left), int(top), int(left + cw), int(top + ch)))
+    return np.array(im.resize((W, H), Image.BICUBIC))
+
+def grade_filter():
+    g = ST['footage']['grade']
+    return f"eq=contrast={g['contrast']}:saturation={g['saturation']}:brightness={g['brightness']},unsharp=5:5:{g['sharpen']}"
+
+def shot_at(t):
+    return [s for s in TL['shots'] if s['t'] <= t + 1e-6][-1]
+
+def compose(srcf, t):
+    shot = shot_at(t)
+    CUR.clear(); CUR.update(shot.get('readability', {}))
+    frame = crop_frame(srcf, shot)
+    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    for ev in TL['events']:
+        DRAW[ev['type']](layer, ev, t)
+    base = Image.fromarray(frame).convert('RGBA'); base.alpha_composite(layer)
+    frame = np.array(base.convert('RGB'))
+    for tr in TL['transitions']:
+        if transition_window(tr, t): frame = apply_transition(frame, tr, t)
+    return frame
+
+def probe_size(path):
+    o = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height',
+                        '-of', 'csv=p=0', path], capture_output=True, text=True).stdout.strip().split(',')
+    return int(o[0]), int(o[1])
+
+def setup(timeline_path):
+    global ST, TL, W, H, FPS
+    ST, TL = SL.load(timeline_path)
+    W, H, FPS = TL['canvas']['width'], TL['canvas']['height'], TL['canvas']['fps']
+    _fonts.clear(); _scrims.clear()
+
+def decode_filter(src_name):
+    vf = grade_filter()
+    if TL['sources'][src_name].get('hflip'): vf = 'hflip,' + vf
+    return vf
+
+def main(timeline_path, out_path, crf=18):
+    setup(timeline_path)
+    clips = TL['clips']
+    total = sum(c['out'] - c['in'] for c in clips)
+    nfr = int(round(total * FPS))
+    aud = TL.get('audio', {})
+    apath = SL.source_path(TL, aud['source']) if aud.get('source') else SL.source_path(TL, clips[0]['source'])
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                            '-ss', str(aud.get('in', 0)), '-i', apath, '-map', '0:v', '-map', '1:a:0', '-c:v', 'libx264', '-preset', 'medium',
+                            '-crf', str(crf), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out_path],
+                           stdin=subprocess.PIPE)
+    fi = 0
+    for c in clips:
+        path = SL.source_path(TL, c['source']); sw, sh = probe_size(path)
+        dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(c['in']), '-i', path, '-t', str(c['out'] - c['in']),
+                                '-vf', decode_filter(c['source']), '-r', str(FPS), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                               stdout=subprocess.PIPE)
+        fsz = sw * sh * 3
+        while fi < nfr:
+            buf = dec.stdout.read(fsz)
+            if len(buf) < fsz: break
+            enc.stdin.write(compose(np.frombuffer(buf, np.uint8).reshape(sh, sw, 3), fi / FPS).tobytes())
+            fi += 1
+            if fi % 100 == 0: print(f'{fi}/{nfr}', flush=True)
+        dec.stdout.close(); dec.wait()
+    enc.stdin.close(); enc.wait()
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2])

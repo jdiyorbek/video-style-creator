@@ -16,11 +16,14 @@ Umumiy tuzilma: repo ildizidagi `README.md`.
 ## Natija (har stil uçun)
 ```
 .claude/skills/reels-editor/styles/<nom>/
-  STYLE.md        # shablon_STYLE.md böyiça töldirilgan stil
+  style.json      # aniq qiymatlar (qonun): HEX, px, soniya, cubic-bezier. Format: reels-editor/schema/style.schema.json
+  STYLE.md        # shablon_STYLE.md böyiça töldirilgan tuşuntiriş (standart kodlari A–K)
   reference/      # namunadan kadrlar va effekt lentalari (har biri < 1 MB)
   fonts/          # bepul litsenziyali şrift fayllari (bölsa)
 ```
 Keyin `reels-editor/styles/README.md` dagi stillar röyxatiga bir qator qöşiladi.
+
+**style.json va STYLE.md bir xil gapirişi kerak.** STYLE.md dagi har qiymat style.json da bor; zid kelsa style.json yutadi. style.json da har komponentning `standard` maydoni standart kodini (C2, C5, D...) aytadi. Namuna: `reels-editor/styles/mars/style.json`.
 
 ---
 
@@ -71,7 +74,10 @@ Foydalanuvçidan söraladigan narsalar bir xabarda, qisqa röyxat bilan söralad
 Namuna limitni buzsa, foydalanuvçiga ayt va tanlatib ol.
 
 ### 5. Fayllarni yoz
-`shablon_STYLE.md` → `reels-editor/styles/<nom>/STYLE.md`, reference kadrlar, şrift fayllari. Styles röyxatini yangila.
+- `style.json`: `mars/style.json` tuzilmasi böyiça, barça qiymatlar raqam bilan. Sxemadan ötkaz (`stylelib.load_style('<nom>')`).
+- `STYLE.md`: `shablon_STYLE.md` böyiça.
+- reference kadrlar, şrift fayllari. Styles röyxatini yangila.
+- Stilga yangi komponent yoki ötiş turi kerak bölsa (masalan, röyxat, strelka): sxemaga, `python/render.py` ga va `after_effects/build_jsx.py` ga ham qöşiladi, aks holda u montajda işlamaydi.
 
 ### 6. Sinov render
 Reels Editor bilan stilni boşqa footage'ga qöllab 5–10 s sinov qil. Namuna bilan yonma-yon taqqosla, xavfsiz zona çiziqlari bilan telefon ölçamida kör. Sinovdan ötsa, holatini "sinovdan ötgan" qil.
@@ -89,4 +95,5 @@ MEMORY.md ga bir qator, commit va push. Foydalanuvçiga stilning 3–4 asosiy be
 - [ ] Hook'da 2–4 variant, CTA'da organik va reklama.
 - [ ] Brend slot'lari belgilangan, logo stilga kirmagan.
 - [ ] Taxminiy qiymatlarga ⚠ qöyilgan.
+- [ ] `style.json` sxemadan ötadi va STYLE.md bilan mos.
 - [ ] `styles/README.md` va MEMORY.md yangilangan.

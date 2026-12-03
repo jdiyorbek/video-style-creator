@@ -1,6 +1,6 @@
 # <Nomi> stili
 
-> Fayl: `.claude/skills/reels-editor/styles/<nom>/STYLE.md`. Bandlar `style-creator/standart.md` dagi kodlarga mos.
+> Fayl: `.claude/skills/reels-editor/styles/<nom>/STYLE.md`. Bandlar `style-creator/standart.md` dagi kodlarga mos. Yonida `style.json` turadi (aniq qiymatlar); zid kelsa `style.json` yutadi.
 > Holat: qoralama / sinovdan ötgan. Oxirgi yangilaniş: <sana>.
 
 ## A. Umumiy

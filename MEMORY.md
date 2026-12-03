@@ -15,14 +15,17 @@ Oxirgi yangilaniş: 2026-12-03
 - [ ] Mars stilini foydalanuvçi yuboradigan video bilan sinab, xatolardan stil va qoidalarni tuzatiş
 - [ ] Mars stilini quloq bilan tekşiriş: SFX bor-yöqligi va şrift nomi (Gilroy deb taxmin qilingan)
 - [ ] Vektor AI videosidagi matnlarni tekşiriş: ismlar, "Vektor AI" yozilişi, ba'zi iboralar ASR'dan taxminiy
+- [ ] After Effects skriptini (projects/reels5/ae/reels5.jsx) foydalanuvçi AE'sida sinaş. AE versiyasi va OS (Windows/Mac) hali aytilmagan
 - [ ] Informatsion Reels va reklama bitta stilning 2 varianti bölsinmi yoki alohida stil: qaror qiliş
 
 ## Tizim
-- Tuzilma README.md da. Style Creator standart.md böyiça stil yasab, reels-editor/styles/<nom>/STYLE.md ga soladi. Reels Editor umumiy montaj qoidalari + stil böyiça montaj qiladi.
-- Render dvigateli: .claude/skills/reels-editor/engine/mars_render.py (şrift yöli va Mars ranglari hali qattiq yozilgan).
+- Tuzilma README.md da. Style Creator standart.md böyiça stil yasab, reels-editor/styles/<nom>/ ga soladi (style.json + STYLE.md). Reels Editor umumiy montaj qoidalari + stil böyiça montaj qiladi.
+- Yagona tizim: style.json (qonun) + projects/<video>/timeline.json (montaj rejasi) → exporters/: python/render.py (mp4), after_effects/build_jsx.py (.jsx). Hamma qiymat fayldan, kodda qattiq yozilgan stil yöq.
+- Montaj rejalari: projects/reels5, projects/vektor. Manba video yöllari bu kompyuterniki, boşqa joyda `--source` bilan almaştiriladi.
 - Stillar: **mars** (qoralama, standart böyiça qayta yozildi, sinov kutilmoqda). Eski tahlil: arxiv/mars/SKILL.md.
 
 ## Muhim qarorlar
+- 2026-12-03: Hammasi yagona tizimga birlaşdi: stil ham, montaj ham aniq JSON faylda, har dastur (Python, After Effects, keyin Premiere) uçun eksportçi şu fayldan bir xil natija yasaydi. AE skripti haqiqiy AE'da hali sinalmagan.
 - 2026-12-03: Sinov videolari 1080p, 5 Mbps qilib yuboriladi (katta fayl yuklab oliş qiyin).
 - 2026-12-03: Yangi umumiy montaj qoidalari (buzilmaydi): subtitr öqib ulgurişga yetarli turadi (öqiş vaqti, gap tugagaç yana 1–2 s); asosiy obyekt (yuz, mahsulot) heç qaçon yopilmaydi, yozuv uning tepasi, pasti yoki yonida.
 - 2026-12-03: Tuzilma: Style Creator stil yasaydi va Reels Editor içiga soladi (10–100 stil böliş mumkin). Har stil bir xil standartga javob beradi (A–K, har element uçun 9 animatsiya parametri). Umumiy montaj qoidalari (xavfsiz zona, kesiş) Reels Editor'da.

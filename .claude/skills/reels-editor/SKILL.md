@@ -7,21 +7,37 @@ description: Reels Editor. Xom (kesilmagan) videoni tayyor 9:16 Reels yoki rekla
 
 **Vazifasi:** Reels montaj qiliş. Ikki narsaga tayanadi:
 1. **Umumiy montaj qoidalari** (şu fayl, 1-bölim): har qanday Reels'ga tegişli, stilga boğliq emas.
-2. **Stil** (`styles/<nom>/STYLE.md`): video qanday körinişi va harakatlanişi. Stillarni Style Creator yasaydi va şu papkaga soladi.
+2. **Stil** (`styles/<nom>/style.json` + `STYLE.md`): video qanday körinişi va harakatlanişi. Stillarni Style Creator yasaydi va şu papkaga soladi.
 
 Umumiy tuzilma: repo ildizidagi `README.md`.
+
+## Yagona tizim
+Hamma narsa aniq qiymatlar bilan faylda yoziladi, dastur faqat şu fayllardan işlaydi:
+- `style.json`: stilning **qonuni** (HEX rang, px ölçam, soniya, cubic-bezier easing). `STYLE.md` odam uçun tuşuntiriş. Zid kelsa `style.json` yutadi.
+- `projects/<video>/timeline.json`: bitta videoning **montaj rejasi** (bölaklar, kadrlar, matn, raqam, beyj, ötişlar).
+- `exporters/`: timeline + stil → tayyor natija. Har dastur uçun alohida, natija bir xil:
+  - `python/render.py` → mp4;
+  - `after_effects/build_jsx.py` → AE skripti (`.jsx`);
+  - keyin: Premiere va boşqalar.
 
 ## Fayllar
 ```
 reels-editor/
-  SKILL.md            # şu fayl: umumiy qoidalar va ish jarayoni
+  SKILL.md                  # şu fayl: umumiy qoidalar va ish jarayoni
+  schema/
+    style.schema.json       # style.json formati (video-style/1)
+    timeline.schema.json    # timeline.json formati (video-timeline/1)
   styles/
-    README.md         # stillar röyxati
-    <nom>/STYLE.md    # har stil (standart kodlari A–K bilan)
-  engine/
-    mars_render.py    # render dvigateli (ffmpeg + Python/PIL)
-    vektor_cfg.py     # namuna montaj rejasi (config)
+    README.md               # stillar röyxati
+    <nom>/style.json        # stil qiymatlari (qonun)
+    <nom>/STYLE.md          # stil tuşuntirişi (standart kodlari A–K)
+  exporters/
+    stylelib.py             # stil/timeline yuklaş, tekşiriş, brend slot'lari, easing
+    python/render.py        # mp4 render (ffmpeg + PIL)
+    python/preview.py       # tanlangan soniyalardan kontakt varaq
+    after_effects/          # build_jsx.py + runtime.jsx + README.md
 ```
+Videolar rejasi repo ildizida: `projects/<video>/timeline.json`, `transcript.json`, `ae/`.
 
 ## Qoidalar ustuvorligi
 1. Foydalanuvçining hozirgi gapi.
@@ -104,7 +120,7 @@ Instagram interfeysi kadrning çetlarini yopadi. Manbalarda raqamlar har xil, ş
 - Kadrni kör: oynadagidek teskari emasmi (`hflip`), nechta odam bor.
 
 ### 2.2. Stilni öqi
-`styles/<nom>/STYLE.md` ni töliq öqi. Ayniqsa B (tokenlar), C (komponentlar), D (ötişlar), H (vaziyat → yeçim) va I (CTA).
+`styles/<nom>/style.json` (aniq qiymatlar) va `STYLE.md` ni töliq öqi. Ayniqsa B (tokenlar), C (komponentlar), D (ötişlar), H (vaziyat → yeçim) va I (CTA).
 
 ### 2.3. Nutqni yozib ol
 - Whisper large-v3, `beam_size=5`, `condition_on_previous_text=False`, `initial_prompt` siz. Söz-söz vaqt olinadi.
@@ -118,16 +134,24 @@ Instagram interfeysi kadrning çetlarini yopadi. Manbalarda raqamlar har xil, ş
 ### 2.5. Ssenariy
 Hook, Body va CTA ga böl. Har kalit ibora uçun H-jadvaldan vaziyatni top va qaysi komponent çiqişini belgila.
 
-### 2.6. Montaj rejasi (config JSON)
-- `ranges`: qoldiriladigan bölaklar;
-- `shots`: har kesişdagi kadr (kimga crop, zoom, umumiy kadr);
+### 2.6. Montaj rejasi (`projects/<video>/timeline.json`)
+Format: `schema/timeline.schema.json`. Namuna: `projects/reels5/timeline.json`.
+- `sources`, `clips`: manba fayllar va qoldiriladigan bölaklar;
+- `shots`: har kesişdagi kadr (crop, zoom, umumiy kadr), öqiliş (`readability`: soya, scrim) va yopilmaydigan obyektlar (`protect`);
+- `events`: subtitle, number, badge, pill, söz vaqtiga boğlangan;
 - `transitions`: ötişlar (stil D);
-- `events`: matn, raqam, beyj va CTA, söz vaqtiga boğlangan.
+- `brand`: brend rangi, şrifti, logosi;
+- `style_overrides`: faqat şu video uçun stil qiymatini almaştiriş, sababi `notes` da.
+
+Stil qiymatlarini timeline'ga köçirma: timeline faqat "nima, qaçon, qayerda" ni aytadi, "qanday körinadi" stilda.
 
 ### 2.7. Render
-- `engine/mars_render.py <cfg.json> <out.mp4>`.
-- ⚠ Dvigatelda şrift yöli (`FONT`) va Mars ranglari qattiq yozilgan. Boşqa stilda ularni `STYLE.md` tokenlaridan olib, dvigatelni moslaş kerak.
-- Avval 3–5 ta muhim paytdan still kadr render qilib kör, keyin töliq render qil.
+Hammasi `exporters/` dan işga tuşadi:
+- Kontakt varaq (avval şu): `python3 python/preview.py <timeline.json> <sheet.jpg> 1.0 4.8 12.5 ...`
+- mp4: `python3 python/render.py <timeline.json> <out.mp4>`
+- After Effects: `python3 after_effects/build_jsx.py <timeline.json> <out.jsx> --source main=<foydalanuvçi kompyuteridagi yöl>` (batafsil: `after_effects/README.md`).
+- Timeline va stil yuklanganda JSON Schema bilan tekşiriladi (`jsonschema` örnatilgan bölsa).
+- Yangi stil yoki yangi komponent kerak bölsa: avval `style.json` va sxemaga qöş, keyin har eksportçiga. Bir eksportçida bor, boşqasida yöq narsa qilinmaydi.
 
 ### 2.8. Tekşiruv
 Har 2–3 soniyadan kadr olib kontakt varaq qil. Tekşir:
@@ -138,7 +162,7 @@ Har 2–3 soniyadan kadr olib kontakt varaq qil. Tekşir:
 - ovoz va matn sinxronmi;
 - stilga mosmi.
 
-Xato bölsa, config'ni tuzatib qayta render qil.
+Xato bölsa, `timeline.json` ni tuzatib qayta render qil. Xato stilga tegişli bölsa (har videoda takrorlanadi), `style.json` va `STYLE.md` ni tuzat.
 
 ### 2.9. Topşiriş
 - Videoni `output/` ga qöy (git'ga kirmaydi) va foydalanuvçiga yubor.

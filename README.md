@@ -10,14 +10,29 @@ Video montaj tizimi: Reels va reklama videolarini stillar asosida montaj qiliş.
           ▼
  ┌──────────────────┐   standart.md böyiça      ┌───────────────────────────────┐
  │  STYLE CREATOR   │ ─────────────────────────▶ │  REELS EDITOR                 │
- │  stil yasaydi    │   styles/<nom>/STYLE.md    │  styles/  (10, 20, 100 stil)  │
- └──────────────────┘   sifatida soladi          │  umumiy montaj qoidalari      │
-                                                 │  engine/  (render)            │
- xom video + stil nomi ─────────────────────────▶│  montaj qiladi                │
+ │  stil yasaydi    │   styles/<nom>/            │  styles/  (10, 20, 100 stil)  │
+ └──────────────────┘     style.json + STYLE.md  │  umumiy montaj qoidalari      │
+                                                 │  montaj qiladi                │
+ xom video + stil nomi ─────────────────────────▶│                               │
                                                  └───────────────┬───────────────┘
                                                                  ▼
-                                                     output/<video>.mp4
+                                               projects/<video>/timeline.json  (montaj rejasi)
+                                                                 │
+                                       ┌─────────────────────────┼─────────────────────────┐
+                                       ▼                         ▼                         ▼
+                              python/render.py         after_effects/build_jsx.py     (keyin: Premiere)
+                              output/<video>.mp4       projects/<video>/ae/*.jsx
 ```
+
+### Yagona tizim: hammasi aniq faylda
+| Fayl | Nima | Kim yozadi |
+|---|---|---|
+| `styles/<nom>/style.json` | stilning **qonuni**: HEX ranglar, px ölçamlar, soniyalar, cubic-bezier easing | Style Creator |
+| `styles/<nom>/STYLE.md` | odam uçun tuşuntiriş (standart kodlari). Zid kelsa `style.json` yutadi | Style Creator |
+| `projects/<video>/timeline.json` | bitta videoning montaj rejasi: bölaklar, kadrlar, matn, raqam, beyj, ötişlar | Reels Editor |
+| `exporters/*` | timeline + stil → mp4, After Effects `.jsx` ... Natija har dasturda bir xil | kod |
+
+Formatlar `reels-editor/schema/` da (JSON Schema). Dastur stil qiymatini heç qaçon özi "taxmin qilmaydi": hammasi `style.json` dan.
 
 - **Style Creator** stil yasaydi. Har stil bir xil **standart** böyiça yoziladi: 2 tagaça şrift, 3 tagaça rang, har element qanday kiradi, velocity, qanday töxtaydi, raqam qanday çiqadi, Hook / Body / CTA da nima böladi. Yasalgan stilni Reels Editor içidagi `styles/` papkasiga soladi.
 - **Reels Editor** montaj qiladi. Umumiy Reels qoidalari (xavfsiz zonalar, kesiş, ritm, öqiş tezligi) va tanlangan stil böyiça xom videoni tayyor videoga aylantiradi.
@@ -39,8 +54,15 @@ README.md                          # şu fayl: tizim tuzilmasi
     SKILL.md                       # umumiy montaj qoidalari va ish jarayoni
     styles/
       README.md                    # stillar röyxati
-      <nom>/STYLE.md               # har stil + reference/ + fonts/
-    engine/                        # render dvigateli (ffmpeg + Python/PIL)
+      <nom>/style.json             # stil qiymatlari (qonun)
+      <nom>/STYLE.md               # stil tuşuntirişi + reference/ + fonts/
+    schema/                        # style.json va timeline.json formatlari
+    exporters/
+      stylelib.py                  # umumiy: yuklaş, tekşiriş, brend, easing
+      python/                      # render.py (mp4), preview.py (kontakt varaq)
+      after_effects/               # build_jsx.py → .jsx skript (README.md içida)
+projects/
+  <video>/timeline.json            # har video montaj rejasi (+ transcript.json, ae/)
 arxiv/                             # işlatilmaydigan eski narsalar (skill sifatida yuklanmaydi)
   mars/                            # birinçi stil, eski formatda
 output/                            # tayyor videolar (git'ga kirmaydi)
@@ -67,4 +89,5 @@ Töliq: `.claude/skills/style-creator/standart.md`.
 ## Qanday işlatiladi
 - Yangi stil: "Şu videodan yangi stil yasa" (namuna video bilan) yoki stilni sözda tuşuntir.
 - Montaj: "Şu videoni <stil> stilida Reels qilib ber" (xom video bilan).
+- After Effects: "Şuni After Effects uçun qil": `.jsx` beriladi, AE'da File → Scripts → Run Script File.
 - Yangi qoida: "Mana bu qoida bölsin". Umumiy montaj qoidasi bölsa Reels Editor'ga, stil talabi bölsa standartga qöşiladi.

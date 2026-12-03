@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "video-timeline/1",
+  "description": "Bitta videoning montaj rejasi. Dasturga boğliq emas: Python render, After Effects va boşqa eksportçilar şu fayldan işlaydi. Vaqtlar soniyada, chiqiş videosi vaqti böyiça; joylar px da, canvas ölçamida.",
+  "type": "object",
+  "required": ["format", "style", "canvas", "sources", "clips", "shots", "events", "transitions"],
+  "properties": {
+    "format": { "const": "video-timeline/1" },
+    "title": { "type": "string" },
+    "style": { "type": "string", "description": "styles/<id>/style.json dagi id yoki style.json yöli" },
+    "brand": {
+      "type": "object",
+      "description": "Brend slot'lari: stilning ta'kid rangi, şrifti va logosini almaştiradi",
+      "properties": {
+        "accent_color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "font_file": { "type": "string" },
+        "logo_file": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "style_overrides": { "type": "object", "description": "Faqat şu video uçun stil qiymatlarini almaştiriş (style.json tuzilmasi bilan). Sababi notes da yoziladi." },
+    "canvas": {
+      "type": "object",
+      "required": ["width", "height", "fps"],
+      "properties": {
+        "width": { "type": "integer" }, "height": { "type": "integer" }, "fps": { "type": "number" }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": { "type": "string", "description": "absolyut yoki timeline.json ga nisbatan yöl" },
+          "hflip": { "type": "boolean" }
+        }
+      }
+    },
+    "clips": {
+      "type": "array", "minItems": 1,
+      "description": "Ketma-ket ulanadigan bölaklar (manba vaqti böyiça)",
+      "items": {
+        "type": "object", "required": ["source", "in", "out"],
+        "properties": { "source": { "type": "string" }, "in": { "type": "number" }, "out": { "type": "number" } }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "properties": { "source": { "type": "string" }, "in": { "type": "number" } }
+    },
+    "shots": {
+      "type": "array", "minItems": 1,
+      "description": "Har kesişdan boşlab kadr qanday crop qilinadi va matn qanday öqilişi",
+      "items": {
+        "type": "object", "required": ["t"],
+        "properties": {
+          "t": { "type": "number" },
+          "label": { "type": "string" },
+          "crop": {
+            "type": "object",
+            "properties": {
+              "mode": { "enum": ["crop", "wide_blur"] },
+              "zoom": { "type": "number" }, "cx": { "type": "number" }, "fy": { "type": "number" }, "fgy": { "type": "number" }
+            }
+          },
+          "readability": {
+            "type": "object",
+            "properties": { "shadow": { "type": "number" }, "scrim": { "type": "number" } }
+          },
+          "protect": {
+            "type": "array",
+            "description": "Yopilmasligi kerak bölgan obyektlar (yuz, qöllar, mahsulot): [x0,y0,x1,y1] canvas px",
+            "items": { "type": "object", "properties": { "name": { "type": "string" }, "box": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 } } }
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object", "required": ["type", "enter", "t0", "end", "cy", "line1"],
+            "properties": {
+              "type": { "const": "subtitle" },
+              "enter": { "enum": ["typewriter", "blur_words"] },
+              "t0": { "type": "number" }, "end": { "type": "number" }, "cy": { "type": "number" },
+              "line1": { "$ref": "#/$defs/words" }, "line2": { "$ref": "#/$defs/words" }
+            }
+          },
+          {
+            "type": "object", "required": ["type", "t0", "end", "cy", "counts"],
+            "properties": {
+              "type": { "const": "number" },
+              "t0": { "type": "number" }, "end": { "type": "number" }, "cy": { "type": "number" },
+              "suffix": { "type": "string" },
+              "counts": {
+                "type": "array", "minItems": 1,
+                "items": { "type": "object", "required": ["t", "from", "to", "dur"],
+                  "properties": { "t": { "type": "number" }, "from": { "type": "number" }, "to": { "type": "number" }, "dur": { "type": "number" } } }
+              },
+              "captions": {
+                "type": "array",
+                "items": { "type": "object", "required": ["t0", "end", "words"],
+                  "properties": { "t0": { "type": "number" }, "end": { "type": "number" }, "words": { "$ref": "#/$defs/words" } } }
+              }
+            }
+          },
+          {
+            "type": "object", "required": ["type", "t0", "end", "cy", "num", "label"],
+            "properties": {
+              "type": { "const": "badge" },
+              "t0": { "type": "number" }, "end": { "type": "number" }, "cy": { "type": "number" }, "cx": { "type": "number" },
+              "num": { "type": "string" }, "label": { "type": "string" },
+              "from": { "type": "string" }
+            }
+          },
+          {
+            "type": "object", "required": ["type", "t0", "end", "cy", "label"],
+            "properties": {
+              "type": { "const": "pill" },
+              "t0": { "type": "number" }, "end": { "type": "number" }, "cy": { "type": "number" }, "cx": { "type": "number" },
+              "label": { "type": "string" },
+              "from": { "type": "string" }
+            }
+          }
+        ]
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["t", "type"],
+        "properties": { "t": { "type": "number" }, "type": { "type": "string" } }
+      }
+    },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "words": {
+      "type": "array",
+      "description": "[söz, çiqiş vaqti (s)] juftlari",
+      "items": { "type": "array", "prefixItems": [{ "type": "string" }, { "type": "number" }], "minItems": 2, "maxItems": 2 }
+    }
+  }
+}

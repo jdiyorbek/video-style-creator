@@ -1,0 +1,38 @@
+# After Effects eksportçisi
+
+`timeline.json` + `style.json` → After Effects'da oçiladigan `.jsx` skript. Skript AE'ning özida töliq kompozitsiya yasaydi: footage, crop, matn, raqam, beyj, ötişlar. Hamma qatlam keyin qölda tahrirlanadi.
+
+## Yasaş (Claude yoki terminal)
+```bash
+python3 build_jsx.py ../../../../../projects/<nom>/timeline.json ../../../../../projects/<nom>/ae/<nom>.jsx \
+    --source main="D:/Video/Reels 5.mp4"
+```
+- `--source <nom>=<yöl>`: manba videoning **foydalanuvçi kompyuteridagi** yöli. Bu bermasa, timeline'dagi yöl yoziladi.
+- Windows yöllarida `/` işlatiladi (`D:/Video/x.mp4`).
+- Skript yolğiz fayl: içida ma'lumot (`var D = {...}`) va `runtime.jsx` bor.
+
+## AE'da işlatiş
+1. Stil şriftlarini örnat (Mars uçun: `styles/mars/fonts/Manrope.ttf`, Manrope-Bold/ExtraBold/SemiBold/Medium).
+2. AE: **File → Scripts → Run Script File…** → `.jsx` ni tanla.
+3. Loyiha paneli: `<title>` papkasi, içida asosiy kompozitsiya va beyj prekomplari.
+4. Oxirida "Eslatma" oynasi taxminiy joylarni aytadi.
+
+## Qanday işlaydi
+- Joylaşuv (matn ölçami, qator kengligi, söz joylari) Python render bilan **bir xil kod** bilan hisoblanadi (`python/render.py`), şuning uçun joylar piksel aniqligida bir xil.
+- Easing: stildagi cubic-bezier AE keyframe ease'ga (speed + influence) ötkaziladi.
+- Effektlar match name bilan, parametrlar indeks bilan qöşiladi: AE tili (ruscha, inglizça) farq qilmaydi.
+- Typewriter: matn animatori (Range Selector Start).
+- Counter: Slider Control + Source Text expression.
+- Raqam gradienti: Ramp + Set Matte.
+- Beyj va plaşka: prekomp + AE motion blur.
+- Ötişlar: oq solid / adjustment layer, HOLD keyframe'lar, Mosaic, Linear Wipe.
+
+## Taxminiy joylar (Python render'dan farqi)
+- Rang korreksiyasi: Brightness & Contrast + Vibrance + Unsharp Mask (aynan emas).
+- Raqamning oç qirrasi (rim) yöq.
+- Typewriter rangi harf böyiça keskin almaşadi (Python'da silliq).
+- Blur kuçi ≈ ×2 koeffitsiyent bilan ötkazilgan.
+
+## Tekşirilgan
+- Sintaksis (`node --check`) va AE obyekt modelining soxta nusxasi (mock) bilan quruq yurgiziş: xatosiz.
+- Haqiqiy AE'da hali sinalmagan.
