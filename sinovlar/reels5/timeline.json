@@ -698,38 +698,14 @@
       ]
     }
   ],
-  "transitions": [
-    {
-      "t": 4.76,
-      "type": "mosaic_cut"
-    },
-    {
-      "t": 16.16,
-      "type": "flash"
-    },
-    {
-      "t": 29.2,
-      "type": "flash"
-    },
-    {
-      "t": 32.68,
-      "type": "mosaic_cut"
-    },
-    {
-      "t": 42.08,
-      "type": "flash"
-    },
-    {
-      "t": 48.52,
-      "type": "flash"
-    }
-  ],
+  "transitions": [],
   "notes": [
     "Intervyu, manba allaqaçon kesilgan va vertikal.",
     "Kremrang kostyum: yaqin kadrlarda scrim 0.38 + soya 0.5, 2-qator SemiBold (Mars B7 dan çetlaniş).",
     "Umumiy kadrlar 1.15x yaqinlaştirilgan, matn stol ustida (B8).",
     "Umumiy kadrlar 16.16, 32.68, 37.24: odam pastroq crop qilindi (fy 828, zoom 1.15), boşining tepasida yozuvga joy bölsin; qöllar pastda harakat qiladi (1.5).",
-    "Subtitrlar töliq gap bilan (foydalanuvçi qoidasi 2026-12-03: 5–6 sözlik gap qisqartirilmaydi). ASR sifati past: 5.5–7.6 s (\"Hozir masalan biznes...\"), 17.5–19.9 (\"Bankda doimiy ... turishi kerak\") va 48.4–49.7 joylari taxminiy, foydalanuvçi tekşirsin."
+    "Subtitrlar töliq gap bilan (foydalanuvçi qoidasi 2026-12-03: 5–6 sözlik gap qisqartirilmaydi). ASR sifati past: 5.5–7.6 s (\"Hozir masalan biznes...\"), 17.5–19.9 (\"Bankda doimiy ... turishi kerak\") va 48.4–49.7 joylari taxminiy, foydalanuvçi tekşirsin.",
+    "Ötişlar yöq (foydalanuvçi qarori 2026-12-03): Hook → Body, Body → CTA va boşqa joylarda ham oddiy kesiş."
   ],
   "style_overrides": {
     "components": {

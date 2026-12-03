@@ -130,6 +130,8 @@ Namunada yöq. Reklama CTA uçun [taklif]: alohida strelka yöq, örniga C7 pla�
 Hook'ning boşida (0.0 s): kenglik ≈55%, markazda, pastdan blur bilan çiqadi (0.3 s, ease-out). CTA oxirida ham qaytişi mumkin [taklif]. Logo berilmasa, slot böş qoladi va Hook B-uslub matn bilan boşlanadi.
 
 ## D. Ötişlar [ölçangan]
+**Foydalanuvçi qarori (2026-12-03): ötiş işlatilmaydi, hamma joyda oddiy kesiş.** Piksel, diagonal va mozaika ötişlar sinab körildi, yoqmadi. Quyidagi jadval faqat ma'lumot uçun; foydalanuvçi aniq sörasagina işlat.
+
 | Nomi | Körinişi | Kadr @30 | Ovoz | Qaçon |
 |---|---|---|---|---|
 | Oq çaqnaş (asosiy) | kadr 4 kadrda oqarib ketadi, 2–3 kadr toza oq, yangi sahna iliq sariq light leak bilan oçiladi | 10 kadr (≈0.35 s) | yöq ⚠ | oddiy sahna almaşişi |

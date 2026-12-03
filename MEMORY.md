@@ -33,6 +33,7 @@ Oxirgi yangilaniş: 2026-12-03
 - 2026-12-03: `diag` (bir xil rang polosa) ham yoqmadi. Endi `mosaic_cut`: videoning öz mozaika polosasi öng-pastdan 45°, çetida mayda va yarim şaffof kvadratlar, örtasida katta; polosa örtasi kesiş çizigi. Manba allaqaçon kesilgan bitta video bölgani uçun AE'da qöşni kadrning vaqti surilgan qisqa nusxasi + Linear Wipe işlatiladi.
 - 2026-12-03: mosaic_cut yangilandi: kesişda butun ekran mozaika, kvadratlar 24–60 px (farq kiçikroq), içida asosiy rangli kubikçalar.
 - 2026-12-03 (namuna kadri): mosaic_cut kesişda oqarib deyarli oppoq böladi (92%), keyin teskari; kvadratlar deyarli bir xil 40–54 px; kubikçalar faqat butun ekran payti, butun katak va qisqa qatorlar.
+- 2026-12-03: YAKUNIY: ötişlar umuman işlatilmaydi (pixel, diag, mosaic_cut hammasi yoqmadi). Hook → Body, Body → CTA va boşqa joylarda oddiy kesiş. Keyingi qadam: Hook, foydalanuvçi reference yuboradi.
 - 2026-12-03: Mars typewriter'ga piksel/mosaic/glitch variantlari sinaldi, foydalanuvçiga yoqmadi: asl holatiga (coral → oq, per-harf) qaytarildi. Remote Control (foydalanuvçi kompyuterida AE) işlatilmaydi: hammasi şu yerda .jsx + emulate.py orqali.
 - 2026-12-03: Qoida (buzilmaydi): foydalanuvçiga körsatiladigan har kadr va video .jsx dan (build_jsx.py → emulate.py) çiqadi. Python render.py faqat ölçov va qoidalar uçun.
 - 2026-12-03: AE skripti Linux'da after_effects/emulate.py bilan .jsx ma'lumotining özidan render qilinib tekşiriladi (expression'lar node'da). Foydalanuvçiga .jsx faqat şundan keyin beriladi. Sabab: Python toza, AE xato bölib çiqqan edi.
