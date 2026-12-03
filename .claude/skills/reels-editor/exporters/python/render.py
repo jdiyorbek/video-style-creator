@@ -430,11 +430,13 @@ def apply_transition(frame, tr, t):
             small = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).resize((max(1, W // b), max(1, H // b)), Image.BOX)
             mos = np.array(small.resize((W, H), Image.NEAREST), float)
             out = np.where(m, out * (1 - op) + mos * op, out)
-        cu = sm['cubes']; cm = np.zeros((H, W), bool)
-        for x0, y0, x1, y1 in mosaic_cubes(sm):
-            cm[int(y0):int(y1), int(x0):int(x1)] = True
-        cm &= r < 1 - cu['level'] / nl
-        out[cm] = np.array(C(cu['color'])[:3], float)
+        wa = mosaic_white(sm, d)
+        if wa > 0:
+            m = (r < 1)[..., None]
+            out = np.where(m, out * (1 - wa) + np.array(C(sm['white']['color'])[:3], float) * wa, out)
+        if mosaic_full(sm, d):
+            for x0, y0, x1, y1 in mosaic_cubes(sm):
+                out[int(y0):int(y1), int(x0):int(x1)] = np.array(C(sm['cubes']['color'])[:3], float)
         f = out
     elif tr['type'] == 'diag':
         e_lead, e_tail = diag_edges(TR['diag'], d)
@@ -463,7 +465,8 @@ def mosaic_seam(s, d):
     (0 = bottom-right corner, 1 = top-left) for frame offset d; it reaches 0.5 at the cut."""
     n = s['pre_frames'] + s['post_frames']
     k = min(max((d + s['pre_frames']) / n, 0), 1)
-    e = E(s['ease'])(k)
+    u = 2 * k - 1                                    # fast in, slows down while the mosaic fills the screen, fast out
+    e = 0.5 + 0.5 * np.sign(u) * abs(u) ** s['mid_power']
     w = s['half_width']
     return -w + e * (1 + 2 * w)
 
@@ -474,7 +477,24 @@ def mosaic_cubes(s):
     nx, ny = max(1, W // b), max(1, H // b); bw, bh = W / nx, H / ny
     rng = np.random.default_rng(cu['seed'])
     cells = rng.choice(nx * ny, int(nx * ny * cu['share']), replace=False)
-    return [(c % nx * bw, c // nx * bh, (c % nx + 1) * bw, (c // nx + 1) * bh) for c in sorted(cells)]
+    out = []
+    for c in sorted(cells):            # horizontal runs of 1..run_max cells, as in the sample frame
+        x, y = c % nx, c // nx; n = int(rng.integers(1, cu.get('run_max', 1) + 1)); x1 = min(nx, x + n)
+        out.append((x * bw, y * bh, x1 * bw, (y + 1) * bh))
+    return out
+
+def mosaic_full(s, d):
+    """True while the band's outer strip covers the whole frame."""
+    c = mosaic_seam(s, d); w = s['half_width']
+    return c - w <= 0 and c + w >= 1
+
+def mosaic_white(s, d):
+    """White wash over the mosaic around the cut: rises to near white, then reverses (user, 2026-12-03)."""
+    k = s['white']['keys']
+    if d <= k[0][0] or d >= k[-1][0]: return 0.0
+    for (d0, a0), (d1, a1) in zip(k, k[1:]):
+        if d0 <= d <= d1: return a0 + (a1 - a0) * (d - d0) / (d1 - d0)
+    return 0.0
 
 def diag_proj():
     yy, xx = np.mgrid[0:H, 0:W].astype(float)

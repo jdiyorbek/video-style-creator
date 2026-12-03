@@ -332,6 +332,9 @@ def mask_alpha(mk, shape_hw):
             for b in mk['rects']: u[int(round(b[1])):int(round(b[3])), int(round(b[0])):int(round(b[2]))] = 1
             a = a * u
         return blur(a, f / 4.0) if f else a
+    if 'rects' in mk:
+        for b in mk['rects']: a[int(round(b[1])):int(round(b[3])), int(round(b[0])):int(round(b[2]))] = 1
+        return blur(a, f / 4.0) if f else a
     b = mk['box']
     cv2.rectangle(a, (int(b[0]), int(b[1])), (int(b[2]), int(b[3])), 1.0, -1)
     return blur(a, f / 4.0)          # AE feather = total soft width; ~4 sigma

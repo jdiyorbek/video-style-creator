@@ -143,6 +143,7 @@ function maskRect(layer, s) {
             rm.property("ADBE Mask Shape").setValue(polyShape([[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]));
         }
     }
+    if (s.rects && !s.poly) return;
     var m = mpar.addProperty("ADBE Mask Atom");
     if (s.rects) m.maskMode = MaskMode.INTERSECT;
     if (s.poly) {   // keyframed polygon, hold between keys
