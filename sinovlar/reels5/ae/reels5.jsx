@@ -364,7 +364,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (0.0 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (0.0 + (textIndex - 1) / 16.8) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -373,7 +373,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.0 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.0 + (textIndex - 1) / 16.8) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -404,7 +404,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 0.9,
+"in_t": 0.5952380952380952,
 "out_t": 2.5,
 "fx": [
 {
@@ -437,7 +437,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (0.9 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (0.5952 + (textIndex - 1) / 16.8) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -446,7 +446,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (0.5952 + (textIndex - 1) / 16.8) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -881,7 +881,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (4.9 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (4.9 + (textIndex - 1) / 22.667) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -890,7 +890,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (4.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (4.9 + (textIndex - 1) / 22.667) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -921,7 +921,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 5.05,
+"in_t": 5.120588235294118,
 "out_t": 7.75,
 "fx": [
 {
@@ -968,7 +968,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (5.05 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (5.1206 + (textIndex - 1) / 22.667) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -977,7 +977,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.05 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.1206 + (textIndex - 1) / 22.667) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -1008,7 +1008,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 5.3,
+"in_t": 5.429411764705882,
 "out_t": 7.75,
 "fx": [
 {
@@ -1055,7 +1055,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (5.3 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (5.4294 + (textIndex - 1) / 22.667) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -1064,7 +1064,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (5.4294 + (textIndex - 1) / 22.667) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -1822,7 +1822,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (12.1 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (12.1 + (textIndex - 1) / 17.536) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -1831,7 +1831,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.1 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.1 + (textIndex - 1) / 17.536) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -1862,7 +1862,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 12.4,
+"in_t": 12.328108108108108,
 "out_t": 14.5,
 "fx": [
 {
@@ -1909,7 +1909,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (12.4 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (12.3281 + (textIndex - 1) / 17.536) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -1918,7 +1918,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.4 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.3281 + (textIndex - 1) / 17.536) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -1949,7 +1949,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 12.9,
+"in_t": 12.613243243243243,
 "out_t": 14.5,
 "fx": [
 {
@@ -1996,7 +1996,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (12.9 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (12.6132 + (textIndex - 1) / 17.536) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -2005,7 +2005,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.9 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (12.6132 + (textIndex - 1) / 17.536) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2036,7 +2036,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 13.44,
+"in_t": 13.069459459459459,
 "out_t": 14.5,
 "fx": [
 {
@@ -2083,7 +2083,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (13.44 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (13.0695 + (textIndex - 1) / 17.536) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -2092,7 +2092,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.44 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.0695 + (textIndex - 1) / 17.536) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2123,7 +2123,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 13.86,
+"in_t": 13.753783783783783,
 "out_t": 14.5,
 "fx": [
 {
@@ -2170,7 +2170,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (13.86 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (13.7538 + (textIndex - 1) / 17.536) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -2179,7 +2179,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.86 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (13.7538 + (textIndex - 1) / 17.536) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2422,7 +2422,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (16.3 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (16.3 + (textIndex - 1) / 9.091) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -2431,7 +2431,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (16.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (16.3 + (textIndex - 1) / 9.091) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2462,7 +2462,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 18.0,
+"in_t": 17.07,
 "out_t": 20.099999999999998,
 "fx": [
 {
@@ -2509,7 +2509,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (18.0 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (17.07 + (textIndex - 1) / 9.091) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -2518,7 +2518,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.0 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (17.07 + (textIndex - 1) / 9.091) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2549,7 +2549,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 18.64,
+"in_t": 17.84,
 "out_t": 20.099999999999998,
 "fx": [
 {
@@ -2596,7 +2596,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (18.64 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (17.84 + (textIndex - 1) / 9.091) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -2605,7 +2605,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.64 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (17.84 + (textIndex - 1) / 9.091) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2636,7 +2636,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 19.1,
+"in_t": 18.28,
 "out_t": 20.099999999999998,
 "fx": [
 {
@@ -2683,7 +2683,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (19.1 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (18.28 + (textIndex - 1) / 9.091) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -2692,7 +2692,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (19.1 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (18.28 + (textIndex - 1) / 9.091) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2723,7 +2723,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 19.36,
+"in_t": 19.16,
 "out_t": 20.099999999999998,
 "fx": [
 {
@@ -2770,7 +2770,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (19.36 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (19.16 + (textIndex - 1) / 9.091) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -2779,7 +2779,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (19.36 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (19.16 + (textIndex - 1) / 9.091) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2902,7 +2902,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (20.05 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (20.05 + (textIndex - 1) / 15.873) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -2911,7 +2911,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (20.05 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (20.05 + (textIndex - 1) / 15.873) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -2942,7 +2942,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 20.66,
+"in_t": 20.617,
 "out_t": 22.8,
 "fx": [
 {
@@ -2989,7 +2989,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (20.66 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (20.617 + (textIndex - 1) / 15.873) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -2998,7 +2998,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (20.66 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (20.617 + (textIndex - 1) / 15.873) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3029,7 +3029,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 21.38,
+"in_t": 20.995,
 "out_t": 22.8,
 "fx": [
 {
@@ -3076,7 +3076,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (21.38 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (20.995 + (textIndex - 1) / 15.873) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -3085,7 +3085,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.38 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (20.995 + (textIndex - 1) / 15.873) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3116,7 +3116,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 21.54,
+"in_t": 21.247,
 "out_t": 22.8,
 "fx": [
 {
@@ -3163,7 +3163,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (21.54 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (21.247 + (textIndex - 1) / 15.873) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -3172,7 +3172,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.54 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.247 + (textIndex - 1) / 15.873) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3203,7 +3203,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 21.7,
+"in_t": 21.499000000000002,
 "out_t": 22.8,
 "fx": [
 {
@@ -3250,7 +3250,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (21.7 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (21.499 + (textIndex - 1) / 15.873) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -3259,7 +3259,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.7 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (21.499 + (textIndex - 1) / 15.873) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3290,7 +3290,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 22.08,
+"in_t": 22.066,
 "out_t": 22.8,
 "fx": [
 {
@@ -3337,7 +3337,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (22.08 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (22.066 + (textIndex - 1) / 15.873) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -3346,7 +3346,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.08 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.066 + (textIndex - 1) / 15.873) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -3377,7 +3377,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 22.22,
+"in_t": 22.318,
 "out_t": 22.8,
 "fx": [
 {
@@ -3424,7 +3424,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (22.22 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (22.318 + (textIndex - 1) / 15.873) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -3433,7 +3433,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.22 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (22.318 + (textIndex - 1) / 15.873) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -4028,7 +4028,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (24.5 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (24.5 + (textIndex - 1) / 11.732) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -4037,7 +4037,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.5 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.5 + (textIndex - 1) / 11.732) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -4068,7 +4068,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 24.68,
+"in_t": 24.926190476190477,
 "out_t": 26.4,
 "fx": [
 {
@@ -4115,7 +4115,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (24.68 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (24.9262 + (textIndex - 1) / 11.732) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -4124,7 +4124,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.68 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (24.9262 + (textIndex - 1) / 11.732) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -4155,7 +4155,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 25.94,
+"in_t": 25.863809523809525,
 "out_t": 26.4,
 "fx": [
 {
@@ -4202,7 +4202,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (25.94 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (25.8638 + (textIndex - 1) / 11.732) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -4211,7 +4211,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (25.94 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (25.8638 + (textIndex - 1) / 11.732) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -6039,7 +6039,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 39.28,
+"in_t": 39.2,
 "out_t": 42.25,
 "fx": [
 {
@@ -6086,7 +6086,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (39.28 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (39.2 + (textIndex - 1) / 14.097) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -6095,7 +6095,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.28 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.2 + (textIndex - 1) / 14.097) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -6126,7 +6126,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 39.45,
+"in_t": 39.48375,
 "out_t": 42.25,
 "fx": [
 {
@@ -6173,7 +6173,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (39.45 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (39.4838 + (textIndex - 1) / 14.097) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -6182,7 +6182,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.45 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.4838 + (textIndex - 1) / 14.097) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -6213,7 +6213,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 40.18,
+"in_t": 39.838437500000005,
 "out_t": 42.25,
 "fx": [
 {
@@ -6260,7 +6260,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (40.18 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (39.8384 + (textIndex - 1) / 14.097) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -6269,7 +6269,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.18 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (39.8384 + (textIndex - 1) / 14.097) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -6300,7 +6300,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 40.48,
+"in_t": 40.335,
 "out_t": 42.25,
 "fx": [
 {
@@ -6347,7 +6347,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (40.48 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (40.335 + (textIndex - 1) / 14.097) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -6356,7 +6356,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.48 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (40.335 + (textIndex - 1) / 14.097) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -6387,7 +6387,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 41.12,
+"in_t": 41.1153125,
 "out_t": 42.25,
 "fx": [
 {
@@ -6434,7 +6434,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (41.12 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (41.1153 + (textIndex - 1) / 14.097) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -6443,7 +6443,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (41.12 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (41.1153 + (textIndex - 1) / 14.097) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -6731,7 +6731,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (44.3 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (44.3 + (textIndex - 1) / 15.2) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -6740,7 +6740,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.3 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.3 + (textIndex - 1) / 15.2) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -6771,7 +6771,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 44.55,
+"in_t": 44.76052631578948,
 "out_t": 46.6,
 "fx": [
 {
@@ -6818,7 +6818,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (44.55 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (44.7605 + (textIndex - 1) / 15.2) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -6827,7 +6827,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.55 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (44.7605 + (textIndex - 1) / 15.2) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -6858,7 +6858,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 45.2,
+"in_t": 45.15526315789474,
 "out_t": 46.6,
 "fx": [
 {
@@ -6905,7 +6905,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (45.2 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (45.1553 + (textIndex - 1) / 15.2) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -6914,7 +6914,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (45.2 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (45.1553 + (textIndex - 1) / 15.2) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -7391,7 +7391,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (48.7 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (48.7 + (textIndex - 1) / 11.673) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -7400,7 +7400,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (48.7 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (48.7 + (textIndex - 1) / 11.673) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -7431,7 +7431,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 50.64,
+"in_t": 49.471000000000004,
 "out_t": 51.6,
 "fx": [
 {
@@ -7478,7 +7478,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (50.64 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (49.471 + (textIndex - 1) / 11.673) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -7487,7 +7487,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (50.64 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (49.471 + (textIndex - 1) / 11.673) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {
@@ -7518,7 +7518,7 @@ var D = {
 1.0
 ],
 "justify": "left",
-"in_t": 50.92,
+"in_t": 50.156333333333336,
 "out_t": 51.6,
 "fx": [
 {
@@ -7565,7 +7565,7 @@ var D = {
 {
 "name": "typewriter",
 "opacity": 0,
-"expr": "mul(selectorValue, time < (50.92 + (textIndex - 1) / 26) ? 1 : 0);"
+"expr": "mul(selectorValue, time < (50.1563 + (textIndex - 1) / 11.673) ? 1 : 0);"
 },
 {
 "name": "accent",
@@ -7574,7 +7574,7 @@ var D = {
 0.3137,
 0.1569
 ],
-"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (50.92 + (textIndex - 1) / 26) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
+"expr": "function bz(x) { var t = x;\n  for (var i = 0; i < 10; i++) {\n    var fx = 3*0.33*t*(1-t)*(1-t) + 3*0.68*t*t*(1-t) + t*t*t - x;\n    var dx = 3*0.33*(1-t)*(1-t) + 6*(0.68-0.33)*t*(1-t) + 3*(1-0.68)*t*t;\n    if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - fx / dx)); }\n  return 3*1.0*t*(1-t)*(1-t) + 3*1.0*t*t*(1-t) + t*t*t; }\nvar k = Math.min(1, Math.max(0, (time - (50.1563 + (textIndex - 1) / 11.673) - 0.12) / 0.28));\nmul(selectorValue, 1 - bz(k));"
 }
 ],
 "opacity": {

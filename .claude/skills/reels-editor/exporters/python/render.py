@@ -172,6 +172,20 @@ def layout_lines(l1, l2, cy):
             x += ww + sp
     return out
 
+def typewriter_pace(ev, items):
+    """Typewriter with pace "chunk": the whole phrase types out evenly from the phrase start (t0),
+    finishing as the last word is spoken, instead of each word waiting for its own spoken time.
+    Sets it['t'] per word and returns the letters-per-second rate."""
+    tw = comp('subtitle')['enter']['typewriter']; rate = tw['rate_chars_per_s']
+    if tw.get('pace') != 'chunk' or not items: return rate
+    n = sum(len(it['w']) for it in items) + len(items) - 1          # one letter of pause between words
+    span = max(items[-1]['t'] + tw.get('pace_tail', 0.35) - ev['t0'], 0.1)
+    rate = min(rate, max(tw.get('pace_min_rate', 6), n / span))
+    c = 0
+    for it in items:
+        it['t'] = ev['t0'] + c / rate; c += len(it['w']) + 1
+    return rate
+
 def word_blur_in(it, t, alpha_mul, extra_blur):
     b = comp('subtitle')['enter']['blur_words']
     dt = t - it['t']
@@ -185,7 +199,10 @@ def draw_subtitle(layer, ev, t):
     end = ev['end']
     if t < ev['t0'] - 0.01 or t > end + ex['duration'] + 0.05: return
     out_p = clamp01((t - end) / ex['duration']) if t > end else 0
-    items = ev.setdefault('_lay', layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy']))
+    if '_lay' not in ev:
+        ev['_lay'] = layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy'])
+        if ev['enter'] == 'typewriter': ev['_rate'] = typewriter_pace(ev, ev['_lay'])
+    items = ev['_lay']
     sc = ST['readability']['scrim']
     vis = clamp01((t - ev['t0']) / 0.2) * (1 - out_p)
     scrim(layer, ev['cy'] + sc['dy'], sc['height_two_lines'] if ev.get('line2') else sc['height_one_line'], CUR.get('scrim', 0) * vis)
@@ -193,7 +210,7 @@ def draw_subtitle(layer, ev, t):
         dt = t - it['t']
         if dt < 0: continue
         if ev['enter'] == 'typewriter':
-            tw = cs['enter']['typewriter']; rate = tw['rate_chars_per_s']
+            tw = cs['enter']['typewriter']; rate = ev.get('_rate', tw['rate_chars_per_s'])
             n = len(it['w']); shown = min(n, int(dt * rate) + 1)
             c0, c1 = C(tw['color_from']), C(tw['color_to'])
             cols = []

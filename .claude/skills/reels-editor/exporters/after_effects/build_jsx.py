@@ -76,6 +76,7 @@ def exit_keys(end, base_opacity=100):
 def subtitle_layers(ev):
     cs = R.comp('subtitle'); ex = cs['exit']
     items = R.layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy'])
+    rate_ev = R.typewriter_pace(ev, items) if ev['enter'] == 'typewriter' else None
     rd = readability(ev['t0'])
     out = []
     if rd.get('scrim'):
@@ -93,7 +94,7 @@ def subtitle_layers(ev):
         L = {'type': 'text', 'name': it['w'], 'text': it['w'], 'font': ps(weight), 'size': f.size, 'color': rgb(cs['color']),
              'justify': 'left', 'in_t': t0, 'out_t': end2, 'fx': []}
         if ev['enter'] == 'typewriter':
-            tw = cs['enter']['typewriter']; n = len(it['w']); rate = tw['rate_chars_per_s']
+            tw = cs['enter']['typewriter']; n = len(it['w']); rate = round(rate_ev, 3)
             L['pos'] = [x, base_y]
             # Letter i (from 1) appears at t0 + (i-1)/rate, then fades color_from -> color_to
             # over color_duration after color_delay, with the style's cubic-bezier (as render.py).

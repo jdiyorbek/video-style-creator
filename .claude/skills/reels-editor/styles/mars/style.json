@@ -68,6 +68,7 @@
         "typewriter": {
           "standard": "C2 B-uslub",
           "rate_chars_per_s": 26,
+          "pace": "chunk", "pace_tail": 0.35, "pace_min_rate": 6,
           "color_from": "accent",
           "color_to": "text",
           "color_delay": 0.12,
