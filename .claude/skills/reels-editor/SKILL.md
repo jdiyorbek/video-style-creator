@@ -50,7 +50,7 @@ Birinçi montaj qilişdan oldin, har yangi videoda, şu tekşiruv töliq qilinad
 5. **Öqiş vaqtini reja qil.** Har subtitr gap tugagaç kamida 1 s turişi kerak (1.4). Yozuvlar ketma-ket zič bölsa, buni oldindan bil.
 6. **Foydalanuvçidan söra** (u aytmagan bölsa, montajdan oldin bir xabarda):
    - **ekrandagi yozuvlar qaysi alifboda** [foydalanuvçi: juda muhim, 2026-12-03]: yangi özbek lotin alifbosi (ö, ğ, ş, ç: "Ö'SIŞ", "ko'p" → "köp") yoki eski (o‘, g‘, sh, ch: "O‘SISH", "ko‘p"). Javob subtitr, Hook tablosi, badge va motion'dagi hamma matnga tegişli. Standart yöq: har safar söra;
-   - **3 ta rang** [foydalanuvçi qarori, 2026-12-04]: matn rangi, asosiy (ta'kid) rang va fon (tablo/plaşka) rangi. Stilda faqat şu 3 ta rang bor (`style.json` → `palette`), qolgan hammasi şularning oç/töq tuslari (`colors`, kod hisoblaydi). Javobni `style_overrides.palette` ga yoz. Yangi rang qöşilmaydi;
+   - asosiy rang va ta'kid rangi qanday bölsin (brend rangi bormi);
    - sözlar qanday çiqsin: gap boşidan (chunk) yoki har söz aytilganda; typewriter, blur yoki boşqa kiriş;
    - matn qayerda tursin (past, örta, tepa) va qança katta;
    - video turi: organik Reels yoki reklama;
