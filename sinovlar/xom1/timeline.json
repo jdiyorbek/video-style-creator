@@ -166,15 +166,28 @@
    "cy": 1250,
    "line1": [
     [
-     "Natijasi",
-     11.92
+     "Bu",
+     10.88
     ],
     [
-     "nima?",
-     12.64
+     "hamkorlik",
+     11.2
+    ],
+    [
+     "natijasida",
+     11.92
     ]
    ],
-   "line2": []
+   "line2": [
+    [
+     "nimalarga",
+     12.64
+    ],
+    [
+     "erishdik?",
+     13.44
+    ]
+   ]
   },
   {
    "type": "subtitle",
@@ -206,41 +219,75 @@
   },
   {
    "type": "subtitle",
-   "key": true,
    "enter": "blur_words",
    "t0": 18.42,
-   "end": 22.7,
+   "end": 20.72,
    "cy": 1250,
    "line1": [
     [
-     "To‘lovsiz",
-     19.88
+     "Hech",
+     18.42
+    ],
+    [
+     "qanday",
+     18.74
+    ],
+    [
+     "abonent",
+     19.28
     ]
    ],
    "line2": [
     [
-     "abonent",
-     19.28
-    ],
-    [
-     "to‘lovi",
-     19.9
-    ],
-    [
-     "yo‘q",
-     20.5
+     "to‘lovlarsiz",
+     19.88
     ]
    ]
   },
   {
    "type": "subtitle",
    "enter": "typewriter",
-   "t0": 23.88,
+   "t0": 20.74,
+   "end": 23.12,
+   "cy": 1250,
+   "line1": [
+    [
+     "bank",
+     20.74
+    ],
+    [
+     "xizmatlaridan",
+     21.1
+    ]
+   ],
+   "line2": [
+    [
+     "foydalansa",
+     21.78
+    ],
+    [
+     "bo‘ladi.",
+     22.28
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 23.12,
    "end": 27.18,
    "cy": 1250,
    "line1": [
     [
-     "Rezident",
+     "IT",
+     23.88
+    ],
+    [
+     "Park",
+     24.32
+    ],
+    [
+     "rezidenti",
      24.62
     ]
    ],
@@ -313,48 +360,109 @@
   },
   {
    "type": "subtitle",
-   "key": true,
    "enter": "typewriter",
    "t0": 36.12,
-   "end": 41.64,
+   "end": 38.98,
    "cy": 1250,
    "line1": [
     [
-     "VIP",
-     37.58
+     "Bank",
+     36.12
+    ],
+    [
+     "xizmatlaridan",
+     36.58
     ]
    ],
    "line2": [
     [
-     "darajadagi",
-     37.98
+     "VIP",
+     37.58
     ],
     [
-     "xizmat",
-     39.78
+     "darajasida",
+     37.98
     ]
    ]
   },
   {
    "type": "subtitle",
    "enter": "blur_words",
-   "t0": 41.66,
-   "end": 46.22,
+   "t0": 39.0,
+   "end": 41.64,
    "cy": 1250,
    "line1": [
     [
-     "Mijozlarimizga",
-     42.54
+     "tez",
+     39.0
+    ],
+    [
+     "foydalanish",
+     39.78
     ]
    ],
    "line2": [
+    [
+     "imkoniyati",
+     40.34
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 41.66,
+   "end": 44.04,
+   "cy": 1250,
+   "line1": [
+    [
+     "Biz",
+     41.66
+    ],
+    [
+     "doim",
+     41.9
+    ]
+   ],
+   "line2": [
+    [
+     "mijozlarni",
+     42.54
+    ],
+    [
+     "o‘ylaymiz",
+     43.3
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 44.06,
+   "end": 46.5,
+   "cy": 1250,
+   "line1": [
     [
      "eng",
      44.06
     ],
     [
-     "yaxshisi",
+     "yaxshisini",
      44.52
+    ]
+   ],
+   "line2": [
+    [
+     "sizlarga",
+     45.12
+    ],
+    [
+     "berish",
+     45.54
+    ],
+    [
+     "uchun",
+     45.9
     ]
    ]
   },
@@ -362,7 +470,7 @@
    "type": "subtitle",
    "key": true,
    "enter": "typewriter",
-   "t0": 46.24,
+   "t0": 46.5,
    "end": 51.0,
    "cy": 1250,
    "line1": [
@@ -374,7 +482,7 @@
    "line2": [
     [
      "ko‘plab",
-     46.24
+     46.5
     ],
     [
      "banklar",
@@ -416,7 +524,7 @@
   "Alifbo: eski (o‘, sh, ch), reels5 dagidek; tasdiqlanmagan.",
   "Kompaniya nomi (ASR: 'Vincir Consult Group') aniq emas, ekranga çiqmadi.",
   "Noaniq: 'nimalarga erishdik?' (ASR: nimalar olalimiz), 'qayg‘uramiz' (ASR: qayğoramiz).",
-  "Foydalanuvçi qarori (2026-12-04): subtitr söz-söz emas; har gapdan muhim söz katta (C4 key rejimi), qolgani qisqa izoh.",
+  "Foydalanuvçi qarori (2026-12-04): subtitr söz-söz emas; faqat muhim joylar katta (C4 key: raqam rangida, 2-qator uzunligida), qolgani töliq gap yoki ma'nosi.",
   "51.96 dan keyin manbada qora kadr: CTA öqiliş vaqti uçun qoldirildi."
  ]
 }

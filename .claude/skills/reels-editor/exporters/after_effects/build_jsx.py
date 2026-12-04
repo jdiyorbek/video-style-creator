@@ -118,6 +118,12 @@ def subtitle_layers(ev):
             L['opacity'] = K((t0, 0), (t0 + d / b['opacity_speed'], 100), (end, 100), (end2, 0))
             L['fx'].append(gblur(K((t0, blur_ae(b['blur'])), (t0 + d, 0), (end, 0), (end2, blur_ae(ex['blur'])),
                                                                            e=[bez(b['ease']), 'linear', 'linear'])))
+        if it.get('fill') == 'number':
+            # C4 key word in the number colors (C5): Ramp + Set Matte, points on the comp-sized surface (+W/2, +H/2)
+            cn = R.comp('number'); _, ink_top, _, ink_bot = f.getbbox(it['w'], anchor='ls')
+            L['fx'] = [{'match': 'ADBE Ramp', 'p': {'1': [R.W / 2, R.H / 2 + ink_top], '2': rgb(cn['gradient'][0]),
+                                                    '3': [R.W / 2, R.H / 2 + ink_bot], '4': rgb(cn['gradient'][1])}},
+                       {'match': 'ADBE Set Matte3', 'p': {'layer_self': 1}}] + L['fx']
         if rd.get('shadow'):
             L['fx'].append(drop_shadow(rd['shadow']))
         out.append(L)

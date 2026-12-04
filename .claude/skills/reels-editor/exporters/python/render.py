@@ -171,17 +171,50 @@ def sub_spec(key=False):
 
 def layout_lines(l1, l2, cy, key=False):
     cs = sub_spec(key); out = []
-    for words, spec, ln in ((l1, cs['line1'], 1), (l2, cs['line2'], 2)):
+    for words, spec, ln in ((l2, cs['line2'], 2), (l1, cs['line1'], 1)):
         if not words: continue
         words = [(SL.glyphs(ST, w.upper() if spec.get('upper') else w), t) for w, t in words]
-        f = line_font(words, spec)
+        txt = ' '.join(w for w, _ in words)
+        y = cy + spec.get('dy', 0)
+        size0 = spec['size']
+        if ln == 1 and spec.get('match_line2'):
+            # C4 key mode (user, 2026-12-04): the big word's ink is as wide as line 2, sitting just above it
+            line2 = [it for it in out if it['line'] == 2]
+            if line2:
+                ink2 = _ink(line2)
+                fr = font(100, spec['weight']); l, _, r, _ = fr.getbbox(txt)
+                size0 = int(round(100 * (ink2[2] - ink2[0]) / max(1, r - l)))
+            size0 = max(spec.get('size_min', size0), min(spec.get('size_max', size0), size0))
+        f = line_font(words, dict(spec, size=size0))
+        if ln == 1 and spec.get('match_line2'):
+            _, _, _, b1 = f.getbbox(txt)
+            line2 = [it for it in out if it['line'] == 2]
+            top2 = _ink(line2)[1] if line2 else cy
+            y = top2 - spec.get('gap', 16) - b1
         sp = f.getlength(' ')
         widths = [f.getlength(w) for w, _ in words]
         x = W / 2 - (sum(widths) + sp * (len(words) - 1)) / 2
         for (w, t), ww in zip(words, widths):
-            out.append(dict(w=w, t=t, f=f, weight=spec['weight'], size0=spec['size'], line=ln, x=x, y=cy + spec['dy'], ww=ww))
+            out.append(dict(w=w, t=t, f=f, weight=spec['weight'], size0=size0, fill=spec.get('fill'), line=ln, x=x, y=y, ww=ww))
             x += ww + sp
+    out.sort(key=lambda it: it['line'])
     return out
+
+def _ink(items):
+    bs = [(it['x'] + l, it['y'] + t, it['x'] + r, it['y'] + b) for it in items for l, t, r, b in [it['f'].getbbox(it['w'])]]
+    return min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs)
+
+def number_fill(im):
+    """Recolor an RGBA text image with the number gradient (C5 colors), keeping its alpha."""
+    cn = comp('number')
+    a = np.array(im.getchannel('A'), float)
+    h, w = a.shape
+    ys = np.nonzero(a.max(1) > 25)[0]
+    y0, y1 = (ys[0], ys[-1]) if len(ys) else (0, h - 1)
+    tt = np.clip((np.arange(h) - y0) / max(1, y1 - y0), 0, 1)[:, None, None]
+    top, bot = (np.array(C(c)[:3], float) for c in cn['gradient'])
+    rgb = np.broadcast_to(top * (1 - tt) + bot * tt, (h, w, 3))
+    return Image.fromarray(np.dstack([rgb, a]).astype(np.uint8))
 
 def read_deadline(ev):
     """Rule (user, 2026-12-03): the whole phrase must be fully on screen READ_HOLD s before the block leaves,
@@ -262,6 +295,7 @@ def draw_subtitle(layer, ev, t):
             pos = (int(it['x'] + off[0]), int(it['y'] + off[1]))
         else:
             im, pos = word_blur_in(it, t, 1 - out_p, ex['blur'] * out_p)
+        if it.get('fill') == 'number': im = number_fill(im)
         text_shadow(layer, im, pos)
         paste(layer, im, pos)
 
