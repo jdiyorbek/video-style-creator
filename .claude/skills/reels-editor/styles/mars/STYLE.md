@@ -18,6 +18,8 @@
 - **A6. Manba:** Mars IT maktabi tanlov e'loni Reels'i (35.7 s, 720×1280, 25 fps). Kadrlar `reference/` da, eski töliq tahlil `arxiv/mars/SKILL.md` da.
 
 ## B. Tokenlar
+**3 ta asosiy rang** [foydalanuvçi qarori, 2026-12-04]: matn #FFFFFF, asosiy #F04014, fon #3A190C (`style.json` → `palette`). Boşqa hamma rang (raqam gradienti, Hook tablosi, ramka, ötiş ranglari) şu uçtasining oç yoki töq tusi, kod hisoblaydi (`colors`: `palette:asosiy+lighten:0.12` kabi). Pastdagi eski HEX qiymatlar tarix uçun; qonun `style.json`.
+
 
 **B1. Ranglar** [ölçangan]
 | Rol | HEX | Ulushi | Qayerda | Qayerda emas |

@@ -98,3 +98,7 @@ MEMORY.md ga bir qator, commit va push. Foydalanuvçiga stilning 3–4 asosiy be
 - [ ] Taxminiy qiymatlarga ⚠ qöyilgan.
 - [ ] `style.json` sxemadan ötadi va STYLE.md bilan mos.
 - [ ] `styles/README.md` va MEMORY.md yangilangan.
+
+
+## Ranglar [foydalanuvçi qarori, 2026-12-04]
+Stil faqat 3 ta rangdan iborat: matn, asosiy (ta'kid), fon (`palette`). Boşqa hamma rang `colors` da şulardan hisoblanadi (`palette:<nom>+lighten:k` / `+darken:k` / `+alpha:AA`). Namunada ko'p rang bölsa ham, eng muhim 3 tasini tanla va foydalanuvçiga tasdiqlat.
