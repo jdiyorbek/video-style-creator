@@ -1,0 +1,618 @@
+{
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 1.82,
+   "text": " As-salamu alaikum, khurmatli qizat uchile.",
+   "words": [
+    {
+     "w": " As",
+     "s": 0.0,
+     "e": 0.16
+    },
+    {
+     "w": "-salamu",
+     "s": 0.16,
+     "e": 0.46
+    },
+    {
+     "w": " alaikum,",
+     "s": 0.46,
+     "e": 0.74
+    },
+    {
+     "w": " khurmatli",
+     "s": 0.8,
+     "e": 1.18
+    },
+    {
+     "w": " qizat",
+     "s": 1.18,
+     "e": 1.48
+    },
+    {
+     "w": " uchile.",
+     "s": 1.48,
+     "e": 1.82
+    }
+   ]
+  },
+  {
+   "start": 1.96,
+   "end": 5.5,
+   "text": " Bugun sizler bilen, cüdayan bittayaqshi yangilik bilen bulishmakhchimiz.",
+   "words": [
+    {
+     "w": " Bugun",
+     "s": 1.96,
+     "e": 2.4
+    },
+    {
+     "w": " sizler",
+     "s": 2.4,
+     "e": 2.76
+    },
+    {
+     "w": " bilen,",
+     "s": 2.76,
+     "e": 3.14
+    },
+    {
+     "w": " cüdayan",
+     "s": 3.14,
+     "e": 3.72
+    },
+    {
+     "w": " bittayaqshi",
+     "s": 3.72,
+     "e": 4.24
+    },
+    {
+     "w": " yangilik",
+     "s": 4.24,
+     "e": 4.6
+    },
+    {
+     "w": " bilen",
+     "s": 4.6,
+     "e": 4.86
+    },
+    {
+     "w": " bulishmakhchimiz.",
+     "s": 4.86,
+     "e": 5.5
+    }
+   ]
+  },
+  {
+   "start": 5.74,
+   "end": 10.66,
+   "text": " Biz, Vincir Consult Group, Capital Bank bilen, xamkarlik yöylge xoydik.",
+   "words": [
+    {
+     "w": " Biz,",
+     "s": 5.74,
+     "e": 6.18
+    },
+    {
+     "w": " Vincir",
+     "s": 6.46,
+     "e": 7.24
+    },
+    {
+     "w": " Consult",
+     "s": 7.24,
+     "e": 7.52
+    },
+    {
+     "w": " Group,",
+     "s": 7.52,
+     "e": 7.92
+    },
+    {
+     "w": " Capital",
+     "s": 8.14,
+     "e": 8.5
+    },
+    {
+     "w": " Bank",
+     "s": 8.5,
+     "e": 8.96
+    },
+    {
+     "w": " bilen,",
+     "s": 8.96,
+     "e": 9.38
+    },
+    {
+     "w": " xamkarlik",
+     "s": 9.38,
+     "e": 9.96
+    },
+    {
+     "w": " yöylge",
+     "s": 9.96,
+     "e": 10.24
+    },
+    {
+     "w": " xoydik.",
+     "s": 10.24,
+     "e": 10.66
+    }
+   ]
+  },
+  {
+   "start": 10.88,
+   "end": 14.06,
+   "text": " Bu xamkarlik natijasida nimalar olalimiz.",
+   "words": [
+    {
+     "w": " Bu",
+     "s": 10.88,
+     "e": 11.2
+    },
+    {
+     "w": " xamkarlik",
+     "s": 11.2,
+     "e": 11.92
+    },
+    {
+     "w": " natijasida",
+     "s": 11.92,
+     "e": 12.64
+    },
+    {
+     "w": " nimalar",
+     "s": 12.64,
+     "e": 13.44
+    },
+    {
+     "w": " olalimiz.",
+     "s": 13.44,
+     "e": 14.06
+    }
+   ]
+  },
+  {
+   "start": 14.32,
+   "end": 18.18,
+   "text": " Bizdi mijozlarimiz, agar IT Park kampanyası buladigan busa,",
+   "words": [
+    {
+     "w": " Bizdi",
+     "s": 14.32,
+     "e": 14.72
+    },
+    {
+     "w": " mijozlarimiz,",
+     "s": 14.72,
+     "e": 15.48
+    },
+    {
+     "w": " agar",
+     "s": 15.7,
+     "e": 16.12
+    },
+    {
+     "w": " IT",
+     "s": 16.12,
+     "e": 16.4
+    },
+    {
+     "w": " Park",
+     "s": 16.4,
+     "e": 16.7
+    },
+    {
+     "w": " kampanyası",
+     "s": 16.7,
+     "e": 17.36
+    },
+    {
+     "w": " buladigan",
+     "s": 17.36,
+     "e": 17.78
+    },
+    {
+     "w": " busa,",
+     "s": 17.78,
+     "e": 18.18
+    }
+   ]
+  },
+  {
+   "start": 18.42,
+   "end": 22.62,
+   "text": " hiç qanday abanin tulovlarsiz bank hizmetlerden faydalansa buladi.",
+   "words": [
+    {
+     "w": " hiç",
+     "s": 18.42,
+     "e": 18.74
+    },
+    {
+     "w": " qanday",
+     "s": 18.74,
+     "e": 19.28
+    },
+    {
+     "w": " abanin",
+     "s": 19.28,
+     "e": 19.88
+    },
+    {
+     "w": " tulovlarsiz",
+     "s": 19.88,
+     "e": 20.74
+    },
+    {
+     "w": " bank",
+     "s": 20.74,
+     "e": 21.1
+    },
+    {
+     "w": " hizmetlerden",
+     "s": 21.1,
+     "e": 21.78
+    },
+    {
+     "w": " faydalansa",
+     "s": 21.78,
+     "e": 22.28
+    },
+    {
+     "w": " buladi.",
+     "s": 22.28,
+     "e": 22.62
+    }
+   ]
+  },
+  {
+   "start": 22.72,
+   "end": 27.2,
+   "text": " Bundan tashkari, IT Park Resident bulmagan boshqa mijozlarigiyam,",
+   "words": [
+    {
+     "w": " Bundan",
+     "s": 22.72,
+     "e": 23.14
+    },
+    {
+     "w": " tashkari,",
+     "s": 23.14,
+     "e": 23.68
+    },
+    {
+     "w": " IT",
+     "s": 23.88,
+     "e": 24.32
+    },
+    {
+     "w": " Park",
+     "s": 24.32,
+     "e": 24.62
+    },
+    {
+     "w": " Resident",
+     "s": 24.62,
+     "e": 25.08
+    },
+    {
+     "w": " bulmagan",
+     "s": 25.08,
+     "e": 25.76
+    },
+    {
+     "w": " boshqa",
+     "s": 25.76,
+     "e": 26.3
+    },
+    {
+     "w": " mijozlarigiyam,",
+     "s": 26.3,
+     "e": 27.2
+    }
+   ]
+  },
+  {
+   "start": 27.2,
+   "end": 31.0,
+   "text": " en minimallaştırilgən, kəmeytirilgən tariflər amal qiladi.",
+   "words": [
+    {
+     "w": " en",
+     "s": 27.2,
+     "e": 27.58
+    },
+    {
+     "w": " minimallaştırilgən,",
+     "s": 27.58,
+     "e": 29.16
+    },
+    {
+     "w": " kəmeytirilgən",
+     "s": 29.16,
+     "e": 29.94
+    },
+    {
+     "w": " tariflər",
+     "s": 29.94,
+     "e": 30.42
+    },
+    {
+     "w": " amal",
+     "s": 30.42,
+     "e": 30.66
+    },
+    {
+     "w": " qiladi.",
+     "s": 30.66,
+     "e": 31.0
+    }
+   ]
+  },
+  {
+   "start": 31.26,
+   "end": 34.3,
+   "text": " Kreditlər, depazitlər boyuqça ham ekskluziv,",
+   "words": [
+    {
+     "w": " Kreditlər,",
+     "s": 31.26,
+     "e": 32.06
+    },
+    {
+     "w": " depazitlər",
+     "s": 32.18,
+     "e": 32.96
+    },
+    {
+     "w": " boyuqça",
+     "s": 32.96,
+     "e": 33.32
+    },
+    {
+     "w": " ham",
+     "s": 33.32,
+     "e": 33.5
+    },
+    {
+     "w": " ekskluziv,",
+     "s": 33.5,
+     "e": 34.3
+    }
+   ]
+  },
+  {
+   "start": 34.3,
+   "end": 35.96,
+   "text": " yaxşı takliflə qolgə kirittik.",
+   "words": [
+    {
+     "w": " yaxşı",
+     "s": 34.3,
+     "e": 34.7
+    },
+    {
+     "w": " takliflə",
+     "s": 34.7,
+     "e": 35.14
+    },
+    {
+     "w": " qolgə",
+     "s": 35.14,
+     "e": 35.42
+    },
+    {
+     "w": " kirittik.",
+     "s": 35.42,
+     "e": 35.96
+    }
+   ]
+  },
+  {
+   "start": 36.12,
+   "end": 39.0,
+   "text": " Bank xizmetləridən VIP dərəcəsədə",
+   "words": [
+    {
+     "w": " Bank",
+     "s": 36.12,
+     "e": 36.58
+    },
+    {
+     "w": " xizmetləridən",
+     "s": 36.58,
+     "e": 37.58
+    },
+    {
+     "w": " VIP",
+     "s": 37.58,
+     "e": 37.98
+    },
+    {
+     "w": " dərəcəsədə",
+     "s": 37.98,
+     "e": 39.0
+    }
+   ]
+  },
+  {
+   "start": 39.0,
+   "end": 41.5,
+   "text": " tez faydalanış imkaniyyatını qolgə kirittik.",
+   "words": [
+    {
+     "w": " tez",
+     "s": 39.0,
+     "e": 39.78
+    },
+    {
+     "w": " faydalanış",
+     "s": 39.78,
+     "e": 40.34
+    },
+    {
+     "w": " imkaniyyatını",
+     "s": 40.34,
+     "e": 40.88
+    },
+    {
+     "w": " qolgə",
+     "s": 40.88,
+     "e": 41.1
+    },
+    {
+     "w": " kirittik.",
+     "s": 41.1,
+     "e": 41.5
+    }
+   ]
+  },
+  {
+   "start": 41.66,
+   "end": 43.84,
+   "text": " Biz xardayı, mücazlarımızgi qayğoramız,",
+   "words": [
+    {
+     "w": " Biz",
+     "s": 41.66,
+     "e": 41.9
+    },
+    {
+     "w": " xardayı,",
+     "s": 41.9,
+     "e": 42.4
+    },
+    {
+     "w": " mücazlarımızgi",
+     "s": 42.54,
+     "e": 43.3
+    },
+    {
+     "w": " qayğoramız,",
+     "s": 43.3,
+     "e": 43.84
+    }
+   ]
+  },
+  {
+   "start": 44.06,
+   "end": 46.24,
+   "text": " en yaxşısını sizləgi boruşu üçün",
+   "words": [
+    {
+     "w": " en",
+     "s": 44.06,
+     "e": 44.52
+    },
+    {
+     "w": " yaxşısını",
+     "s": 44.52,
+     "e": 45.12
+    },
+    {
+     "w": " sizləgi",
+     "s": 45.12,
+     "e": 45.54
+    },
+    {
+     "w": " boruşu",
+     "s": 45.54,
+     "e": 45.9
+    },
+    {
+     "w": " üçün",
+     "s": 45.9,
+     "e": 46.24
+    }
+   ]
+  },
+  {
+   "start": 46.24,
+   "end": 49.46,
+   "text": " kopla banklar va başqa tashkilatla bilan",
+   "words": [
+    {
+     "w": " kopla",
+     "s": 46.24,
+     "e": 46.88
+    },
+    {
+     "w": " banklar",
+     "s": 46.88,
+     "e": 47.48
+    },
+    {
+     "w": " va",
+     "s": 47.48,
+     "e": 48.18
+    },
+    {
+     "w": " başqa",
+     "s": 48.18,
+     "e": 48.64
+    },
+    {
+     "w": " tashkilatla",
+     "s": 48.64,
+     "e": 49.16
+    },
+    {
+     "w": " bilan",
+     "s": 49.16,
+     "e": 49.46
+    }
+   ]
+  },
+  {
+   "start": 49.46,
+   "end": 50.82,
+   "text": " xafqali qilisda davam etəmiz.",
+   "words": [
+    {
+     "w": " xafqali",
+     "s": 49.46,
+     "e": 49.92
+    },
+    {
+     "w": " qilisda",
+     "s": 49.92,
+     "e": 50.24
+    },
+    {
+     "w": " davam",
+     "s": 50.24,
+     "e": 50.54
+    },
+    {
+     "w": " etəmiz.",
+     "s": 50.54,
+     "e": 50.82
+    }
+   ]
+  },
+  {
+   "start": 50.88,
+   "end": 51.74,
+   "text": " Bizdə küzatı barim.",
+   "words": [
+    {
+     "w": " Bizdə",
+     "s": 50.88,
+     "e": 51.2
+    },
+    {
+     "w": " küzatı",
+     "s": 51.2,
+     "e": 51.5
+    },
+    {
+     "w": " barim.",
+     "s": 51.5,
+     "e": 51.74
+    }
+   ]
+  }
+ ]
+}
