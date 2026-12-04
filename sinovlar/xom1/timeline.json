@@ -1,0 +1,668 @@
+{
+ "format": "video-timeline/1",
+ "title": "xom1: Kapitalbank bilan hamkorlik",
+ "style": "mars",
+ "objects": "objects.json",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 25
+ },
+ "sources": {
+  "main": {
+   "path": "/mnt/user-data/uploads/94e856dd-c3f9-470e-b06a-247990252fe4/xom1.mp4",
+   "hflip": false
+  }
+ },
+ "clips": [
+  {
+   "source": "main",
+   "in": 0.0,
+   "out": 52.92
+  }
+ ],
+ "audio": {
+  "source": "main",
+  "in": 0.0
+ },
+ "shots": [
+  {
+   "t": 0.0,
+   "label": "M"
+  },
+  {
+   "t": 5.92,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 9.64,
+   "label": "B",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 11.0,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 14.44,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 27.56,
+   "label": "W",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 29.64,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 31.28,
+   "label": "W",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 32.84,
+   "label": "W",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 34.6,
+   "label": "W",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 36.24,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 39.0,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 41.68,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 51.96,
+   "label": "B"
+  }
+ ],
+ "events": [
+  {
+   "type": "hook_card",
+   "t0": 0.1,
+   "end": 5.6,
+   "cy": 1150,
+   "lines": [
+    "Abonent to‘lovsiz",
+    "bank?"
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 5.74,
+   "end": 10.86,
+   "cy": 1250,
+   "line1": [
+    [
+     "Biz",
+     5.74
+    ],
+    [
+     "Kapitalbank",
+     8.14
+    ],
+    [
+     "bilan",
+     8.96
+    ]
+   ],
+   "line2": [
+    [
+     "hamkorlikni",
+     9.38
+    ],
+    [
+     "yo‘lga",
+     9.96
+    ],
+    [
+     "qo‘ydik.",
+     10.24
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 10.88,
+   "end": 14.28,
+   "cy": 1250,
+   "line1": [
+    [
+     "Bu",
+     10.88
+    ],
+    [
+     "hamkorlik",
+     11.2
+    ],
+    [
+     "natijasida",
+     11.92
+    ]
+   ],
+   "line2": [
+    [
+     "nimalarga",
+     12.64
+    ],
+    [
+     "erishdik?",
+     13.44
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 14.32,
+   "end": 18.38,
+   "cy": 1250,
+   "line1": [
+    [
+     "Mijozlarimiz,",
+     14.72
+    ],
+    [
+     "agar",
+     15.7
+    ]
+   ],
+   "line2": [
+    [
+     "IT",
+     16.12
+    ],
+    [
+     "Park",
+     16.4
+    ],
+    [
+     "kompaniyasi",
+     16.7
+    ],
+    [
+     "bo‘lsa,",
+     17.78
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 18.42,
+   "end": 20.72,
+   "cy": 1250,
+   "line1": [
+    [
+     "Hech",
+     18.42
+    ],
+    [
+     "qanday",
+     18.74
+    ],
+    [
+     "abonent",
+     19.28
+    ]
+   ],
+   "line2": [
+    [
+     "to‘lovlarsiz",
+     19.88
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 20.74,
+   "end": 23.12,
+   "cy": 1250,
+   "line1": [
+    [
+     "bank",
+     20.74
+    ],
+    [
+     "xizmatlaridan",
+     21.1
+    ]
+   ],
+   "line2": [
+    [
+     "foydalansa",
+     21.78
+    ],
+    [
+     "bo‘ladi.",
+     22.28
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 23.12,
+   "end": 25.3,
+   "cy": 1250,
+   "line1": [
+    [
+     "Bundan",
+     22.72
+    ],
+    [
+     "tashqari,",
+     23.14
+    ]
+   ],
+   "line2": [
+    [
+     "IT",
+     23.88
+    ],
+    [
+     "Park",
+     24.32
+    ],
+    [
+     "rezidenti",
+     24.62
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 25.3,
+   "end": 27.18,
+   "cy": 1250,
+   "line1": [
+    [
+     "bo‘lmagan",
+     25.08
+    ],
+    [
+     "boshqa",
+     25.76
+    ]
+   ],
+   "line2": [
+    [
+     "mijozlarimizga",
+     26.3
+    ],
+    [
+     "ham",
+     26.9
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 27.2,
+   "end": 31.22,
+   "cy": 1250,
+   "line1": [
+    [
+     "Eng",
+     27.2
+    ],
+    [
+     "minimallashtirilgan",
+     27.58
+    ]
+   ],
+   "line2": [
+    [
+     "tariflar",
+     29.94
+    ],
+    [
+     "amal",
+     30.42
+    ],
+    [
+     "qiladi.",
+     30.66
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 31.26,
+   "end": 34.28,
+   "cy": 1250,
+   "line1": [
+    [
+     "Kreditlar,",
+     31.26
+    ],
+    [
+     "depozitlar",
+     32.18
+    ]
+   ],
+   "line2": [
+    [
+     "bo‘yicha",
+     32.96
+    ],
+    [
+     "ham",
+     33.32
+    ],
+    [
+     "eksklyuziv,",
+     33.5
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 34.3,
+   "end": 36.56,
+   "cy": 1250,
+   "line1": [
+    [
+     "yaxshi",
+     34.3
+    ],
+    [
+     "takliflarni",
+     34.7
+    ]
+   ],
+   "line2": [
+    [
+     "qo‘lga",
+     35.14
+    ],
+    [
+     "kiritdik.",
+     35.42
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 36.56,
+   "end": 38.98,
+   "cy": 1250,
+   "line1": [
+    [
+     "Bank",
+     36.12
+    ],
+    [
+     "xizmatlaridan",
+     36.58
+    ]
+   ],
+   "line2": [
+    [
+     "VIP",
+     37.58
+    ],
+    [
+     "darajasida",
+     37.98
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 39.0,
+   "end": 41.64,
+   "cy": 1250,
+   "line1": [
+    [
+     "tez",
+     39.0
+    ],
+    [
+     "foydalanish",
+     39.78
+    ]
+   ],
+   "line2": [
+    [
+     "imkoniyatini",
+     40.34
+    ],
+    [
+     "qo‘lga",
+     40.88
+    ],
+    [
+     "kiritdik.",
+     41.1
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 41.66,
+   "end": 44.04,
+   "cy": 1250,
+   "line1": [
+    [
+     "Biz",
+     41.66
+    ],
+    [
+     "har",
+     41.9
+    ],
+    [
+     "doim",
+     42.15
+    ]
+   ],
+   "line2": [
+    [
+     "mijozlarimiz",
+     42.54
+    ],
+    [
+     "haqida",
+     43.0
+    ],
+    [
+     "qayg‘uramiz,",
+     43.3
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 44.06,
+   "end": 46.5,
+   "cy": 1250,
+   "line1": [
+    [
+     "eng",
+     44.06
+    ],
+    [
+     "yaxshisini",
+     44.52
+    ]
+   ],
+   "line2": [
+    [
+     "sizlarga",
+     45.12
+    ],
+    [
+     "berish",
+     45.54
+    ],
+    [
+     "uchun",
+     45.9
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 46.5,
+   "end": 49.44,
+   "cy": 1250,
+   "line1": [
+    [
+     "ko‘plab",
+     46.24
+    ],
+    [
+     "banklar",
+     46.88
+    ],
+    [
+     "va",
+     47.48
+    ]
+   ],
+   "line2": [
+    [
+     "boshqa",
+     48.18
+    ],
+    [
+     "tashkilotlar",
+     48.64
+    ],
+    [
+     "bilan",
+     49.16
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 49.46,
+   "end": 51.5,
+   "cy": 1250,
+   "line1": [
+    [
+     "hamkorlik",
+     49.46
+    ],
+    [
+     "qilishda",
+     49.92
+    ]
+   ],
+   "line2": [
+    [
+     "davom",
+     50.24
+    ],
+    [
+     "etamiz.",
+     50.54
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "blur_words",
+   "t0": 51.5,
+   "end": 52.92,
+   "cy": 1250,
+   "line1": [
+    [
+     "Bizni",
+     50.88
+    ],
+    [
+     "kuzatib",
+     51.2
+    ]
+   ],
+   "line2": [
+    [
+     "boring!",
+     51.5
+    ]
+   ]
+  }
+ ],
+ "transitions": [],
+ "notes": [
+  "Sinov: foydalanuvçi 'jsxni ber' dedi, savollarga javob bermadi: standart qiymatlar (mars, organik, qisqartirmasdan, ötişsiz, motion'siz).",
+  "Alifbo: eski (o‘, sh, ch), reels5 dagidek; tasdiqlanmagan.",
+  "Kompaniya nomi (ASR: 'Vincir Consult Group') aniq emas, ekranga çiqmadi.",
+  "Noaniq: 'nimalarga erishdik?' (ASR: nimalar olalimiz), 'qayg‘uramiz' (ASR: qayğoramiz).",
+  "Qisqartirilgan: 'Bizning', 'kamaytirilgan' (takror), 'bo‘ladigan bo‘lsa' -> 'bo‘lsa'.",
+  "Öqiş vaqti uçun 4 ta chunk keyingisini 0.3–0.4 s surdi.",
+  "39.0 da shot bölindi: qöllar örtada, matn tepaga.",
+  "51.96 dan keyin manbada qora kadr: CTA öqiliş vaqti uçun qoldirildi."
+ ]
+}

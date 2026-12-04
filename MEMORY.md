@@ -15,16 +15,18 @@ Oxirgi yangilaniş: 2026-12-03
 - [ ] Mars stilini foydalanuvçi yuboradigan video bilan sinab, xatolardan stil va qoidalarni tuzatiş
 - [ ] Mars stilini quloq bilan tekşiriş: SFX bor-yöqligi va şrift nomi (Gilroy deb taxmin qilingan)
 - [ ] Vektor AI videosidagi matnlarni tekşiriş: ismlar, "Vektor AI" yozilişi, ba'zi iboralar ASR'dan taxminiy
+- [ ] xom1 (Kapitalbank hamkorligi) sinovi: foydalanuvçi javob bermagan savollar: alifbo (hozir eski), kompaniya nomi ("Vincir Consult Group"?), noaniq gaplar (10.9 s, 41.7 s), full screen motion (3 ta taklif: 18.4, 27.2, 36.1 s), qora oxir. Qoldiq XATO: 39.0 s matn qöl ustida.
 - [ ] After Effects skriptini (sinovlar/reels5/ae/reels5.jsx) foydalanuvçi AE'sida sinaş. AE versiyasi va OS (Windows/Mac) hali aytilmagan
 - [ ] Informatsion Reels va reklama bitta stilning 2 varianti bölsinmi yoki alohida stil: qaror qiliş
 
 ## Tizim
 - Tuzilma README.md da. Style Creator standart.md böyiça stil yasab, reels-editor/styles/<nom>/ ga soladi (style.json + STYLE.md). Reels Editor umumiy montaj qoidalari + stil böyiça montaj qiladi.
 - Yagona tizim: style.json (qonun) + sinovlar/<video>/timeline.json (montaj rejasi) → exporters/: python/render.py (mp4), after_effects/build_jsx.py (.jsx). Hamma qiymat fayldan, kodda qattiq yozilgan stil yöq.
-- Montaj rejalari: sinovlar/reels5, sinovlar/vektor. Manba video yöllari bu kompyuterniki, boşqa joyda `--source` bilan almaştiriladi.
+- Montaj rejalari: sinovlar/reels5, sinovlar/vektor, sinovlar/xom1. Manba video yöllari bu kompyuterniki, boşqa joyda `--source` bilan almaştiriladi.
 - Stillar: **mars** (qoralama, standart böyiça qayta yozildi, sinov kutilmoqda). Eski tahlil: arxiv/mars/SKILL.md.
 
 ## Muhim qarorlar
+- 2026-12-04: Nutq: faster-whisper (huggingface) muhitda yöpiq; openai-whisper large-v3 (openaipublic.azureedge.net ruxsatli) işlaydi, torch PyPI dan. MediaPipe modellari scratchpad/models/mp da (detect.py --models).
 - 2026-12-03: Hamma subtitr gap (chunk) böyiça çiqadi: typewriter gap boşidan bir tekis yozadi, blur sözlar gap boşidan ketma-ket (0.09 s) oqib keladi; sözlar nutqni kutmaydi. Ikki yozuv ustma-ust tuşmaydi. Reels Editor montajdan oldin foydalanuvçidan rang, söz çiqişi, joy va video turini söraydi (0-bölim, 6-qadam).
 - 2026-12-03: Subtitr qisqartirilmaydi: 5–6 sözlik bitta kontekstli gap töliq çiqadi; faqat uzun gap qisqaradi yoki chunkka bölinadi. Montajdan oldin "qisqartiraymi?" deb söraladi. Reels 5 subtitrlari töliq gapga özgartirildi; ASR noaniq joylar (5.5–7.6, 17.5–19.9, 48.4–49.7 s) foydalanuvçi tasdiqlaşini kutadi.
 - 2026-12-03: Töliq gap ekranda kamida 1.0 s turishi şart (oxirgi söz yozilib, darrov yöqolmasin). Kod tezlaştiradi, sığmasa XATO: gapni qisqartir yoki chunk'larni birlaştir. Reels 5 da 16–26 s va 44–48 s chunk'lari şunga birlaştirildi.
