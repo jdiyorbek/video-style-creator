@@ -76,10 +76,10 @@ Körinişi: Bold 108, oq, markazda, 1–3 söz. Ikki kiriş uslubi bor:
 - Töliq gap kamida 1.0 s turadi: kerak bölsa typewriter 34 harf/s gaça tezlaşadi, blur stagger 0.04 s gaça qisqaradi (`pace_max_rate`, `stagger_min`).
 
 ### C3. Subtitr, 2-qator
-Medium 66, oq, 2–4 söz. Kiriş 1-qator bilan bir xil uslubda, sözlar nutq vaqti böyiça davom etadi.
+Medium 66, oq, 2–4 söz. 1-qator unga yaqin turadi: 1-qator pasti bilan 2-qator tepasi orasi 14 px, xuddi bitta blokdek [foydalanuvçi qarori, 2026-12-04] (`line1.gap`). Kiriş 1-qator bilan bir xil uslubda, sözlar nutq vaqti böyiça davom etadi.
 
 ### C4. Kalit söz ta'kidi
-**Katta kalit söz** [foydalanuvçi qarori, 2026-12-04]: gapning muhim sözi 1-qatorda ExtraBold, katta harfda, **raqam (C5) rangida** (`number_top` → `number_bottom` gradient). Uning eni 2-qator eniga teng (bitta çiziqda, blok töğri törtburçak bölib turadi): şrift 120–230 px oralığida şunga moslanadi. 1-qator 2-qatorga yaqin, orasi 16 px. 2-qatorda Medium 66 qisqa izoh (masalan IT PARK / kompaniyalari uchun, TARIFLAR / eng minimal, kamaytirilgan).
+**Katta kalit söz** [foydalanuvçi qarori, 2026-12-04]: gapning muhim sözi 1-qatorda ExtraBold, katta harfda, **asosiy ranglarda** (`number_top` #FF4F21 → `primary` #F04014 gradient; oqqa yaqin och rang işlatilmaydi [foydalanuvçi, 2026-12-04]). Uning eni 2-qator eniga teng (bitta çiziqda, blok töğri törtburçak bölib turadi): şrift 120–230 px oralığida şunga moslanadi. 1-qator 2-qatorga yaqin, orasi 14 px. 2-qatorda Medium 66 qisqa izoh (masalan IT PARK / kompaniyalari uchun, TARIFLAR / eng minimal, kamaytirilgan).
 - Hammasi katta qilinmaydi: videoda 4–5 ta eng muhim joy. Qolgan joylarda töliq gap yoki uning ma'nosi oddiy subtitr bilan. Kiriş C2 bilan bir xil (A yoki B uslub). `style.json` → `subtitle.key`, timeline'da `"key": true`.
 Kalit sözni boşqa rangda qoldiriş yoki underline **işlatilmaydi**; typewriter'ning coral izi qoladi.
 

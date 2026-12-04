@@ -61,9 +61,9 @@
   "components": {
     "subtitle": {
       "standard": "C2,C3",
-      "line1": { "size": 108, "weight": "Bold", "dy": -110 },
+      "line1": { "size": 108, "weight": "Bold", "dy": -110, "gap": 14 },
       "line2": { "size": 66, "weight": "Medium", "dy": 28 },
-      "key": { "standard": "C4", "line1": { "size": 168, "size_min": 120, "size_max": 230, "match_line2": true, "weight": "ExtraBold", "upper": true, "fill": "number", "gap": 16 }, "line2": { "size": 66, "weight": "Medium", "dy": 28 } },
+      "key": { "standard": "C4", "line1": { "size": 168, "size_min": 120, "size_max": 230, "match_line2": true, "weight": "ExtraBold", "upper": true, "fill": "gradient", "gradient": ["number_top", "primary"], "gap": 14 }, "line2": { "size": 66, "weight": "Medium", "dy": 28 } },
       "color": "text",
       "enter": {
         "typewriter": {
