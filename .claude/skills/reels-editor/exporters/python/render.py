@@ -164,17 +164,22 @@ def line_font(words, spec):
         f = font(int(spec['size'] * (x1 - x0) / (r - l)), spec['weight'])
     return f
 
-def layout_lines(l1, l2, cy):
-    cs = comp('subtitle'); out = []
+def sub_spec(key=False):
+    """Subtitle line specs: normal (C2/C3) or key mode (C4, user 2026-12-04: big key word + short context)."""
+    cs = comp('subtitle')
+    return cs['key'] if key and 'key' in cs else cs
+
+def layout_lines(l1, l2, cy, key=False):
+    cs = sub_spec(key); out = []
     for words, spec, ln in ((l1, cs['line1'], 1), (l2, cs['line2'], 2)):
         if not words: continue
-        words = [(SL.glyphs(ST, w), t) for w, t in words]
+        words = [(SL.glyphs(ST, w.upper() if spec.get('upper') else w), t) for w, t in words]
         f = line_font(words, spec)
         sp = f.getlength(' ')
         widths = [f.getlength(w) for w, _ in words]
         x = W / 2 - (sum(widths) + sp * (len(words) - 1)) / 2
         for (w, t), ww in zip(words, widths):
-            out.append(dict(w=w, t=t, f=f, weight=spec['weight'], line=ln, x=x, y=cy + spec['dy'], ww=ww))
+            out.append(dict(w=w, t=t, f=f, weight=spec['weight'], size0=spec['size'], line=ln, x=x, y=cy + spec['dy'], ww=ww))
             x += ww + sp
     return out
 
@@ -234,7 +239,7 @@ def draw_subtitle(layer, ev, t):
     if t < ev['t0'] - 0.01 or t > end + ex['duration'] + 0.05: return
     out_p = clamp01((t - end) / ex['duration']) if t > end else 0
     if '_lay' not in ev:
-        ev['_lay'] = layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy'])
+        ev['_lay'] = layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy'], ev.get('key'))
         ev['_rate'] = subtitle_pace(ev, ev['_lay'])
     items = ev['_lay']
     sc = ST['readability']['scrim']
@@ -638,7 +643,7 @@ def _words_box(items):
 def event_box(ev):
     """Ink box of an event in its resting state, canvas px."""
     if ev['type'] == 'subtitle':
-        return _words_box(layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy']))
+        return _words_box(layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy'], ev.get('key')))
     if ev['type'] == 'number':
         cn = comp('number')
         im = number_img(fmt_num(max(c['to'] for c in ev['counts'])) + SL.glyphs(ST, ev.get('suffix', '')))
@@ -734,10 +739,9 @@ def enforce_rules():
             RULES.append('XATO %s: balandligi xavfsiz zonaga sığmaydi' % name)
         ev['_box'] = b
         if ev['type'] == 'subtitle':
-            for it in layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy']):
-                spec = comp('subtitle')['line%d' % it['line']]
-                if it['f'].size < spec['size']:
-                    RULES.append('%s: "%s" qatori sığişi uçun şrift %d -> %d px' % (name, it['w'], spec['size'], it['f'].size)); break
+            for it in layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy'], ev.get('key')):
+                if it['f'].size < it['size0']:
+                    RULES.append('%s: "%s" qatori sığişi uçun şrift %d -> %d px' % (name, it['w'], it['size0'], it['f'].size)); break
             # 1.4: hold READ_HOLD s after the last word, but never overlap the next text (one block at a time)
             last = max(t for w, t in ev.get('line1', []) + ev.get('line2', []))
             nxt = evs[i + 1]['t0'] - comp('subtitle')['exit']['duration'] if i + 1 < len(evs) else TL_duration()
@@ -747,7 +751,7 @@ def enforce_rules():
                 RULES.append('%s: öqiş uçun oxiri %.2f -> %.2f s' % (name, ev['end'], new)); ev['end'] = new
             if ev['end'] > nxt + 0.01 and nxt > ev['t0']:      # one text block at a time: exit ends before the next starts
                 RULES.append('%s: keyingi yozuv bilan ustma-ust tuşmasligi uçun oxiri %.2f -> %.2f s' % (name, ev['end'], nxt)); ev['end'] = round(nxt, 3)
-            items = layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy'])
+            items = layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy'], ev.get('key'))
             ev['_rate'] = subtitle_pace(ev, items)
             hold = ev['end'] - text_shown_at(ev, items)
             if hold < READ_HOLD - 0.03:

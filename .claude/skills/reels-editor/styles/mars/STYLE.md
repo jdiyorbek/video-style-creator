@@ -79,7 +79,8 @@ Körinişi: Bold 108, oq, markazda, 1–3 söz. Ikki kiriş uslubi bor:
 Medium 66, oq, 2–4 söz. Kiriş 1-qator bilan bir xil uslubda, sözlar nutq vaqti böyiça davom etadi.
 
 ### C4. Kalit söz ta'kidi
-Alohida ta'kid yöq [ölçangan]. Muhim fikr typewriter (B) bilan çiqadi, uning coral izi ta'kid vazifasini bajaradi. Kalit sözni boşqa rangda qoldiriş, underline yoki qalinlaştiriş **işlatilmaydi**.
+**Katta kalit söz** [foydalanuvçi qarori, 2026-12-04]: gapning muhim sözi 1-qatorda ExtraBold 168, katta harfda, oq, markazda (1–2 söz, sığmasa kiçrayadi); 2-qatorda Medium 66 qisqa izoh. Kiriş C2 bilan bir xil (A yoki B uslub). `style.json` → `subtitle.key`, timeline'da `"key": true`.
+Kalit sözni boşqa rangda qoldiriş yoki underline **işlatilmaydi**; typewriter'ning coral izi qoladi.
 
 ### C5. Raqam [ölçangan]
 Körinişi: Bold ≈200 px, B1 gradient + qirra + soya, markazda. Format: mingliklar vergul bilan (`6,000`). Birlik (%, $, söm) raqamdan keyin, xuddi şu uslubda, kiçikroq (≈60%) [taklif].
