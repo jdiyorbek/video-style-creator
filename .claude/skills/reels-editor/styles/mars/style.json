@@ -128,6 +128,7 @@
       "tile": { "size": 168, "radius": 34, "num_size": 118, "num_size_long": 92, "num_weight": "ExtraBold" },
       "label": { "size": 64, "weight": "SemiBold", "italic_shear": 0.2, "height": 116, "radius": 26, "pad_left": 70, "pad_right": 40, "overlap": 40 },
       "shadow": { "radius": 14, "strength": 0.4, "offset_y": 8 },
+      "enter_badge": { "type": "elastic", "standard": "C6 kiriş [foydalanuvçi qarori, 2026-12-05]: pastdan elastik, sal ötib ketib tebranib töxtaydi", "dy": 340, "duration": 0.95, "damping": 5.5, "freq": 1.7, "scale_from": 0.88, "opacity_duration": 0.12, "motion_blur_samples": 8 },
       "enter": {
         "type": "fly",
         "duration": 0.2,
