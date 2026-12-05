@@ -86,6 +86,11 @@
           "color_duration": 0.28,
           "color_ease": "out"
         },
+        "gather": {
+          "standard": "C2 C-uslub: siljib to'planiş [foydalanuvçi reference'i, 2026-12-05]: söz öngdan blur bilan suzib keladi, oldingi sözlar surilib qator markazda qoladi",
+          "pace": "chunk", "stagger": 0.22, "stagger_min": 0.08,
+          "duration": 0.7, "ease": "out", "offset_x": 120, "blur": 7, "opacity_duration": 0.22, "read_at": 0.5
+        },
         "blur_words": {
           "standard": "C2 A-uslub",
           "pace": "chunk", "stagger": 0.09,

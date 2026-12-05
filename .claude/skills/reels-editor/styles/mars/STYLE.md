@@ -71,7 +71,13 @@ Körinişi: Bold 108, oq, markazda, 1–3 söz. Ikki kiriş uslubi bor:
 |---|---|---|---|---|---|---|---|---|
 | harfma-harf, çapdan öngga | — | ≈26 harf/s | linear (bir tekis) | keskin | yangi harf `#F05028`, söz tugagaç 0.12 s keyin 0.28 s içida çapdan öngga oqqa ötadi | qimirlamaydi | A bilan bir xil | yöq ⚠ |
 
-- Qatorning joyi oldindan markazlanadi: sözlar yakuniy joyida çiqadi, matn "surilmaydi".
+**C-uslub: siljib to'planiş** (A-uslub örniga) [foydalanuvçi reference'i, 2026-12-05]
+| Kiriş | Masofa | Davomiyligi | Velocity | Töxtaşi | Effekt | Turğan holat | Ketiş | Ovoz |
+|---|---|---|---|---|---|---|---|---|
+| gap boşidan sözlar ketma-ket (0.22 s) öngdan keladi; kelayotganda oldingi sözlar çapga surilib, qator doim markazda qoladi | 120 px öngdan | 0.7 s | ease-out (cubic) | juda yumşoq | blur 7 px → 0, şaffoflik 0 → 1 (0.22 s), rang oq | qimirlamaydi | A bilan bir xil | yöq |
+
+- Oddiy yozuvlar uçun ikki kiriş: B (typewriter) va C (siljib to'planiş). A (blur) endi işlatilmaydi (foydalanuvçi: "blur bölib çiqmayapti, faqat çetdan çiqyapti" deb reference berdi).
+- A va B uslubida qatorning joyi oldindan markazlanadi: sözlar yakuniy joyida çiqadi. C uslubida qator söz qöşilgan sari markazdan kengayadi.
 - **Gap (chunk) böyiça yoziliş** [foydalanuvçi qarori, 2026-12-03]: gap boşlanişi bilan butun gap bir tekis yozila boşlaydi va oxirgi söz aytilganda (+0.35 s) tugaydi. Har söz özi aytilişini kutmaydi. Tezlik gapdan hisoblanadi, 6–26 harf/s oraliğida (`style.json` → `typewriter.pace`).
 - Töliq gap kamida 1.0 s turadi: kerak bölsa typewriter 34 harf/s gaça tezlaşadi, blur stagger 0.04 s gaça qisqaradi (`pace_max_rate`, `stagger_min`).
 

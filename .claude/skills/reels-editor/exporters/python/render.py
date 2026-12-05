@@ -242,11 +242,11 @@ def subtitle_pace(ev, items):
     wait for their own spoken time. typewriter: even typing over the phrase. blur_words: words cascade
     from t0 with a fixed stagger, tightened so the last word is in by read_deadline. Returns the typewriter rate (or None)."""
     if ev['enter'] == 'typewriter': return typewriter_pace(ev, items)
-    b = comp('subtitle')['enter']['blur_words']
+    b = comp('subtitle')['enter'][ev['enter']]
     if b.get('pace') == 'chunk' and items:
         st = b['stagger']
         if len(items) > 1:
-            room = read_deadline(ev) - b['duration'] - ev['t0']
+            room = read_deadline(ev) - b['duration'] * b.get('read_at', 1) - ev['t0']
             st = max(b.get('stagger_min', 0.04), min(st, room / (len(items) - 1)))
         for i, it in enumerate(items): it['t'] = ev['t0'] + i * st
     return None
@@ -256,7 +256,8 @@ def text_shown_at(ev, items):
     if ev['enter'] == 'typewriter':
         rate = ev.get('_rate') or comp('subtitle')['enter']['typewriter']['rate_chars_per_s']
         return items[-1]['t'] + len(items[-1]['w']) / rate
-    return items[-1]['t'] + comp('subtitle')['enter']['blur_words']['duration']
+    b = comp('subtitle')['enter'][ev['enter']]
+    return items[-1]['t'] + b['duration'] * b.get('read_at', 1)
 
 def word_blur_in(it, t, alpha_mul, extra_blur):
     b = comp('subtitle')['enter']['blur_words']
@@ -265,6 +266,30 @@ def word_blur_in(it, t, alpha_mul, extra_blur):
     im, off = text_img(it['w'], it['f'])
     im = fx(im, min(1, p * b['opacity_speed']) * alpha_mul, (1 - e) * b['blur'] + extra_blur)
     return im, (int(it['x'] + (1 - e) * it['ww'] * b['offset_x_rel'] + off[0]), int(it['y'] + off[1]))
+
+def gather_pos(items, t):
+    """C2 C-uslub (user reference, 2026-12-05): each word slides in from the right (offset_x, blur, fade);
+    while it arrives the earlier words of its line move left so the visible line stays centred.
+    Returns {id(item): (x, e)} for words already started at time t (e = eased progress 0..1)."""
+    g = comp('subtitle')['enter']['gather']; ease = E(g['ease']); out = {}
+    for ln in (1, 2):
+        ws = [it for it in items if it['line'] == ln and t >= it['t']]
+        if not ws: continue
+        sp = ws[0]['f'].getlength(' ')
+        es = [ease(clamp01((t - it['t']) / g['duration'])) for it in ws]
+        L = sum((it['ww'] + sp) * e for it, e in zip(ws, es)) - sp * es[-1]
+        x = W / 2 - L / 2
+        for it, e in zip(ws, es):
+            out[id(it)] = (x + (1 - e) * g['offset_x'], e)
+            x += (it['ww'] + sp) * e
+    return out
+
+def word_gather_in(it, t, gp, alpha_mul, extra_blur):
+    g = comp('subtitle')['enter']['gather']
+    x, e = gp[id(it)]
+    im, off = text_img(it['w'], it['f'])
+    im = fx(im, clamp01((t - it['t']) / g['opacity_duration']) * alpha_mul, (1 - e) * g['blur'] + extra_blur)
+    return im, (int(x + off[0]), int(it['y'] + off[1]))
 
 def draw_subtitle(layer, ev, t):
     cs = comp('subtitle'); ex = cs['exit']
@@ -278,6 +303,7 @@ def draw_subtitle(layer, ev, t):
     sc = ST['readability']['scrim']
     vis = clamp01((t - ev['t0']) / 0.2) * (1 - out_p)
     scrim(layer, ev['cy'] + sc['dy'], sc['height_two_lines'] if ev.get('line2') else sc['height_one_line'], CUR.get('scrim', 0) * vis)
+    gp = gather_pos(items, t) if ev['enter'] == 'gather' else None
     for it in items:
         dt = t - it['t']
         if dt < 0: continue
@@ -293,6 +319,8 @@ def draw_subtitle(layer, ev, t):
             im, off = chars_img(it['w'], it['f'], cols)
             im = fx(im, 1 - out_p, ex['blur'] * out_p)
             pos = (int(it['x'] + off[0]), int(it['y'] + off[1]))
+        elif ev['enter'] == 'gather':
+            im, pos = word_gather_in(it, t, gp, 1 - out_p, ex['blur'] * out_p)
         else:
             im, pos = word_blur_in(it, t, 1 - out_p, ex['blur'] * out_p)
         if it.get('fill') == 'gradient': im = grad_fill(im, it['grad'])

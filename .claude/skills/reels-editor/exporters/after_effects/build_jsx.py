@@ -111,6 +111,17 @@ def subtitle_layers(ev):
                 WARN.append("Typewriter color_to matn rangidan farq qiladi: AE'da matn rangi işlatildi.")
             L['fx'].append(gblur(K((end, 0), (end2, blur_ae(ex['blur'])))))
             L['opacity'] = K((end, 100), (end2, 0))
+        elif ev['enter'] == 'gather':
+            # C2 C-uslub: x depends on every word of the line (re-centring), so it is baked per frame
+            g = cs['enter']['gather']; d = g['duration']
+            line_end = max(o['t'] for o in items if o['line'] == it['line']) + d
+            fr = 1.0 / R.FPS; keys = []; tt = t0
+            while tt < line_end + fr:
+                keys.append((tt, [round(R.gather_pos(items, tt)[id(it)][0], 2), base_y])); tt += fr
+            L['pos'] = K(*keys)
+            L['opacity'] = K((t0, 0), (t0 + g['opacity_duration'], 100), (end, 100), (end2, 0))
+            L['fx'].append(gblur(K((t0, blur_ae(g['blur'])), (t0 + d, 0), (end, 0), (end2, blur_ae(ex['blur'])),
+                                                                           e=[bez(g['ease']), 'linear', 'linear'])))
         else:
             b = cs['enter']['blur_words']; d = b['duration']
             x0 = x + it['ww'] * b['offset_x_rel']

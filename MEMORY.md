@@ -26,6 +26,7 @@ Oxirgi yangilaniş: 2026-12-03
 - Stillar: **mars** (qoralama, standart böyiça qayta yozildi, sinov kutilmoqda). Eski tahlil: arxiv/mars/SKILL.md.
 
 ## Muhim qarorlar
+- 2026-12-05: Oddiy subtitr kirişlari: typewriter (özgarmaydi) + yangi `gather` (siljib to'planiş: söz öngdan 120 px blur bilan suzib keladi, qator markazda qoladi; foydalanuvçining Mars reference videosidagi "o'z filialingiz administratsiyasiga kelib" joyidan). Eski blur_words işlatilmaydi.
 - 2026-12-04: Nutq: faster-whisper (huggingface) muhitda yöpiq; openai-whisper large-v3 (openaipublic.azureedge.net ruxsatli) işlaydi, torch PyPI dan. MediaPipe modellari scratchpad/models/mp da (detect.py --models).
 - 2026-12-03: Hamma subtitr gap (chunk) böyiça çiqadi: typewriter gap boşidan bir tekis yozadi, blur sözlar gap boşidan ketma-ket (0.09 s) oqib keladi; sözlar nutqni kutmaydi. Ikki yozuv ustma-ust tuşmaydi. Reels Editor montajdan oldin foydalanuvçidan rang, söz çiqişi, joy va video turini söraydi (0-bölim, 6-qadam).
 - 2026-12-04: Subtitr söz-söz emas: aralaş. 4–5 eng muhim joy KATTA (C4, `"key": true`): asosiy ranglarda (#FF4F21 → #F04014, oqqa yaqin rang yöq), eni 2-qator bilan teng; hamma subtitrda qatorlar orasi 14 px (bitta blokdek); Hook savol bölmasa oddiy söz (xom1: "YANGILIK!"); qolgani töliq gap yoki ma'nosi. Pastdagi 12-03 qoidasi faqat foydalanuvçi "töliq yoz" desa. xom1 şu bilan qayta qilindi.

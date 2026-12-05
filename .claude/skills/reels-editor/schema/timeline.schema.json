@@ -227,7 +227,8 @@
               "enter": {
                 "enum": [
                   "typewriter",
-                  "blur_words"
+                  "blur_words",
+                  "gather"
                 ]
               },
               "t0": {
