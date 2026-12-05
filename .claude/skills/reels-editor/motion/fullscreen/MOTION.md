@@ -23,6 +23,7 @@ Kadrni butunlay yopadigan qisqa motion grafika. Umumiy qoidalari: `SKILL.md` 1.9
 ```
 fullscreen/
   MOTION.md                  # şu fayl
+  reference/<ref>/           # foydalanuvçi bergan reference: ANALIZ.md + kadrlar
   <tur>/<nom>/
     motion.json              # aniq qiymatlar: elementlar, vaqtlar, harakat (rang va şrift stildan)
     MOTION.md                # qaçon işlatiladi, qanday körinadi, taqiqlar
@@ -32,4 +33,8 @@ fullscreen/
 ## Motion'lar röyxati
 | Tur | Nom | Qaçon işlatiladi | Holat | Qöşilgan |
 |---|---|---|---|---|
-| (hali yöq: reference kutilmoqda) | | | | |
+| vaziyat | obyekt-markazda | biror narsa haqida gap: markazda ikonka/obyekt, atrofida matn (ref01) | örganildi, namuna yasalmagan | 2026-12-05 |
+| royxat | kartoçka | 2–4 punktli röyxat, har punktga rasm yoki kadr (ref01) | örganildi, namuna yasalmagan | 2026-12-05 |
+| (umumiy) | matn ierarxiyasi, ta'kid doirasi, fon, ötişlar | har motion içida işlatiladigan qismlar (ref01) | örganildi | 2026-12-05 |
+
+Reference tahlillari: `reference/<ref>/ANALIZ.md`.
