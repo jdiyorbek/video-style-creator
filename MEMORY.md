@@ -17,6 +17,9 @@ Oxirgi yangilaniş: 2026-12-03
 - [ ] Vektor AI videosidagi matnlarni tekşiriş: ismlar, "Vektor AI" yozilişi, ba'zi iboralar ASR'dan taxminiy
 - [ ] xom1 (Kapitalbank hamkorligi) sinovi: foydalanuvçi javob bermagan savollar: alifbo (hozir eski), kompaniya nomi ("Vincir Consult Group"?), noaniq gaplar (10.9 s, 41.7 s), full screen motion (3 ta taklif: 18.4, 27.2, 36.1 s), qora oxir. Qoldiq XATO: 39.0 s matn qöl ustida.
 - [ ] After Effects skriptini (sinovlar/reels5/ae/reels5.jsx) foydalanuvçi AE'sida sinaş. AE versiyasi va OS (Windows/Mac) hali aytilmagan
+- [ ] Skill'ga yozilmagan (foydalanuvçi "yozaymi?" ga javob bermagan, hozir faqat sinovlar/xom1 da): subtitr oxirida nuqta/vergul/ikki nuqta yöq; yozuv gapiriş tezligiga boğliq emas, 0.5 s da çiqadi (enter_total, 1 s / 2 s ham mumkin); kalit söz gap tartibini buzmaydi (KAPITALBANK / bilan hamkorlik); motion içida ham xavfsiz zona (reklamada qayta hisoblanadi)
+- [ ] B-roll avtomatik aniqlaş: prototip xom1 da töğri ajratdi (9.6–11, 27.6–29.6, 31.3–36.2 s), skill'ga qöşiş va B-roll'da yozuv qoidalari kelişilmagan
+- [ ] Full screen motion: ref01 (motion/fullscreen/reference/ref01) örganildi; xom1 18.4–23.1 s da "obyekt-markazda" sinovi (sinovlar/xom1/motion_test.py -> output/xom1_motion.jsx). Foydalanuvçi fikri va eksportçiga qöşiş kutilmoqda; yana reference'lar keladi (röyxat 3 xil, diagramma)
 - [ ] Informatsion Reels va reklama bitta stilning 2 varianti bölsinmi yoki alohida stil: qaror qiliş
 
 ## Tizim
@@ -57,6 +60,7 @@ Oxirgi yangilaniş: 2026-12-03
 - 2026-12-02: GitHub'dagi eski 45 ta repo arxivlandi va private qilindi. Ulangan ilovalar (Vercel, Render, Netlify, Cloudflare, DigitalOcean, Northflank) uzildi.
 
 ## Bajarilgan
+- [x] 2026-12-05: Skill içida motion/fullscreen bölimi oçildi (stildan alohida, qoidalari MOTION.md da); beyj pastdan elastik, raqam 0 dan elastik
 - [x] 2026-12-03: Mars stilining birinçi sinovi: "Reels 5" (bank va hisobot haqida intervyu, 54 s). Foydalanuvçi fikrini kutyapmiz.
 - [x] 2026-12-03: graphify skill'i örnatildi va birinçi graf quruldi (graphify-out/).
 - [x] 2026-12-02: Repo oçildi, xotira tizimi (CLAUDE.md + MEMORY.md) qöyildi.

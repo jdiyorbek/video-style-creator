@@ -368,6 +368,14 @@ def number_img(txt):
 def fmt_num(v):
     return f'{int(round(v)):,}'.replace(',', comp('number')['format']['thousands'])
 
+def number_scale(ev, t):
+    """C5 entry scale at time t: 0 -> 1 with one elastic overshoot (user 2026-12-05), or the old eased scale."""
+    en = comp('number')['enter']; first = ev['counts'][0]
+    if en['scale_ease'] == 'elastic':
+        el = en['scale_elastic']
+        return en['scale_from'] + (1 - en['scale_from']) * elastic((t - first['t']) / el['duration'], el['damping'], el['freq'])
+    return lerp(en['scale_from'], 1.0, E(en['scale_ease'])(clamp01((t - first['t']) / first['dur'])))
+
 def draw_number(layer, ev, t):
     cn = comp('number'); ex = cn['exit']; en = cn['enter']
     t0, end = ev['t0'], ev['end']
@@ -381,8 +389,8 @@ def draw_number(layer, ev, t):
     p = clamp01((t - cur['t']) / cur['dur'])
     val = lerp(cur['from'], cur['to'], E(en['count_ease'] if first else cn['recount']['count_ease'])(p))
     im = number_img(fmt_num(val) + SL.glyphs(ST, ev.get('suffix', '')))
-    scale = lerp(en['scale_from'], 1.0, E(en['scale_ease'])(p)) if first else 1.0
-    if scale < 0.999:
+    scale = number_scale(ev, t) if first else 1.0
+    if abs(scale - 1) > 0.001:
         im = im.resize((max(1, int(im.width * scale)), max(1, int(im.height * scale))), Image.BICUBIC)
     speed = 1 - p
     if first:
@@ -440,12 +448,35 @@ def pill_img(label):
     out.alpha_composite(shadow_of(p, sh['radius'], sh['strength']), (m, m + sh['offset_y'])); out.alpha_composite(p, (m, m))
     return out
 
+def elastic(p, damping, freq):
+    """Damped spring 0 -> 1: overshoots past 1, settles with a soft wobble (user 2026-12-05, C6)."""
+    if p <= 0: return 0.0
+    if p >= 1: return 1.0
+    return 1 - math.exp(-damping * p) * math.cos(2 * math.pi * freq * p)
+
+def elastic_state(ev, t):
+    """Badge elastic entry at time t: (dy px, scale, opacity)."""
+    el = comp('badge')['enter_badge']
+    e = elastic((t - ev['t0']) / el['duration'], el['damping'], el['freq'])
+    return el['dy'] * (1 - e), el['scale_from'] + (1 - el['scale_from']) * e, clamp01((t - ev['t0']) / el['opacity_duration'])
+
 def draw_flyer(layer, ev, t):
     cb = comp('badge'); en, ex = cb['enter'], cb['exit']
     t0, end = ev['t0'], ev['end']
     if t < t0 or t > end + ex['duration'] + 0.03: return
     im = ev.setdefault('_img', badge_img(ev['num'], ev['label']) if ev['type'] == 'badge' else pill_img(ev['label']))
     cx, cy = ev.get('cx', W / 2), ev['cy']
+    if ev['type'] == 'badge' and cb.get('enter_badge', {}).get('type') == 'elastic':
+        el = cb['enter_badge']
+        dy, sc, op = elastic_state(ev, t)
+        img = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.BICUBIC) if abs(sc - 1) > 0.002 else im
+        if (t - t0) < el['duration']:
+            mb, moff = motion_blur(img, 0, dy - elastic_state(ev, t - 1 / FPS)[0], el['motion_blur_samples'])
+        else:
+            mb, moff = img, (0, 0)
+        out_p = clamp01((t - end) / ex['duration']) if t > end else 0
+        paste(layer, fx(mb, op * (1 - out_p)), (int(cx - img.width / 2 + moff[0]), int(cy - img.height / 2 + dy + moff[1])))
+        return
     fr = en['from'][ev.get('from', 'right')]
     e = E(en['ease'])(clamp01((t - t0) / en['duration']))
     pe = E(en['ease'])(clamp01((t - t0 - 1 / FPS) / en['duration']))

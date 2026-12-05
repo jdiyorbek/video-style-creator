@@ -143,6 +143,16 @@ def subtitle_layers(ev):
 
 # ---------- number ----------
 
+def number_scale_keys(ev, first):
+    en = R.comp('number')['enter']
+    if en['scale_ease'] != 'elastic':
+        return K((first['t'], [en['scale_from'] * 100] * 2), (first['t'] + first['dur'], [100, 100]), e=[bez(en['scale_ease'])])
+    # C5 elastic pop (user 2026-12-05): baked per frame
+    d = en['scale_elastic']['duration']; fr = 1.0 / R.FPS; keys = []; tt = first['t']
+    while tt <= first['t'] + d + fr / 2:
+        keys.append((tt, [round(R.number_scale(ev, tt) * 100, 2)] * 2)); tt += fr
+    return K(*keys)
+
 def number_layers(ev):
     cn = R.comp('number'); en = cn['enter']; ex = cn['exit']
     t0, end, end2 = ev['t0'], ev['end'], ev['end'] + ex['duration']
@@ -180,7 +190,7 @@ def number_layers(ev):
          'color': [1, 1, 1], 'justify': 'center', 'expr': expr,
          'anchor': ink_anchor(R.fmt_num(counts[-1]['to']) + suffix, R.font(cn['size'], cn['weight'])),
          'pos': [R.W / 2, ev['cy']], 'in_t': t0, 'out_t': end2,
-         'scale': K((first['t'], [en['scale_from'] * 100] * 2), (first['t'] + first['dur'], [100, 100]), e=[bez(en['scale_ease'])]),
+         'scale': number_scale_keys(ev, first),
          'opacity': K((first['t'], 0), (first['t'] + first['dur'] / en['opacity_speed'], 100), (end, 100), (end2, 0)),
          'fx': fxl}
     out = [L]
@@ -270,6 +280,16 @@ def flyer_layers(ev):
          'pos': K((t0, [cx + fr['dx'], cy + fr['dy']]), (t0 + en['duration'], [cx, cy]), e=[bez(en['ease'])]),
          'opacity': K((end, 100), (end2, 0)),
          'fx': [{'match': 'ADBE Drop Shadow', 'p': {'1': [0, 0, 0], '2': round(sh['strength'] * 255), '3': 180, '4': sh['offset_y'], '5': sh['radius'] * 2}}]}
+    el = cb.get('enter_badge', {})
+    if ev['type'] == 'badge' and el.get('type') == 'elastic':
+        # C6 elastic entry from below (user 2026-12-05): spring curve baked per frame (position + scale)
+        fr_t = 1.0 / R.FPS; pk, sk = [], []; tt = t0
+        while tt <= t0 + el['duration'] + fr_t / 2:
+            dy, sc, _ = R.elastic_state(ev, tt)
+            pk.append((tt, [cx, round(cy + dy, 2)])); sk.append((tt, [round(sc * 100, 2)] * 2)); tt += fr_t
+        L['pos'] = K(*pk); L['scale'] = K(*sk)
+        L['opacity'] = K((t0, 0), (t0 + el['opacity_duration'], 100), (end, 100), (end2, 0))
+        return [L]
     if fr['rot']:
         q = en['rotate_settle']
         L['rot'] = K((t0, fr['rot']), (t0 + q * 0.55, fr['rot'] * 0.45), (t0 + q * 0.78, en['overshoot_deg']), (t0 + q, 0),

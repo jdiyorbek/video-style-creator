@@ -31,6 +31,9 @@ reels-editor/
     README.md               # stillar röyxati
     <nom>/style.json        # stil qiymatlari (qonun)
     <nom>/STYLE.md          # stil tuşuntirişi (standart kodlari A–K)
+  motion/
+    fullscreen/MOTION.md    # full screen motion qoidalari va röyxati (stildan alohida)
+    fullscreen/<tur>/<nom>/ # motion.json + MOTION.md + reference/
   exporters/
     stylelib.py             # stil/timeline yuklaş, tekşiriş, brend slot'lari, easing
     python/render.py        # mp4 render (ffmpeg + PIL)
@@ -157,6 +160,7 @@ Instagram interfeysi kadrning çetlarini yopadi. Manbalarda raqamlar har xil, ş
 - Davomiyligi qat'iy emas: 1, 2, 3, 5, 6 s yoki gap qança davom etsa, şunça böladi. Gap boşlanişi bilan çiqadi, gap tugagaç ketadi. Hook'ning birinçi 1.5 s ida qöyilmaydi: tomoşabin avval odamni körişi kerak.
 - Full screen payti subtitr, badge va boşqa yozuvlar çiqmaydi (ikki blok ustma-ust bölmaydi); motion içidagi matn ham xavfsiz zona va simmetrik çet qoidalariga böysunadi.
 - Ko'rinişi stilning ranglari va şriftida; aniq körinişi foydalanuvçining reference'i böyiça.
+- Motion'lar va ularning qoidalari stildan alohida: `motion/fullscreen/MOTION.md`. Faqat biror narsani tasvirlaş uçun va B-roll yöq joyga qöyiladi; işlatilganda tanlangan stilga moslanadi.
 
 ## 2. Ish jarayoni
 

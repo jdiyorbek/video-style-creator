@@ -1,0 +1,485 @@
+{
+ "format": "video-timeline/1",
+ "title": "xom1: Kapitalbank bilan hamkorlik",
+ "style": "mars",
+ "objects": "objects.json",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 25
+ },
+ "sources": {
+  "main": {
+   "path": "/mnt/user-data/uploads/94e856dd-c3f9-470e-b06a-247990252fe4/xom1.mp4",
+   "hflip": false
+  }
+ },
+ "clips": [
+  {
+   "source": "main",
+   "in": 0.0,
+   "out": 52.92
+  }
+ ],
+ "audio": {
+  "source": "main",
+  "in": 0.0
+ },
+ "shots": [
+  {
+   "t": 0.0,
+   "label": "M"
+  },
+  {
+   "t": 5.92,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 9.64,
+   "label": "B",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 11.0,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 14.44,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 27.56,
+   "label": "W",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 29.64,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 31.28,
+   "label": "W",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 32.84,
+   "label": "W",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 34.6,
+   "label": "W",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 36.24,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 41.68,
+   "label": "C",
+   "readability": {
+    "shadow": 0.5,
+    "scrim": 0.38
+   }
+  },
+  {
+   "t": 51.96,
+   "label": "B"
+  }
+ ],
+ "events": [
+  {
+   "type": "hook_card",
+   "t0": 0.1,
+   "end": 5.6,
+   "cy": 1150,
+   "lines": [
+    "Yangilik!"
+   ]
+  },
+  {
+   "type": "subtitle",
+   "key": true,
+   "enter": "typewriter",
+   "t0": 5.74,
+   "end": 10.86,
+   "cy": 1250,
+   "line1": [
+    [
+     "Kapitalbank",
+     8.14
+    ]
+   ],
+   "line2": [
+    [
+     "bilan",
+     8.96
+    ],
+    [
+     "hamkorlik",
+     9.38
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "gather",
+   "t0": 10.88,
+   "end": 14.28,
+   "cy": 1250,
+   "line1": [
+    [
+     "Bu",
+     10.88
+    ],
+    [
+     "hamkorlik",
+     11.2
+    ],
+    [
+     "natijasida",
+     11.92
+    ]
+   ],
+   "line2": [
+    [
+     "nimalarga",
+     12.64
+    ],
+    [
+     "erishdik?",
+     13.44
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "key": true,
+   "enter": "typewriter",
+   "t0": 14.32,
+   "end": 18.38,
+   "cy": 1250,
+   "line1": [
+    [
+     "IT",
+     16.12
+    ],
+    [
+     "Park",
+     16.4
+    ]
+   ],
+   "line2": [
+    [
+     "kompaniyalari",
+     16.7
+    ],
+    [
+     "uchun",
+     17.78
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "gather",
+   "t0": 23.12,
+   "end": 27.18,
+   "cy": 1250,
+   "line1": [
+    [
+     "IT",
+     23.88
+    ],
+    [
+     "Park",
+     24.32
+    ],
+    [
+     "rezidenti",
+     24.62
+    ]
+   ],
+   "line2": [
+    [
+     "bo‘lmaganlarga",
+     25.08
+    ],
+    [
+     "ham",
+     26.9
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "key": true,
+   "enter": "typewriter",
+   "t0": 27.2,
+   "end": 31.22,
+   "cy": 1250,
+   "line1": [
+    [
+     "Tariflar",
+     29.94
+    ]
+   ],
+   "line2": [
+    [
+     "eng",
+     27.2
+    ],
+    [
+     "minimal",
+     27.58
+    ],
+    [
+     "kamaytirilgan",
+     29.16
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "key": true,
+   "enter": "gather",
+   "t0": 31.26,
+   "end": 36.1,
+   "cy": 1250,
+   "line1": [
+    [
+     "Eksklyuziv",
+     33.5
+    ]
+   ],
+   "line2": [
+    [
+     "kredit",
+     31.26
+    ],
+    [
+     "va",
+     31.8
+    ],
+    [
+     "depozitlar",
+     32.18
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 36.12,
+   "end": 38.98,
+   "cy": 1250,
+   "line1": [
+    [
+     "Bank",
+     36.12
+    ],
+    [
+     "xizmatlaridan",
+     36.58
+    ]
+   ],
+   "line2": [
+    [
+     "VIP",
+     37.58
+    ],
+    [
+     "darajasida",
+     37.98
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "gather",
+   "t0": 39.0,
+   "end": 41.64,
+   "cy": 1250,
+   "line1": [
+    [
+     "tez",
+     39.0
+    ],
+    [
+     "foydalanish",
+     39.78
+    ]
+   ],
+   "line2": [
+    [
+     "imkoniyati",
+     40.34
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "typewriter",
+   "t0": 41.66,
+   "end": 44.04,
+   "cy": 1250,
+   "line1": [
+    [
+     "Biz",
+     41.66
+    ],
+    [
+     "doim",
+     41.9
+    ]
+   ],
+   "line2": [
+    [
+     "mijozlarni",
+     42.54
+    ],
+    [
+     "o‘ylaymiz",
+     43.3
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "gather",
+   "t0": 44.06,
+   "end": 46.5,
+   "cy": 1250,
+   "line1": [
+    [
+     "eng",
+     44.06
+    ],
+    [
+     "yaxshisini",
+     44.52
+    ]
+   ],
+   "line2": [
+    [
+     "sizlarga",
+     45.12
+    ],
+    [
+     "berish",
+     45.54
+    ],
+    [
+     "uchun",
+     45.9
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "key": true,
+   "enter": "typewriter",
+   "t0": 46.5,
+   "end": 51.0,
+   "cy": 1250,
+   "line1": [
+    [
+     "ko‘plab",
+     46.5
+    ]
+   ],
+   "line2": [
+    [
+     "banklar",
+     46.88
+    ],
+    [
+     "bilan",
+     49.16
+    ],
+    [
+     "hamkorlik",
+     49.46
+    ]
+   ]
+  },
+  {
+   "type": "subtitle",
+   "enter": "gather",
+   "t0": 51.02,
+   "end": 52.92,
+   "cy": 1250,
+   "line1": [
+    [
+     "Bizni",
+     51.02
+    ],
+    [
+     "kuzatib",
+     51.2
+    ]
+   ],
+   "line2": [
+    [
+     "boring!",
+     51.5
+    ]
+   ]
+  }
+ ],
+ "transitions": [],
+ "notes": [
+  "Sinov: foydalanuvçi 'jsxni ber' dedi, savollarga javob bermadi: standart qiymatlar (mars, organik, qisqartirmasdan, ötişsiz, motion'siz).",
+  "Alifbo: eski (o‘, sh, ch), reels5 dagidek; tasdiqlanmagan.",
+  "Kompaniya nomi (ASR: 'Vincir Consult Group') aniq emas, ekranga çiqmadi.",
+  "Noaniq: 'nimalarga erishdik?' (ASR: nimalar olalimiz), 'qayg‘uramiz' (ASR: qayğoramiz).",
+  "Foydalanuvçi qarori (2026-12-04): subtitr söz-söz emas; faqat muhim joylar katta (C4 key: raqam rangida, 2-qator uzunligida), qolgani töliq gap yoki ma'nosi.",
+  "51.96 dan keyin manbada qora kadr: CTA öqiliş vaqti uçun qoldirildi.",
+  "Foydalanuvçi (2026-12-05): yozuv gapiriş tezligiga boğliq emas, butun gap 0.5 s da çiqib böladi (enter_total).",
+  "Foydalanuvçi (2026-12-05): kalit söz gapning tartibini buzmasin, ikki qator oddiy gapdek öqilsin (Kapitalbank / bilan hamkorlik).",
+  "Sinov: 18.42–23.12 s full screen motion (vaziyat/obyekt-markazda, ref01), subtitr örniga."
+ ],
+ "style_overrides": {
+  "components": {
+   "subtitle": {
+    "enter_total": 0.5
+   }
+  }
+ }
+}
