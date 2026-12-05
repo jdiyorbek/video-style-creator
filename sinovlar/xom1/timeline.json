@@ -524,6 +524,14 @@
   "Kompaniya nomi (ASR: 'Vincir Consult Group') aniq emas, ekranga çiqmadi.",
   "Noaniq: 'nimalarga erishdik?' (ASR: nimalar olalimiz), 'qayg‘uramiz' (ASR: qayğoramiz).",
   "Foydalanuvçi qarori (2026-12-04): subtitr söz-söz emas; faqat muhim joylar katta (C4 key: raqam rangida, 2-qator uzunligida), qolgani töliq gap yoki ma'nosi.",
-  "51.96 dan keyin manbada qora kadr: CTA öqiliş vaqti uçun qoldirildi."
- ]
+  "51.96 dan keyin manbada qora kadr: CTA öqiliş vaqti uçun qoldirildi.",
+  "Foydalanuvçi (2026-12-05): yozuv gapiriş tezligiga boğliq emas, butun gap 0.5 s da çiqib böladi (enter_total)."
+ ],
+ "style_overrides": {
+  "components": {
+   "subtitle": {
+    "enter_total": 0.5
+   }
+  }
+ }
 }
