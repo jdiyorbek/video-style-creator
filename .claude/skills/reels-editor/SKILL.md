@@ -48,17 +48,24 @@ Birinçi montaj qilişdan oldin, har yangi videoda, şu tekşiruv töliq qilinad
 3. **Asosiy obyektni aniqla.** Har kadrda (har kesişdan keyin) yuz, qöllar va mahsulot qayerda turadi: `python/detect.py` bilan, mahsulotni kontakt varaqdan körib `shots[].protect` ga yoz (2.4).
 4. **Yozuv joyini oldindan tanla.** Har kadr uçun yozuv qayerga tuşişini aniqla: xavfsiz zona içida va asosiy obyektni yopmaydigan böş soha (stil joyi, past yoki tepa). Böş soha yöq bölsa, avval crop'ni özgartir (1.5).
 5. **Öqiş vaqtini reja qil.** Har subtitr gap tugagaç kamida 1 s turişi kerak (1.4). Yozuvlar ketma-ket zič bölsa, buni oldindan bil.
-6. **Foydalanuvçidan söra** (u aytmagan bölsa, montajdan oldin bir xabarda):
-   - **ekrandagi yozuvlar qaysi alifboda** [foydalanuvçi: juda muhim, 2026-12-03]: yangi özbek lotin alifbosi (ö, ğ, ş, ç: "Ö'SIŞ", "ko'p" → "köp") yoki eski (o‘, g‘, sh, ch: "O‘SISH", "ko‘p"). Javob subtitr, Hook tablosi, badge va motion'dagi hamma matnga tegişli. Standart yöq: har safar söra;
-   - asosiy rang va ta'kid rangi qanday bölsin (brend rangi bormi);
-   - sözlar qanday çiqsin: gap boşidan (chunk) yoki har söz aytilganda; typewriter, blur yoki boşqa kiriş;
-   - matn qayerda tursin (past, örta, tepa) va qança katta;
-   - video turi: organik Reels yoki reklama;
-   - subtitr: kalit söz katta + qisqa izoh (standart, 1.4) yoki söz-söz töliq gap.
-   - Hook qanday bölsin (standart: `hook_card` tablosi, savolning qisqa varianti; matnini taklif qil);
-   - ötiş kerakmi (standart: yöq, oddiy kesiş);
-   - **full screen motion** (1.9): bölsinmi, yöqmi; video davomida nečta; qanday körinişda (reference bölsa söra); qaysi gaplarga. Foydalanuvçi gaplarni özi aytsa, aynan öşalarga qöy. Aytmasa, özing 1–3 ta kuçli gapni (raqam, asosiy fikr, burilişli joy) vaqti bilan taklif qil va tasdiqlat.
-   Javoblarni `timeline.json` dagi `style_overrides` va `notes` ga yoz. Foydalanuvçi "özing hal qil" desa, stildagi qiymatlar qoladi.
+6. **Foydalanuvçidan söra (buzilmaydi)** [foydalanuvçi qarori, 2026-12-05]: har yangi montajdan oldin, hatto şu video uçun repoda tayyor reja (masalan `sinovlar/reels5`) bölsa ham, quyidagi savollar **bitta xabarda, raqamlangan röyxat bölib** beriladi. Javob kelmaguncha `timeline.json` yozilmaydi, `.jsx` yasalmaydi, render qilinmaydi. Tayyor reja bölsa, birinçi savol: "Eski rejani işlataymi yoki qaytadan qilaymi?". Foydalanuvçi faqat aniq javob bermagan bandda standart qiymat olinadi ("özing hal qil" desa, hammasida).
+   **Qanday söraladi** [foydalanuvçi qarori, 2026-12-05]: savollar `AskUserQuestion` vositasi bilan, tanlaş tugmalari bölib beriladi. Har savolda 2–4 ta aniq variant (masalan "Yangi alifbo: Ö'SIŞ" / "Eski alifbo: O‘SISH"), tavsiya qilinganining nomi oxirida "(Tavsiya)". Foydalanuvçi variantni bosadi yoki "Other" ga öz javobini yozadi. Bitta çaqiruvga köpi bilan 4 ta savol sığadi, şuning uçun 10 ta savol 3 ta çaqiruvda: (1–4), (5–8), (9–10 + kerak bölsa eski reja savoli). Variant matnida aniq qiymat körsatiladi: rang HEX va nomi bilan, Hook uçun taklif qilingan matn bilan, motion uçun gap va vaqti bilan. `AskUserQuestion` bölmasa, xuddi şu savol va variantlar raqamlangan röyxat bölib bitta xabarda beriladi (a, b, c...).
+   1. **Alifbo** [juda muhim]: ekrandagi yozuvlar yangi özbek lotin alifbosidami (ö, ğ, ş, ç: "Ö'SIŞ", "köp") yoki eskisidami (o‘, g‘, sh, ch: "O‘SISH", "ko‘p")? Hamma matnga tegişli. Standart yöq: har safar söra.
+   2. **Ranglar:** asosiy rang (katta sözlar, ta'kid), matn rangi va fon (tablo, plaşka) rangi qanday bölsin; brend rangi bormi? Stildagi ranglarni namuna qilib körsat (HEX va nomi bilan).
+   3. **Hook:** video qanday boşlansin:
+      - a) alohida **Hook tablosi** (`hook_card`: töq tablo, katta harfli qisqa matn, pastdan çiqib suzib turadi);
+      - b) **oddiy yozuvlar** bilan (birinçi gapdan subtitr, katta kalit söz bölişi mumkin).
+
+      a) bölsa, matnini taklif qil (savolning yoki yangilikning qisqa varianti).
+   4. **Sözlar qanday çiqsin:** typewriter, siljib to'planiş (gather) yoki ikkalasi navbatma-navbat; kiriş vaqti (masalan 1 s yoki 2 s, `subtitle.enter_total`).
+   5. **Subtitr:** kalit söz katta + qisqa izoh (aralaş, 1.4) yoki söz-söz töliq gap.
+   6. **Matn joyi va ölçami:** past, örta yoki tepa.
+   7. **Video turi:** organik Reels yoki reklama.
+   8. **Ötiş:** kerakmi (standart: yöq, oddiy kesiş).
+   9. **Full screen motion** (1.9): bölsinmi; nečta; qanday körinişda (reference bölsa söra); qaysi gaplarga. Foydalanuvçi gaplarni aytsa, aynan öşalarga qöy. Aytmasa, 1–3 ta kuçli gapni vaqti bilan taklif qil va tasdiqlat.
+   10. **CTA:** oxirida nima çiqsin.
+
+   Javoblarni `timeline.json` dagi `style_overrides` va `notes` ga yoz.
 7. **Qisqa hisobot.** Montajni boşlaşdan oldin özing uçun (sörasa, foydalanuvçiga ham) yoz: xavfsiz zona qiymatlari, har kadrdagi asosiy obyekt, har kadr uçun tanlangan yozuv zonasi, muammoli kadrlar va yeçimi.
 
 Render paytida kod (`enforce_rules`) şu qoidalarni yana bir bor tekşiradi. `[qoida] XATO` çiqsa, video tayyor hisoblanmaydi: sababini tuzat yoki foydalanuvçiga ayt. Lekin kod tekşiruvi şu 0-bölimning örnini bosmaydi, montajga tekşiruvdan keyin kiriladi.

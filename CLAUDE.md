@@ -13,6 +13,7 @@ Bu repo foydalanuvçining umumiy xotirasi. U ikki xil kompyuterda Claude Code bi
 - MEMORY.md ni qisqa va tartibli saqla, eskirgan narsalarni öçir.
 
 ## Skill'lar
+- **Montajdan oldin savollar majburiy:** reels-editor bilan har montajda avval SKILL.md 0-bölim 6-qadamdagi 10 ta savol (alifbo, ranglar, Hook tablosi yoki oddiy yozuv, sözlar çiqişi, ...) bitta xabarda beriladi, javobsiz render qilinmaydi. Repoda şu video uçun tayyor reja bölsa ham.
 - Skill'lar .claude/skills/ papkasida turadi, har biri alohida papkada, içida SKILL.md.
 - Ikki skill bor: style-creator (stil yasaydi) va reels-editor (montaj qiladi). Stillar skill emas, ular reels-editor/styles/<nom>/ da turadi: style.json (aniq qiymatlar, qonun) + STYLE.md (tuşuntiriş).
 - Har video montaj rejasi sinovlar/<video>/timeline.json da. Render va After Effects skripti reels-editor/exporters/ dagi kod bilan şu fayllardan yasaladi.
