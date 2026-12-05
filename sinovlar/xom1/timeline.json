@@ -142,18 +142,18 @@
    "cy": 1250,
    "line1": [
     [
-     "Hamkorlik",
-     9.38
+     "Kapitalbank",
+     8.14
     ]
    ],
    "line2": [
     [
-     "Kapitalbank",
-     8.14
-    ],
-    [
      "bilan",
      8.96
+    ],
+    [
+     "hamkorlik",
+     9.38
     ]
    ]
   },
@@ -474,15 +474,11 @@
    "cy": 1250,
    "line1": [
     [
-     "Hamkorlik",
-     49.46
+     "ko‘plab",
+     46.5
     ]
    ],
    "line2": [
-    [
-     "ko‘plab",
-     46.5
-    ],
     [
      "banklar",
      46.88
@@ -490,6 +486,10 @@
     [
      "bilan",
      49.16
+    ],
+    [
+     "hamkorlik",
+     49.46
     ]
    ]
   },
@@ -525,7 +525,8 @@
   "Noaniq: 'nimalarga erishdik?' (ASR: nimalar olalimiz), 'qayg‘uramiz' (ASR: qayğoramiz).",
   "Foydalanuvçi qarori (2026-12-04): subtitr söz-söz emas; faqat muhim joylar katta (C4 key: raqam rangida, 2-qator uzunligida), qolgani töliq gap yoki ma'nosi.",
   "51.96 dan keyin manbada qora kadr: CTA öqiliş vaqti uçun qoldirildi.",
-  "Foydalanuvçi (2026-12-05): yozuv gapiriş tezligiga boğliq emas, butun gap 0.5 s da çiqib böladi (enter_total)."
+  "Foydalanuvçi (2026-12-05): yozuv gapiriş tezligiga boğliq emas, butun gap 0.5 s da çiqib böladi (enter_total).",
+  "Foydalanuvçi (2026-12-05): kalit söz gapning tartibini buzmasin, ikki qator oddiy gapdek öqilsin (Kapitalbank / bilan hamkorlik)."
  ],
  "style_overrides": {
   "components": {
