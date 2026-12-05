@@ -8,23 +8,32 @@
 
   "canvas": { "width": 1080, "height": 1920 },
 
-  "colors": {
+  "palette": {
+    "standard": "3 ta asosiy rang [foydalanuvçi qarori, 2026-12-04]. Boşqa hamma rang şulardan hisoblanadi (colors).",
     "text": "#FFFFFF",
-    "primary": "#F04014",
-    "accent": "#F05028",
-    "number_top": "#FF4F21",
-    "number_bottom": "#FA9868",
-    "number_rim": "#FFE4D6",
-    "border": "#FFFFFFAA",
+    "asosiy": "#F04014",
+    "fon": "#3A190C"
+  },
+
+  "colors": {
+    "text": "palette:text",
+    "primary": "palette:asosiy",
+    "accent": "palette:asosiy",
+    "number_top": "palette:asosiy+lighten:0.12",
+    "number_bottom": "palette:asosiy+darken:0.08",
+    "number_rim": "palette:asosiy+lighten:0.35",
+    "border": "palette:text+alpha:AA",
     "shadow": "#000000",
-    "flash": "#FFFDF8",
-    "leak": "#FFD678",
-    "pixel_tint_top": "#FFBE3C",
-    "pixel_tint_bottom": "#FA4628"
+    "plate": "palette:fon",
+    "plate_border": "palette:asosiy",
+    "flash": "palette:text",
+    "leak": "palette:asosiy+lighten:0.45",
+    "pixel_tint_top": "palette:asosiy+lighten:0.25",
+    "pixel_tint_bottom": "palette:asosiy"
   },
 
   "brand_slots": {
-    "accent_color": { "replaces": ["primary", "accent", "number_top"], "derive": { "number_bottom": "lighten:0.35" } },
+    "accent_color": { "replaces": [], "note": "brend rangi palette.asosiy ni almaştiradi" },
     "font": { "role": "display" },
     "logo": { "part": "hook", "t": 0.0, "width_rel": 0.55, "cy": 1300, "enter": "rise_blur" }
   },
@@ -61,8 +70,9 @@
   "components": {
     "subtitle": {
       "standard": "C2,C3",
-      "line1": { "size": 108, "weight": "Bold", "dy": -110 },
+      "line1": { "size": 108, "weight": "Bold", "dy": -110, "gap": 14 },
       "line2": { "size": 66, "weight": "Medium", "dy": 28 },
+      "key": { "standard": "C4", "line1": { "size": 168, "size_min": 120, "size_max": 230, "match_line2": true, "weight": "ExtraBold", "upper": true, "fill": "gradient", "gradient": ["number_top", "number_bottom"], "gap": 14 }, "line2": { "size": 66, "weight": "Medium", "dy": 28 } },
       "color": "text",
       "enter": {
         "typewriter": {
@@ -75,6 +85,11 @@
           "color_delay": 0.12,
           "color_duration": 0.28,
           "color_ease": "out"
+        },
+        "gather": {
+          "standard": "C2 C-uslub: siljib to'planiş [foydalanuvçi reference'i, 2026-12-05]: söz öngdan blur bilan suzib keladi, oldingi sözlar surilib qator markazda qoladi",
+          "pace": "chunk", "stagger": 0.22, "stagger_min": 0.08,
+          "duration": 0.7, "ease": "out", "offset_x": 120, "blur": 7, "opacity_duration": 0.22, "read_at": 0.5
         },
         "blur_words": {
           "standard": "C2 A-uslub",
@@ -145,9 +160,9 @@
     "hook_card": {
       "standard": "Hook tablosi [foydalanuvçi reference'i, 2026-12-03]: Hook'da subtitr örniga bitta tablo, savolning qisqa (ma'nosi saqlangan) varianti",
       "text": {"size": 124, "weight": "ExtraBold", "uppercase": true, "line_gap": 0.98,
-               "gradient": ["#FFB57E", "#F2581C"], "shadow": {"radius": 6, "strength": 0.45, "offset_y": 3}},
-      "plate": {"fill": "#3A190C", "gradient_strength": 0.3, "opacity": 0.9, "radius": 26, "pad_x": 40, "pad_y": 28,
-                "border": {"color": "#E9642C", "width": 4}},
+               "gradient": ["number_top", "number_bottom"], "shadow": {"radius": 6, "strength": 0.45, "offset_y": 3}},
+      "plate": {"fill": "plate", "gradient_strength": 0.3, "opacity": 0.9, "radius": 26, "pad_x": 40, "pad_y": 28,
+                "border": {"color": "plate_border", "width": 4}},
       "shadow": {"radius": 18, "strength": 0.45, "offset_y": 10},
       "enter": {"duration": 0.55, "dy": 110, "ease": "out", "opacity_duration": 0.35},
       "float": {"amp": 9, "period": 2.6},

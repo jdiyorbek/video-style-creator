@@ -18,7 +18,13 @@
     "colors": {
       "type": "object",
       "required": ["text", "primary", "accent"],
-      "additionalProperties": { "type": "string", "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$" }
+      "additionalProperties": { "type": "string", "pattern": "^(#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})|palette:[a-z_]+(\\+(lighten|darken|alpha):[0-9A-Fa-f.]+)*)$" }
+    },
+    "palette": {
+      "type": "object",
+      "description": "3 ta asosiy rang (foydalanuvçi qarori, 2026-12-04): text, asosiy, fon. Hamma rang tokenlari şulardan hisoblanadi.",
+      "required": ["text", "asosiy", "fon"],
+      "properties": { "text": { "type": "string" }, "asosiy": { "type": "string" }, "fon": { "type": "string" } }
     },
     "brand_slots": { "type": "object" },
     "fonts": {

@@ -75,7 +75,7 @@ def exit_keys(end, base_opacity=100):
 
 def subtitle_layers(ev):
     cs = R.comp('subtitle'); ex = cs['exit']
-    items = R.layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy'])
+    items = R.layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy'], ev.get('key'))
     rate_ev = R.subtitle_pace(ev, items)
     rd = readability(ev['t0'])
     out = []
@@ -111,6 +111,17 @@ def subtitle_layers(ev):
                 WARN.append("Typewriter color_to matn rangidan farq qiladi: AE'da matn rangi işlatildi.")
             L['fx'].append(gblur(K((end, 0), (end2, blur_ae(ex['blur'])))))
             L['opacity'] = K((end, 100), (end2, 0))
+        elif ev['enter'] == 'gather':
+            # C2 C-uslub: x depends on every word of the line (re-centring), so it is baked per frame
+            g = cs['enter']['gather']; d = it.get('dur', g['duration'])
+            line_end = max(o['t'] + o.get('dur', d) for o in items if o['line'] == it['line'])
+            fr = 1.0 / R.FPS; keys = []; tt = t0
+            while tt < line_end + fr:
+                keys.append((tt, [round(R.gather_pos(items, tt)[id(it)][0], 2), base_y])); tt += fr
+            L['pos'] = K(*keys)
+            L['opacity'] = K((t0, 0), (t0 + g['opacity_duration'], 100), (end, 100), (end2, 0))
+            L['fx'].append(gblur(K((t0, blur_ae(g['blur'])), (t0 + d, 0), (end, 0), (end2, blur_ae(ex['blur'])),
+                                                                           e=[bez(g['ease']), 'linear', 'linear'])))
         else:
             b = cs['enter']['blur_words']; d = b['duration']
             x0 = x + it['ww'] * b['offset_x_rel']
@@ -118,6 +129,12 @@ def subtitle_layers(ev):
             L['opacity'] = K((t0, 0), (t0 + d / b['opacity_speed'], 100), (end, 100), (end2, 0))
             L['fx'].append(gblur(K((t0, blur_ae(b['blur'])), (t0 + d, 0), (end, 0), (end2, blur_ae(ex['blur'])),
                                                                            e=[bez(b['ease']), 'linear', 'linear'])))
+        if it.get('fill') == 'gradient':
+            # C4 key word: palette gradient via Ramp + Set Matte, points on the comp-sized surface (+W/2, +H/2)
+            g = it['grad']; _, ink_top, _, ink_bot = f.getbbox(it['w'], anchor='ls')
+            L['fx'] = [{'match': 'ADBE Ramp', 'p': {'1': [R.W / 2, R.H / 2 + ink_top], '2': rgb(g[0]),
+                                                    '3': [R.W / 2, R.H / 2 + ink_bot], '4': rgb(g[1])}},
+                       {'match': 'ADBE Set Matte3', 'p': {'layer_self': 1}}] + L['fx']
         if rd.get('shadow'):
             L['fx'].append(drop_shadow(rd['shadow']))
         out.append(L)

@@ -47,6 +47,7 @@ def load(timeline_path):
     st = load_style(tl['style'])
     st = apply_brand(st, tl.get('brand', {}))
     st = deep_merge(st, tl.get('style_overrides', {}))
+    resolve_colors(st)
     return st, tl
 
 
@@ -68,6 +69,23 @@ def color(st, ref):
     return hex_rgba(ref if ref.startswith('#') else st['colors'][ref])
 
 
+def resolve_colors(st):
+    """User rule (2026-12-04): a style has only 3 base colors (palette: text, asosiy, fon).
+    Every color token is "palette:<name>" optionally followed by "+lighten:k" / "+darken:k" / "+alpha:AA",
+    i.e. a shade of one of the three. Literal #hex is allowed only for technical colors (shadow)."""
+    pal = st.get('palette', {})
+    for name, rule in list(st['colors'].items()):
+        if not rule.startswith('palette:'): continue
+        base, *mods = rule[len('palette:'):].split('+')
+        c = hex_rgba(pal[base])
+        for m in mods:
+            op, k = m.split(':')
+            if op == 'lighten': c = lighten(c, float(k))
+            elif op == 'darken': c = tuple(int(v * (1 - float(k))) for v in c[:3]) + (c[3],)
+            elif op == 'alpha': c = c[:3] + (int(k, 16),)
+        st['colors'][name] = '#%02X%02X%02X%02X' % c
+
+
 def lighten(rgba, k):
     return tuple(int(c + (255 - c) * k) for c in rgba[:3]) + (rgba[3],)
 
@@ -77,6 +95,7 @@ def apply_brand(st, brand):
     acc = brand.get('accent_color')
     if acc:
         slot = st.get('brand_slots', {}).get('accent_color', {})
+        if 'palette' in st: st['palette']['asosiy'] = acc
         for name in slot.get('replaces', []):
             st['colors'][name] = acc
         for name, rule in slot.get('derive', {}).items():

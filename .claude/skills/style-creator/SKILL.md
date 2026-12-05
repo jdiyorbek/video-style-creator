@@ -98,3 +98,4 @@ MEMORY.md ga bir qator, commit va push. Foydalanuvçiga stilning 3–4 asosiy be
 - [ ] Taxminiy qiymatlarga ⚠ qöyilgan.
 - [ ] `style.json` sxemadan ötadi va STYLE.md bilan mos.
 - [ ] `styles/README.md` va MEMORY.md yangilangan.
+

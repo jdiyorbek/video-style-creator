@@ -21,3 +21,9 @@ Bu repo foydalanuvçining umumiy xotirasi. U ikki xil kompyuterda Claude Code bi
 
 ## Til
 - Foydalanuvçi bilan özbekça, yangi lotin alifbosida (ö, ğ, ş, ç) gaplaş.
+
+## Fayllarni özgartiriş (foydalanuvçi qarori, 2026-12-05)
+- `.claude/skills/` (skill'lar, stillar, eksportçilar, sxemalar), `CLAUDE.md`, `README.md`, `YORIQNOMA.md` faqat öqiladi. Ularni foydalanuvçi şu çatda aniq "özgartir", "qoidaga qöş" yoki "stilga yoz" demaguncha özgartirma.
+- Foydalanuvçi biror narsani yoqtirmasa yoki yangi qoida aytsa ham, avval "skill/stilga yozaymi?" deb söra.
+- Ruxsatsiz faqat şularni yozish mumkin: `sinovlar/<video>/` (montaj rejasi), `output/` va `MEMORY.md`.
+- `main` branch'ga heç qaçon özing push qilma; faqat foydalanuvçi "main'ga ötkaz" desa.

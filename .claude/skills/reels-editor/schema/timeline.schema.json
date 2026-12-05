@@ -220,10 +220,15 @@
               "type": {
                 "const": "subtitle"
               },
+              "key": {
+                "type": "boolean",
+                "description": "C4 kalit söz rejimi: 1-qator katta, qalin, katta harfda (1-2 söz); 2-qator qisqa izoh (foydalanuvçi qarori, 2026-12-04)"
+              },
               "enter": {
                 "enum": [
                   "typewriter",
-                  "blur_words"
+                  "blur_words",
+                  "gather"
                 ]
               },
               "t0": {

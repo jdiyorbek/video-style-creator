@@ -71,15 +71,23 @@ Körinişi: Bold 108, oq, markazda, 1–3 söz. Ikki kiriş uslubi bor:
 |---|---|---|---|---|---|---|---|---|
 | harfma-harf, çapdan öngga | — | ≈26 harf/s | linear (bir tekis) | keskin | yangi harf `#F05028`, söz tugagaç 0.12 s keyin 0.28 s içida çapdan öngga oqqa ötadi | qimirlamaydi | A bilan bir xil | yöq ⚠ |
 
-- Qatorning joyi oldindan markazlanadi: sözlar yakuniy joyida çiqadi, matn "surilmaydi".
+**C-uslub: siljib to'planiş** (A-uslub örniga) [foydalanuvçi reference'i, 2026-12-05]
+| Kiriş | Masofa | Davomiyligi | Velocity | Töxtaşi | Effekt | Turğan holat | Ketiş | Ovoz |
+|---|---|---|---|---|---|---|---|---|
+| gap boşidan sözlar ketma-ket (0.22 s) öngdan keladi; kelayotganda oldingi sözlar çapga surilib, qator doim markazda qoladi | 120 px öngdan | 0.7 s | ease-out (cubic) | juda yumşoq | blur 7 px → 0, şaffoflik 0 → 1 (0.22 s), rang oq | qimirlamaydi | A bilan bir xil | yöq |
+
+- Oddiy yozuvlar uçun ikki kiriş: B (typewriter) va C (siljib to'planiş). A (blur) endi işlatilmaydi (foydalanuvçi: "blur bölib çiqmayapti, faqat çetdan çiqyapti" deb reference berdi).
+- A va B uslubida qatorning joyi oldindan markazlanadi: sözlar yakuniy joyida çiqadi. C uslubida qator söz qöşilgan sari markazdan kengayadi.
 - **Gap (chunk) böyiça yoziliş** [foydalanuvçi qarori, 2026-12-03]: gap boşlanişi bilan butun gap bir tekis yozila boşlaydi va oxirgi söz aytilganda (+0.35 s) tugaydi. Har söz özi aytilişini kutmaydi. Tezlik gapdan hisoblanadi, 6–26 harf/s oraliğida (`style.json` → `typewriter.pace`).
 - Töliq gap kamida 1.0 s turadi: kerak bölsa typewriter 34 harf/s gaça tezlaşadi, blur stagger 0.04 s gaça qisqaradi (`pace_max_rate`, `stagger_min`).
 
 ### C3. Subtitr, 2-qator
-Medium 66, oq, 2–4 söz. Kiriş 1-qator bilan bir xil uslubda, sözlar nutq vaqti böyiça davom etadi.
+Medium 66, oq, 2–4 söz. 1-qator unga yaqin turadi: 1-qator pasti bilan 2-qator tepasi orasi 14 px, xuddi bitta blokdek [foydalanuvçi qarori, 2026-12-04] (`line1.gap`). Kiriş 1-qator bilan bir xil uslubda, sözlar nutq vaqti böyiça davom etadi.
 
 ### C4. Kalit söz ta'kidi
-Alohida ta'kid yöq [ölçangan]. Muhim fikr typewriter (B) bilan çiqadi, uning coral izi ta'kid vazifasini bajaradi. Kalit sözni boşqa rangda qoldiriş, underline yoki qalinlaştiriş **işlatilmaydi**.
+**Katta kalit söz** [foydalanuvçi qarori, 2026-12-04]: gapning muhim sözi 1-qatorda ExtraBold, katta harfda, **asosiy ranglarda** (`number_top` #FF4F21 → `primary` #F04014 gradient; oqqa yaqin och rang işlatilmaydi [foydalanuvçi, 2026-12-04]). Uning eni 2-qator eniga teng (bitta çiziqda, blok töğri törtburçak bölib turadi): şrift 120–230 px oralığida şunga moslanadi. 1-qator 2-qatorga yaqin, orasi 14 px. 2-qatorda Medium 66 qisqa izoh (masalan IT PARK / kompaniyalari uchun, TARIFLAR / eng minimal, kamaytirilgan).
+- Hammasi katta qilinmaydi: videoda 4–5 ta eng muhim joy. Qolgan joylarda töliq gap yoki uning ma'nosi oddiy subtitr bilan. Kiriş C2 bilan bir xil (A yoki B uslub). `style.json` → `subtitle.key`, timeline'da `"key": true`.
+Kalit sözni boşqa rangda qoldiriş yoki underline **işlatilmaydi**; typewriter'ning coral izi qoladi.
 
 ### C5. Raqam [ölçangan]
 Körinişi: Bold ≈200 px, B1 gradient + qirra + soya, markazda. Format: mingliklar vergul bilan (`6,000`). Birlik (%, $, söm) raqamdan keyin, xuddi şu uslubda, kiçikroq (≈60%) [taklif].

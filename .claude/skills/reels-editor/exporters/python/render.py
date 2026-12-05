@@ -164,19 +164,57 @@ def line_font(words, spec):
         f = font(int(spec['size'] * (x1 - x0) / (r - l)), spec['weight'])
     return f
 
-def layout_lines(l1, l2, cy):
-    cs = comp('subtitle'); out = []
-    for words, spec, ln in ((l1, cs['line1'], 1), (l2, cs['line2'], 2)):
+def sub_spec(key=False):
+    """Subtitle line specs: normal (C2/C3) or key mode (C4, user 2026-12-04: big key word + short context)."""
+    cs = comp('subtitle')
+    return cs['key'] if key and 'key' in cs else cs
+
+def layout_lines(l1, l2, cy, key=False):
+    cs = sub_spec(key); out = []
+    for words, spec, ln in ((l2, cs['line2'], 2), (l1, cs['line1'], 1)):
         if not words: continue
-        words = [(SL.glyphs(ST, w), t) for w, t in words]
-        f = line_font(words, spec)
+        words = [(SL.glyphs(ST, w.upper() if spec.get('upper') else w), t) for w, t in words]
+        txt = ' '.join(w for w, _ in words)
+        y = cy + spec.get('dy', 0)
+        size0 = spec['size']
+        if ln == 1 and spec.get('match_line2'):
+            # C4 key mode (user, 2026-12-04): the big word's ink is as wide as line 2, sitting just above it
+            line2 = [it for it in out if it['line'] == 2]
+            if line2:
+                ink2 = _ink(line2)
+                fr = font(100, spec['weight']); l, _, r, _ = fr.getbbox(txt)
+                size0 = int(round(100 * (ink2[2] - ink2[0]) / max(1, r - l)))
+            size0 = max(spec.get('size_min', size0), min(spec.get('size_max', size0), size0))
+        f = line_font(words, dict(spec, size=size0))
+        if ln == 1 and 'gap' in spec and any(it['line'] == 2 for it in out):
+            # user 2026-12-04: the two lines sit close, like one block (line 1 ink bottom = line 2 ink top - gap)
+            _, _, _, b1 = f.getbbox(txt)
+            line2 = [it for it in out if it['line'] == 2]
+            top2 = _ink(line2)[1] if line2 else cy
+            y = top2 - spec.get('gap', 16) - b1
         sp = f.getlength(' ')
         widths = [f.getlength(w) for w, _ in words]
         x = W / 2 - (sum(widths) + sp * (len(words) - 1)) / 2
         for (w, t), ww in zip(words, widths):
-            out.append(dict(w=w, t=t, f=f, weight=spec['weight'], line=ln, x=x, y=cy + spec['dy'], ww=ww))
+            out.append(dict(w=w, t=t, f=f, weight=spec['weight'], size0=size0, fill=spec.get('fill'), grad=spec.get('gradient'), line=ln, x=x, y=y, ww=ww))
             x += ww + sp
+    out.sort(key=lambda it: it['line'])
     return out
+
+def _ink(items):
+    bs = [(it['x'] + l, it['y'] + t, it['x'] + r, it['y'] + b) for it in items for l, t, r, b in [it['f'].getbbox(it['w'])]]
+    return min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs)
+
+def grad_fill(im, grad):
+    """Recolor an RGBA text image with a vertical gradient of two palette colors (top, bottom), keeping its alpha."""
+    a = np.array(im.getchannel('A'), float)
+    h, w = a.shape
+    ys = np.nonzero(a.max(1) > 25)[0]
+    y0, y1 = (ys[0], ys[-1]) if len(ys) else (0, h - 1)
+    tt = np.clip((np.arange(h) - y0) / max(1, y1 - y0), 0, 1)[:, None, None]
+    top, bot = (np.array(C(c)[:3], float) for c in grad)
+    rgb = np.broadcast_to(top * (1 - tt) + bot * tt, (h, w, 3))
+    return Image.fromarray(np.dstack([rgb, a]).astype(np.uint8))
 
 def read_deadline(ev):
     """Rule (user, 2026-12-03): the whole phrase must be fully on screen READ_HOLD s before the block leaves,
@@ -189,6 +227,15 @@ def typewriter_pace(ev, items):
     It never finishes later than read_deadline (types faster, up to pace_max_rate).
     Sets it['t'] per word and returns the letters-per-second rate."""
     tw = comp('subtitle')['enter']['typewriter']; rate = tw['rate_chars_per_s']
+    total = comp('subtitle').get('enter_total')
+    if total and items:
+        # user 2026-12-05: fixed entry time, independent of how fast the speaker talks
+        n = sum(len(it['w']) for it in items) + len(items) - 1
+        rate = n / max(0.1, min(total, read_deadline(ev) - ev['t0']))
+        c = 0
+        for it in items:
+            it['t'] = ev['t0'] + c / rate; c += len(it['w']) + 1
+        return rate
     if tw.get('pace') != 'chunk' or not items: return rate
     n = sum(len(it['w']) for it in items) + len(items) - 1          # one letter of pause between words
     finish = min(items[-1]['t'] + tw.get('pace_tail', 0.35), read_deadline(ev))
@@ -204,11 +251,19 @@ def subtitle_pace(ev, items):
     wait for their own spoken time. typewriter: even typing over the phrase. blur_words: words cascade
     from t0 with a fixed stagger, tightened so the last word is in by read_deadline. Returns the typewriter rate (or None)."""
     if ev['enter'] == 'typewriter': return typewriter_pace(ev, items)
-    b = comp('subtitle')['enter']['blur_words']
+    b = comp('subtitle')['enter'][ev['enter']]
+    total = comp('subtitle').get('enter_total')
+    if total and items:
+        # user 2026-12-05: the whole phrase is in after `enter_total` s, whatever the speech speed
+        total = max(0.2, min(total, read_deadline(ev) - ev['t0']))
+        dur = min(b['duration'], total * 0.6)
+        st = (total - dur) / (len(items) - 1) if len(items) > 1 else 0
+        for i, it in enumerate(items): it['t'] = ev['t0'] + i * st; it['dur'] = dur
+        return None
     if b.get('pace') == 'chunk' and items:
         st = b['stagger']
         if len(items) > 1:
-            room = read_deadline(ev) - b['duration'] - ev['t0']
+            room = read_deadline(ev) - b['duration'] * b.get('read_at', 1) - ev['t0']
             st = max(b.get('stagger_min', 0.04), min(st, room / (len(items) - 1)))
         for i, it in enumerate(items): it['t'] = ev['t0'] + i * st
     return None
@@ -218,7 +273,8 @@ def text_shown_at(ev, items):
     if ev['enter'] == 'typewriter':
         rate = ev.get('_rate') or comp('subtitle')['enter']['typewriter']['rate_chars_per_s']
         return items[-1]['t'] + len(items[-1]['w']) / rate
-    return items[-1]['t'] + comp('subtitle')['enter']['blur_words']['duration']
+    b = comp('subtitle')['enter'][ev['enter']]
+    return items[-1]['t'] + items[-1].get('dur', b['duration']) * b.get('read_at', 1)
 
 def word_blur_in(it, t, alpha_mul, extra_blur):
     b = comp('subtitle')['enter']['blur_words']
@@ -228,18 +284,43 @@ def word_blur_in(it, t, alpha_mul, extra_blur):
     im = fx(im, min(1, p * b['opacity_speed']) * alpha_mul, (1 - e) * b['blur'] + extra_blur)
     return im, (int(it['x'] + (1 - e) * it['ww'] * b['offset_x_rel'] + off[0]), int(it['y'] + off[1]))
 
+def gather_pos(items, t):
+    """C2 C-uslub (user reference, 2026-12-05): each word slides in from the right (offset_x, blur, fade);
+    while it arrives the earlier words of its line move left so the visible line stays centred.
+    Returns {id(item): (x, e)} for words already started at time t (e = eased progress 0..1)."""
+    g = comp('subtitle')['enter']['gather']; ease = E(g['ease']); out = {}
+    for ln in (1, 2):
+        ws = [it for it in items if it['line'] == ln and t >= it['t']]
+        if not ws: continue
+        sp = ws[0]['f'].getlength(' ')
+        es = [ease(clamp01((t - it['t']) / it.get('dur', g['duration']))) for it in ws]
+        L = sum((it['ww'] + sp) * e for it, e in zip(ws, es)) - sp * es[-1]
+        x = W / 2 - L / 2
+        for it, e in zip(ws, es):
+            out[id(it)] = (x + (1 - e) * g['offset_x'], e)
+            x += (it['ww'] + sp) * e
+    return out
+
+def word_gather_in(it, t, gp, alpha_mul, extra_blur):
+    g = comp('subtitle')['enter']['gather']
+    x, e = gp[id(it)]
+    im, off = text_img(it['w'], it['f'])
+    im = fx(im, clamp01((t - it['t']) / g['opacity_duration']) * alpha_mul, (1 - e) * g['blur'] + extra_blur)
+    return im, (int(x + off[0]), int(it['y'] + off[1]))
+
 def draw_subtitle(layer, ev, t):
     cs = comp('subtitle'); ex = cs['exit']
     end = ev['end']
     if t < ev['t0'] - 0.01 or t > end + ex['duration'] + 0.05: return
     out_p = clamp01((t - end) / ex['duration']) if t > end else 0
     if '_lay' not in ev:
-        ev['_lay'] = layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy'])
+        ev['_lay'] = layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy'], ev.get('key'))
         ev['_rate'] = subtitle_pace(ev, ev['_lay'])
     items = ev['_lay']
     sc = ST['readability']['scrim']
     vis = clamp01((t - ev['t0']) / 0.2) * (1 - out_p)
     scrim(layer, ev['cy'] + sc['dy'], sc['height_two_lines'] if ev.get('line2') else sc['height_one_line'], CUR.get('scrim', 0) * vis)
+    gp = gather_pos(items, t) if ev['enter'] == 'gather' else None
     for it in items:
         dt = t - it['t']
         if dt < 0: continue
@@ -255,8 +336,11 @@ def draw_subtitle(layer, ev, t):
             im, off = chars_img(it['w'], it['f'], cols)
             im = fx(im, 1 - out_p, ex['blur'] * out_p)
             pos = (int(it['x'] + off[0]), int(it['y'] + off[1]))
+        elif ev['enter'] == 'gather':
+            im, pos = word_gather_in(it, t, gp, 1 - out_p, ex['blur'] * out_p)
         else:
             im, pos = word_blur_in(it, t, 1 - out_p, ex['blur'] * out_p)
+        if it.get('fill') == 'gradient': im = grad_fill(im, it['grad'])
         text_shadow(layer, im, pos)
         paste(layer, im, pos)
 
@@ -638,7 +722,7 @@ def _words_box(items):
 def event_box(ev):
     """Ink box of an event in its resting state, canvas px."""
     if ev['type'] == 'subtitle':
-        return _words_box(layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy']))
+        return _words_box(layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy'], ev.get('key')))
     if ev['type'] == 'number':
         cn = comp('number')
         im = number_img(fmt_num(max(c['to'] for c in ev['counts'])) + SL.glyphs(ST, ev.get('suffix', '')))
@@ -734,10 +818,9 @@ def enforce_rules():
             RULES.append('XATO %s: balandligi xavfsiz zonaga sığmaydi' % name)
         ev['_box'] = b
         if ev['type'] == 'subtitle':
-            for it in layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy']):
-                spec = comp('subtitle')['line%d' % it['line']]
-                if it['f'].size < spec['size']:
-                    RULES.append('%s: "%s" qatori sığişi uçun şrift %d -> %d px' % (name, it['w'], spec['size'], it['f'].size)); break
+            for it in layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy'], ev.get('key')):
+                if it['f'].size < it['size0']:
+                    RULES.append('%s: "%s" qatori sığişi uçun şrift %d -> %d px' % (name, it['w'], it['size0'], it['f'].size)); break
             # 1.4: hold READ_HOLD s after the last word, but never overlap the next text (one block at a time)
             last = max(t for w, t in ev.get('line1', []) + ev.get('line2', []))
             nxt = evs[i + 1]['t0'] - comp('subtitle')['exit']['duration'] if i + 1 < len(evs) else TL_duration()
@@ -747,7 +830,7 @@ def enforce_rules():
                 RULES.append('%s: öqiş uçun oxiri %.2f -> %.2f s' % (name, ev['end'], new)); ev['end'] = new
             if ev['end'] > nxt + 0.01 and nxt > ev['t0']:      # one text block at a time: exit ends before the next starts
                 RULES.append('%s: keyingi yozuv bilan ustma-ust tuşmasligi uçun oxiri %.2f -> %.2f s' % (name, ev['end'], nxt)); ev['end'] = round(nxt, 3)
-            items = layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy'])
+            items = layout_lines(ev.get('line1', []), ev.get('line2', []), ev['cy'], ev.get('key'))
             ev['_rate'] = subtitle_pace(ev, items)
             hold = ev['end'] - text_shown_at(ev, items)
             if hold < READ_HOLD - 0.03:
