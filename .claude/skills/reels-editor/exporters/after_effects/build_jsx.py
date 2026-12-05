@@ -113,8 +113,8 @@ def subtitle_layers(ev):
             L['opacity'] = K((end, 100), (end2, 0))
         elif ev['enter'] == 'gather':
             # C2 C-uslub: x depends on every word of the line (re-centring), so it is baked per frame
-            g = cs['enter']['gather']; d = g['duration']
-            line_end = max(o['t'] for o in items if o['line'] == it['line']) + d
+            g = cs['enter']['gather']; d = it.get('dur', g['duration'])
+            line_end = max(o['t'] + o.get('dur', d) for o in items if o['line'] == it['line'])
             fr = 1.0 / R.FPS; keys = []; tt = t0
             while tt < line_end + fr:
                 keys.append((tt, [round(R.gather_pos(items, tt)[id(it)][0], 2), base_y])); tt += fr

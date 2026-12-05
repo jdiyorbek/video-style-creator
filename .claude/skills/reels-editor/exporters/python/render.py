@@ -227,6 +227,15 @@ def typewriter_pace(ev, items):
     It never finishes later than read_deadline (types faster, up to pace_max_rate).
     Sets it['t'] per word and returns the letters-per-second rate."""
     tw = comp('subtitle')['enter']['typewriter']; rate = tw['rate_chars_per_s']
+    total = comp('subtitle').get('enter_total')
+    if total and items:
+        # user 2026-12-05: fixed entry time, independent of how fast the speaker talks
+        n = sum(len(it['w']) for it in items) + len(items) - 1
+        rate = n / max(0.1, min(total, read_deadline(ev) - ev['t0']))
+        c = 0
+        for it in items:
+            it['t'] = ev['t0'] + c / rate; c += len(it['w']) + 1
+        return rate
     if tw.get('pace') != 'chunk' or not items: return rate
     n = sum(len(it['w']) for it in items) + len(items) - 1          # one letter of pause between words
     finish = min(items[-1]['t'] + tw.get('pace_tail', 0.35), read_deadline(ev))
@@ -243,6 +252,14 @@ def subtitle_pace(ev, items):
     from t0 with a fixed stagger, tightened so the last word is in by read_deadline. Returns the typewriter rate (or None)."""
     if ev['enter'] == 'typewriter': return typewriter_pace(ev, items)
     b = comp('subtitle')['enter'][ev['enter']]
+    total = comp('subtitle').get('enter_total')
+    if total and items:
+        # user 2026-12-05: the whole phrase is in after `enter_total` s, whatever the speech speed
+        total = max(0.2, min(total, read_deadline(ev) - ev['t0']))
+        dur = min(b['duration'], total * 0.6)
+        st = (total - dur) / (len(items) - 1) if len(items) > 1 else 0
+        for i, it in enumerate(items): it['t'] = ev['t0'] + i * st; it['dur'] = dur
+        return None
     if b.get('pace') == 'chunk' and items:
         st = b['stagger']
         if len(items) > 1:
@@ -257,7 +274,7 @@ def text_shown_at(ev, items):
         rate = ev.get('_rate') or comp('subtitle')['enter']['typewriter']['rate_chars_per_s']
         return items[-1]['t'] + len(items[-1]['w']) / rate
     b = comp('subtitle')['enter'][ev['enter']]
-    return items[-1]['t'] + b['duration'] * b.get('read_at', 1)
+    return items[-1]['t'] + items[-1].get('dur', b['duration']) * b.get('read_at', 1)
 
 def word_blur_in(it, t, alpha_mul, extra_blur):
     b = comp('subtitle')['enter']['blur_words']
@@ -276,7 +293,7 @@ def gather_pos(items, t):
         ws = [it for it in items if it['line'] == ln and t >= it['t']]
         if not ws: continue
         sp = ws[0]['f'].getlength(' ')
-        es = [ease(clamp01((t - it['t']) / g['duration'])) for it in ws]
+        es = [ease(clamp01((t - it['t']) / it.get('dur', g['duration']))) for it in ws]
         L = sum((it['ww'] + sp) * e for it, e in zip(ws, es)) - sp * es[-1]
         x = W / 2 - L / 2
         for it, e in zip(ws, es):
