@@ -143,6 +143,16 @@ def subtitle_layers(ev):
 
 # ---------- number ----------
 
+def number_scale_keys(ev, first):
+    en = R.comp('number')['enter']
+    if en['scale_ease'] != 'elastic':
+        return K((first['t'], [en['scale_from'] * 100] * 2), (first['t'] + first['dur'], [100, 100]), e=[bez(en['scale_ease'])])
+    # C5 elastic pop (user 2026-12-05): baked per frame
+    d = en['scale_elastic']['duration']; fr = 1.0 / R.FPS; keys = []; tt = first['t']
+    while tt <= first['t'] + d + fr / 2:
+        keys.append((tt, [round(R.number_scale(ev, tt) * 100, 2)] * 2)); tt += fr
+    return K(*keys)
+
 def number_layers(ev):
     cn = R.comp('number'); en = cn['enter']; ex = cn['exit']
     t0, end, end2 = ev['t0'], ev['end'], ev['end'] + ex['duration']
@@ -180,7 +190,7 @@ def number_layers(ev):
          'color': [1, 1, 1], 'justify': 'center', 'expr': expr,
          'anchor': ink_anchor(R.fmt_num(counts[-1]['to']) + suffix, R.font(cn['size'], cn['weight'])),
          'pos': [R.W / 2, ev['cy']], 'in_t': t0, 'out_t': end2,
-         'scale': K((first['t'], [en['scale_from'] * 100] * 2), (first['t'] + first['dur'], [100, 100]), e=[bez(en['scale_ease'])]),
+         'scale': number_scale_keys(ev, first),
          'opacity': K((first['t'], 0), (first['t'] + first['dur'] / en['opacity_speed'], 100), (end, 100), (end2, 0)),
          'fx': fxl}
     out = [L]

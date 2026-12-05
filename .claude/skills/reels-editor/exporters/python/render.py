@@ -368,6 +368,14 @@ def number_img(txt):
 def fmt_num(v):
     return f'{int(round(v)):,}'.replace(',', comp('number')['format']['thousands'])
 
+def number_scale(ev, t):
+    """C5 entry scale at time t: 0 -> 1 with one elastic overshoot (user 2026-12-05), or the old eased scale."""
+    en = comp('number')['enter']; first = ev['counts'][0]
+    if en['scale_ease'] == 'elastic':
+        el = en['scale_elastic']
+        return en['scale_from'] + (1 - en['scale_from']) * elastic((t - first['t']) / el['duration'], el['damping'], el['freq'])
+    return lerp(en['scale_from'], 1.0, E(en['scale_ease'])(clamp01((t - first['t']) / first['dur'])))
+
 def draw_number(layer, ev, t):
     cn = comp('number'); ex = cn['exit']; en = cn['enter']
     t0, end = ev['t0'], ev['end']
@@ -381,8 +389,8 @@ def draw_number(layer, ev, t):
     p = clamp01((t - cur['t']) / cur['dur'])
     val = lerp(cur['from'], cur['to'], E(en['count_ease'] if first else cn['recount']['count_ease'])(p))
     im = number_img(fmt_num(val) + SL.glyphs(ST, ev.get('suffix', '')))
-    scale = lerp(en['scale_from'], 1.0, E(en['scale_ease'])(p)) if first else 1.0
-    if scale < 0.999:
+    scale = number_scale(ev, t) if first else 1.0
+    if abs(scale - 1) > 0.001:
         im = im.resize((max(1, int(im.width * scale)), max(1, int(im.height * scale))), Image.BICUBIC)
     speed = 1 - p
     if first:

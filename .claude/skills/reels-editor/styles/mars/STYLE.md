@@ -90,6 +90,8 @@ Medium 66, oq, 2–4 söz. 1-qator unga yaqin turadi: 1-qator pasti bilan 2-qato
 Kalit sözni boşqa rangda qoldiriş yoki underline **işlatilmaydi**; typewriter'ning coral izi qoladi.
 
 ### C5. Raqam [ölçangan]
+**Kiriş: elastik pop** [foydalanuvçi qarori, 2026-12-05]: raqam 0 dan kattalaşadi, joyidan taxminan 13% kattaroq bölib ketadi va bitta elastik sakraş bilan 0.75 s da töxtaydi; sanaş (count) bir vaqtda ketadi (`style.json` → `number.enter.scale_elastic`).
+
 Körinişi: Bold ≈200 px, B1 gradient + qirra + soya, markazda. Format: mingliklar vergul bilan (`6,000`). Birlik (%, $, söm) raqamdan keyin, xuddi şu uslubda, kiçikroq (≈60%) [taklif].
 
 | Kiriş | Masofa | Davomiyligi | Velocity | Töxtaşi | Effekt | Turğan holat | Ketiş | Ovoz |
